@@ -102,3 +102,4 @@ Only #EF4B32 is approved. Logo originals unchanged; real phone/print/Mikhak/FINA
 - [نوار قابل‌تنظیم دور جعبه · REVIEW](/hades/library/backgrounds/generated-imagery/textile-wrap.html#fa) · [HTML](/hades/library/backgrounds/generated-imagery/textile-wrap.html) · [WebP](/hades/library/backgrounds/generated-imagery/vermilion-stitch.review.webp). ابعاد به میلی‌متر، چاپ آزمایشی A4؛ تصویر وب، چاپ فیزیکی و دسترسی زنده OPEN.
 
 - [عنوان متحرک پارچه‌ای · REVIEW](/hades/library/backgrounds/generated-imagery/textile-title.html#fa) · [HTML](/hades/library/backgrounds/generated-imagery/textile-title.html) · [WebP](/hades/library/backgrounds/generated-imagery/vermilion-stitch.review.webp). چهار ثانیه، سه نسبت، بدون صدا؛ دسترسی زنده OPEN.
+- [دانلود HTML مستقل · REVIEW](/hades/library/backgrounds/generated-imagery/HADES_Textile_Title_Offline_REVIEW.html)

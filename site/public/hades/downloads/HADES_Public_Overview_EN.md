@@ -102,3 +102,4 @@ Two 16:9 editable chapter-opening SVGs with unchanged original mark on a separat
 - [Adjustable textile box wrap · REVIEW](/hades/library/backgrounds/generated-imagery/textile-wrap.html#en) · [HTML](/hades/library/backgrounds/generated-imagery/textile-wrap.html) · [WebP](/hades/library/backgrounds/generated-imagery/vermilion-stitch.review.webp). Millimetre dimensions, A4 proof layout; web image, physical printing and live HTTP OPEN.
 
 - [Textile title motion · REVIEW](/hades/library/backgrounds/generated-imagery/textile-title.html#en) · [HTML](/hades/library/backgrounds/generated-imagery/textile-title.html) · [WebP](/hades/library/backgrounds/generated-imagery/vermilion-stitch.review.webp). Four seconds, three ratios, silent; live HTTP OPEN.
+- [Download self-contained HTML · REVIEW](/hades/library/backgrounds/generated-imagery/HADES_Textile_Title_Offline_REVIEW.html)
