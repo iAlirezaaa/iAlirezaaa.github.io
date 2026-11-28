@@ -56,3 +56,5 @@ SVG طرح حاوی متن و ساختار وکتوری قابل‌ویرایش 
 - [سربرگ واکنش‌گرای آستانهٔ سنگی](/hades/library/backgrounds/generated-imagery/stone-responsive.html#fa) · PUBLIC REVIEW. دو WebP کنار HTML لازم است؛ فایل‌های اصلی هنوز میزبانی نشده‌اند.
 
 - [برگهٔ انتخاب تصاویر اصلی آستانهٔ سنگی](/hades/library/backgrounds/generated-imagery/stone-contact-sheet.html#fa) · PUBLIC REVIEW. قالب A4 قابل‌ویرایش با سه WebP محلی؛ چاپ پس از بررسی SHA-256 و ابعاد فعال می‌شود. فایل‌های اصلی میزبانی نشده‌اند.
+
+- [اتیکت آویز پارچهٔ دورو](/hades/library/backgrounds/generated-imagery/textile-tag.html#fa) · PUBLIC REVIEW. قالب قابل‌ویرایش برای دو روی ۵۵ × ۹۰ میلی‌متری؛ پیش‌نمایش WebP کنار HTML لازم است. چاپ فیزیکی OPEN.
