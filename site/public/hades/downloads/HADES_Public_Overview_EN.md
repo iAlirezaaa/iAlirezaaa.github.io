@@ -100,3 +100,5 @@ Two 16:9 editable chapter-opening SVGs with unchanged original mark on a separat
 - [Editable A5 editorial invitation · REVIEW](/hades/library/backgrounds/generated-imagery/stone-invitation.html#en) · [WebP](/hades/library/backgrounds/generated-imagery/HADES_Stone_Threshold_640_REVIEW.webp). Web image; physical print and live HTTP OPEN.
 
 - [Adjustable textile box wrap · REVIEW](/hades/library/backgrounds/generated-imagery/textile-wrap.html#en) · [HTML](/hades/library/backgrounds/generated-imagery/textile-wrap.html) · [WebP](/hades/library/backgrounds/generated-imagery/vermilion-stitch.review.webp). Millimetre dimensions, A4 proof layout; web image, physical printing and live HTTP OPEN.
+
+- [Textile title motion · REVIEW](/hades/library/backgrounds/generated-imagery/textile-title.html#en) · [HTML](/hades/library/backgrounds/generated-imagery/textile-title.html) · [WebP](/hades/library/backgrounds/generated-imagery/vermilion-stitch.review.webp). Four seconds, three ratios, silent; live HTTP OPEN.
