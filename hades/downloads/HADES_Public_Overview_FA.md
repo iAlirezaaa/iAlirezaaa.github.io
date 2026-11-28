@@ -98,3 +98,5 @@ Only #EF4B32 is approved. Logo originals unchanged; real phone/print/Mikhak/FINA
 - [جلدهای تصویری آستانهٔ سنگی — SVG قابل‌ویرایش · REVIEW](/hades/library/backgrounds/generated-imagery/stone-covers.html#fa). تصویر وب داخلی؛ انتقال مستر و دسترسی زنده OPEN.
 
 - [دعوت‌نامهٔ قابل‌ویرایش A5 · REVIEW](/hades/library/backgrounds/generated-imagery/stone-invitation.html#fa) · [WebP](/hades/library/backgrounds/generated-imagery/HADES_Stone_Threshold_640_REVIEW.webp). تصویر وب؛ چاپ فیزیکی و دسترسی زنده OPEN.
+
+- [نوار قابل‌تنظیم دور جعبه · REVIEW](/hades/library/backgrounds/generated-imagery/textile-wrap.html#fa) · [HTML](/hades/library/backgrounds/generated-imagery/textile-wrap.html) · [WebP](/hades/library/backgrounds/generated-imagery/vermilion-stitch.review.webp). ابعاد به میلی‌متر، چاپ آزمایشی A4؛ تصویر وب، چاپ فیزیکی و دسترسی زنده OPEN.

@@ -98,3 +98,5 @@ Two 16:9 editable chapter-opening SVGs with unchanged original mark on a separat
 - [Stone Threshold editorial covers — editable SVG · REVIEW](/hades/library/backgrounds/generated-imagery/stone-covers.html#en). Embedded web artwork; native master and live HTTP OPEN.
 
 - [Editable A5 editorial invitation · REVIEW](/hades/library/backgrounds/generated-imagery/stone-invitation.html#en) · [WebP](/hades/library/backgrounds/generated-imagery/HADES_Stone_Threshold_640_REVIEW.webp). Web image; physical print and live HTTP OPEN.
+
+- [Adjustable textile box wrap · REVIEW](/hades/library/backgrounds/generated-imagery/textile-wrap.html#en) · [HTML](/hades/library/backgrounds/generated-imagery/textile-wrap.html) · [WebP](/hades/library/backgrounds/generated-imagery/vermilion-stitch.review.webp). Millimetre dimensions, A4 proof layout; web image, physical printing and live HTTP OPEN.
