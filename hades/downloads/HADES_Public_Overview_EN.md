@@ -96,3 +96,5 @@ Two 16:9 editable chapter-opening SVGs with unchanged original mark on a separat
 - [Stone Threshold – 640 web derivative · REVIEW](/hades/library/backgrounds/generated-imagery/stone-threshold.html#en) · [WebP](/hades/library/backgrounds/generated-imagery/HADES_Stone_Threshold_640_REVIEW.webp). Native master transfer and live HTTP OPEN.
 
 - [Stone Threshold editorial covers — editable SVG · REVIEW](/hades/library/backgrounds/generated-imagery/stone-covers.html#en). Embedded web artwork; native master and live HTTP OPEN.
+
+- [Editable A5 editorial invitation · REVIEW](/hades/library/backgrounds/generated-imagery/stone-invitation.html#en) · [WebP](/hades/library/backgrounds/generated-imagery/HADES_Stone_Threshold_640_REVIEW.webp). Web image; physical print and live HTTP OPEN.
