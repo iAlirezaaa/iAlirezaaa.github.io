@@ -103,3 +103,5 @@ Two 16:9 editable chapter-opening SVGs with unchanged original mark on a separat
 
 - [Textile title motion · REVIEW](/hades/library/backgrounds/generated-imagery/textile-title.html#en) · [HTML](/hades/library/backgrounds/generated-imagery/textile-title.html) · [WebP](/hades/library/backgrounds/generated-imagery/vermilion-stitch.review.webp). Four seconds, three ratios, silent; live HTTP OPEN.
 - [Download self-contained HTML · REVIEW](/hades/library/backgrounds/generated-imagery/HADES_Textile_Title_Offline_REVIEW.html)
+
+- [Material cut · three-shot editorial motion · REVIEW](/hades/library/backgrounds/generated-imagery/material-cut.html#en) — HTML; web previews only.

@@ -103,3 +103,5 @@ Only #EF4B32 is approved. Logo originals unchanged; real phone/print/Mikhak/FINA
 
 - [عنوان متحرک پارچه‌ای · REVIEW](/hades/library/backgrounds/generated-imagery/textile-title.html#fa) · [HTML](/hades/library/backgrounds/generated-imagery/textile-title.html) · [WebP](/hades/library/backgrounds/generated-imagery/vermilion-stitch.review.webp). چهار ثانیه، سه نسبت، بدون صدا؛ دسترسی زنده OPEN.
 - [دانلود HTML مستقل · REVIEW](/hades/library/backgrounds/generated-imagery/HADES_Textile_Title_Offline_REVIEW.html)
+
+- [برش متریال · موشن تدوینی سه‌نما · REVIEW](/hades/library/backgrounds/generated-imagery/material-cut.html#fa) — HTML; فقط پیش‌نمایش وب.
