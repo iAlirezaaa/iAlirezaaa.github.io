@@ -35,8 +35,8 @@ const cardURLs = (document, kind) => document.querySelectorAll('[data-content-it
 const readJSON = relative => JSON.parse(fs.readFileSync(path.join(dist, relative), 'utf8'))
 
 // Stable route IDs can acquire better labels without breaking old bookmarks.
-assert.deepEqual(Object.keys(categories), ['papers', 'repo-analysis', 'fundamentals'])
-assert.deepEqual(Object.values(categories).map(item => item.name), ['خوانش پژوهش', 'ابزارها و کد', 'مبانی و مفاهیم'])
+assert.deepEqual(Object.keys(categories), ['papers', 'repo-analysis', 'fundamentals', 'storytelling', 'screenwriting'])
+assert.deepEqual(Object.values(categories).map(item => item.name), ['خوانش پژوهش', 'ابزارها و کد', 'مبانی و مفاهیم', 'داستان‌نویسی', 'فیلمنامه'])
 assert.equal(blogCopy.categories.title, 'بخش‌های وبلاگ')
 assert.equal(blogCopy.topics.title, 'موضوع‌ها')
 assert.equal(normalizeBlogQuery('يادگيري كِتاب ۱۲۳ ٤٥٦'), normalizeBlogQuery('یادگیری کتاب 123 456'))
@@ -112,14 +112,15 @@ for (const [id, category] of Object.entries(categories)) {
   assert.deepEqual(sorted(cardURLs(page, 'article')), sorted(articleURLs), 'Category article membership mismatch: ' + id)
   assert.deepEqual(sorted(cardURLs(page, 'note')), sorted(noteURLs), 'Category note membership mismatch: ' + id)
   assert.equal(page.querySelector('h1')?.text.trim(), category.name)
+  if (category.pathSteps) assert.ok(page.querySelector('#learning-steps'), 'Missing learning path: ' + id)
   const categoryCard = categoryIndex.querySelector('.garden-category-list a[href="' + url + '"]')
   assert.equal(categoryCard?.querySelector('.directory-count')?.text.trim(), numbers.format(articleURLs.length) + ' مقاله · ' + numbers.format(noteURLs.length) + ' یادداشت', 'Category total is not based on published records: ' + id)
 }
 
 const legacyTopicIDs = ['ai-basics', 'diffusion', 'ai-image-making', 'paper-explainer', 'comfyui', 'workflow', 'python', 'dreambooth', 'character-continuity', 'rife', 'frame-interpolation', 'cfg', 'controlnet', 'depth-map', 'ddpm']
-const newTopicIDs = ['image-control', 'animation']
+const newTopicIDs = ['image-control', 'animation', 'character-choice', 'scene-writing', 'story-structure', 'visual-storytelling']
 assert.deepEqual(sorted(Object.keys(topics)), sorted([...legacyTopicIDs, ...newTopicIDs]), 'Existing topic IDs must remain available after vocabulary changes')
-assert.equal(Object.values(topics).filter(topic => !topic.legacy).length, 16)
+assert.equal(Object.values(topics).filter(topic => !topic.legacy).length, 20)
 const topicIndex = directoryPages[2]
 assert.equal(topicIndex.querySelector('h1')?.text.trim(), blogCopy.topics.title)
 for (const id of [...legacyTopicIDs, ...newTopicIDs]) {
@@ -168,6 +169,6 @@ assert.ok(tree.querySelector('a[href="/fa/blog/notes/start/"]'), 'Study guide do
 assert.ok(!tree.querySelector('a[href="/fa/garden/"]'), 'File tree still forces the legacy home route')
 
 console.log('PASS start page: three encyclopedia subjects, ' + sourceArticles.length + ' unique article rows; all ' + expectedURLs.length + ' pages accessible in the file tree and shared search')
-console.log('PASS taxonomy: 3 sections, 17 stable/new topic routes (16 prominent), exact memberships/counts and Persian query aliases')
+console.log('PASS taxonomy: ' + Object.keys(categories).length + ' sections, ' + Object.keys(topics).length + ' stable/new topic routes, exact memberships/counts and Persian query aliases')
 console.log('PASS simplified navigation: one entry per primary action, sidebar graph, no filter/workspace/history clutter, complete no-JS links')
 console.log('Browser interaction, responsive layout and reduced motion are separate checks; this gate does not claim them.')
