@@ -7,6 +7,7 @@ import { alternateLocaleUrl, isPersianPath, officialLinks, pathnameFor, translat
 import './App.css'
 import './experiences.css'
 import './localization.css'
+import './podcast-integration.css'
 
 function Clock() {
   const [now, setNow] = useState(new Date())
@@ -74,7 +75,7 @@ export default function App() {
       <main ref={frame} tabIndex="-1" dir={isFa ? 'rtl' : 'ltr'} className={`viewport ${path === '/' ? 'is-home' : ''}`} key={location}>
         {path === '/' ? <Home navigate={navigate} tr={tr} localPath={localPath} isFa={isFa}/> : path === '/systems' ? <Atlas navigate={navigate} motion={motion} tr={tr} localPath={localPath} isFa={isFa}/> : path === '/about' ? <About navigate={navigate} tr={tr} localPath={localPath} isFa={isFa}/> : path === '/work' ? <Work location={location} navigate={navigate} tr={tr} localPath={localPath} isFa={isFa}/> : path === '/contact' ? <Contact tr={tr} isFa={isFa}/> : <section className="page"><Intro n="404" tr={tr} title={tr('A lost record.')}/><a href={localPath('/')} onClick={e => navigate(e,localPath('/'))}>{tr('Return to identity')} ↗</a></section>}
       </main>
-      <footer className="frame-footer"><button onClick={openMenu} aria-haspopup="dialog" aria-expanded={!!menu} className="menu-trigger"><span className="menu-glyph" aria-hidden="true">⌘</span><span>{tr('RIGHT-CLICK TO NAVIGATE')}</span><kbd>CTRL K</kbd></button><button className="motion-toggle" aria-pressed={motion} aria-label={tr('Ambient motion')} onClick={() => setMotion(v => !v)}><i/> {tr('MOTION')} {motion ? tr('ON') : tr('OFF')}</button>{moreContent ? <button className="realm-status scroll-cue" aria-label={tr('Explore more on this page')} onClick={() => frame.current.scrollBy({top:frame.current.clientHeight*.75,behavior:motion ? 'smooth' : 'instant'})}>{tr('EXPLORE BELOW')} <b aria-hidden="true">↓</b></button> : <span className="realm-status"><i/> {tr('REALM ONLINE')}</span>}</footer>
+      <footer className="frame-footer"><button onClick={openMenu} aria-haspopup="dialog" aria-expanded={!!menu} className="menu-trigger"><span className="menu-glyph" aria-hidden="true">⌘</span><span>{tr('RIGHT-CLICK TO NAVIGATE')}</span><kbd>CTRL K</kbd></button><a className="podcast-footer-link" href="/podcast/" lang={isFa ? 'fa' : 'en'}>{isFa ? 'نیمچه مصنوعی' : 'Podcast'}</a><button className="motion-toggle" aria-pressed={motion} aria-label={tr('Ambient motion')} onClick={() => setMotion(v => !v)}><i/> {tr('MOTION')} {motion ? tr('ON') : tr('OFF')}</button>{moreContent ? <button className="realm-status scroll-cue" aria-label={tr('Explore more on this page')} onClick={() => frame.current.scrollBy({top:frame.current.clientHeight*.75,behavior:motion ? 'smooth' : 'instant'})}>{tr('EXPLORE BELOW')} <b aria-hidden="true">↓</b></button> : <span className="realm-status"><i/> {tr('REALM ONLINE')}</span>}</footer>
     </div>
     <span className="world-caption">{tr('A PERSONAL REALM BY ALIREZA ASGARPOUR')}</span>
     {menu && <Navigation position={menu} path={path} close={close} navigate={navigate} tr={tr} localPath={localPath} isFa={isFa}/>}
@@ -82,7 +83,15 @@ export default function App() {
 }
 
 function Home({ navigate, tr, localPath, isFa }) {
-  return <section className="identity-page"><div className="roman-watermark" aria-hidden="true">III</div><p className="eyebrow">{tr('THE CURRENT RULER · EST. HADES')}</p><h1 className="identity-name">{isFa ? 'علیرضا عسگرپور' : 'ALIREZA'}<br/><span>“HADES”</span></h1><p className="identity-statement">{isFa ? tr('Turning myth, memory, and technology into cinematic worlds.') : <>Turning myth, memory, and technology<br className="desktop-break"/> into cinematic worlds.</>}</p><a className="home-invitation" href={localPath('/contact')} onClick={e => navigate(e,localPath('/contact'))}>{tr('EXPLORE WHAT WE CAN BUILD')} <span>↗</span></a><div className="identity-metrics"><div><strong>6+</strong><span>{tr('YEARS')}</span></div><div><strong>10+</strong><span>{tr('PROJECTS')}</span></div><div><strong>AI</strong><span>{tr('DIRECTOR')}</span></div><div><strong>{tr('Tehran')}</strong><span>{tr('IRAN')}</span></div></div></section>
+  return <><section className="identity-page"><div className="roman-watermark" aria-hidden="true">III</div><p className="eyebrow">{tr('THE CURRENT RULER · EST. HADES')}</p><h1 className="identity-name">{isFa ? 'علیرضا عسگرپور' : 'ALIREZA'}<br/><span>“HADES”</span></h1><p className="identity-statement">{isFa ? tr('Turning myth, memory, and technology into cinematic worlds.') : <>Turning myth, memory, and technology<br className="desktop-break"/> into cinematic worlds.</>}</p><a className="home-invitation" href={localPath('/contact')} onClick={e => navigate(e,localPath('/contact'))}>{tr('EXPLORE WHAT WE CAN BUILD')} <span>↗</span></a><div className="identity-metrics"><div><strong>6+</strong><span>{tr('YEARS')}</span></div><div><strong>10+</strong><span>{tr('PROJECTS')}</span></div><div><strong>AI</strong><span>{tr('DIRECTOR')}</span></div><div><strong>{tr('Tehran')}</strong><span>{tr('IRAN')}</span></div></div></section>
+    <section className="podcast-feature" aria-labelledby="podcast-feature-title">
+      <div className="podcast-feature-copy">
+        <p className="podcast-feature-kicker">{isFa ? 'یوتیوب + پادکست' : 'YOUTUBE + AUDIO PODCAST'}</p>
+        <h2 id="podcast-feature-title" lang="fa" dir="rtl">نیمچه مصنوعی</h2>
+        <p>{isFa ? 'گفت‌وگو دربارهٔ هنر، انیمیشن و هوش مصنوعی؛ با هادس. یک برنامه برای دیدن، و نسخه‌ای برای شنیدن.' : 'Art, animation and artificial intelligence, with Hades. A show to watch, with an audio edition to take along.'}</p>
+      </div>
+      <a className="podcast-feature-link" href="/podcast/">{isFa ? 'آشنایی با نیمچه مصنوعی' : 'Explore Nemche Masnooei'}</a>
+    </section></>
 }
 function Intro({ n, title, copy, tr = (value) => value }) { return <div className="intro"><p className="eyebrow">{n} / {tr('THE HADES ARCHIVE')}</p><h1>{title}</h1>{copy && <p>{copy}</p>}</div> }
 function About({ navigate, tr, localPath, isFa }) {

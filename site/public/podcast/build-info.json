@@ -1,0 +1,18 @@
+{
+  "name": "نیمچه مصنوعی",
+  "base": "/podcast/",
+  "canonicalUrl": "https://ialirezaaa.github.io/podcast/",
+  "publishedEpisodes": 0,
+  "plannedTopics": 3,
+  "routes": [
+    "",
+    "episodes/",
+    "episodes/human-behind-ai/",
+    "episodes/animation-beyond-prompt/",
+    "episodes/tools-with-purpose/",
+    "about/",
+    "follow/",
+    "brand/",
+    "privacy/"
+  ]
+}

@@ -97,7 +97,7 @@ export function prefixedUrl(value) {
   if(value.startsWith(ORIGIN+'/#'))return value
   if(value.startsWith(ORIGIN))return ORIGIN+prefixedUrl(value.slice(ORIGIN.length)||'/')
   if(!value.startsWith('/')||value.startsWith('//'))return value
-  if(/^\/(?:fa|hades)(?:\/|$)/.test(value)||value==='/hades.svg')return value
+  if(/^\/(?:fa|hades|podcast)(?:\/|$)/.test(value)||value==='/hades.svg')return value
   return GARDEN_PATH+value.slice(1)
 }
 export function prefixData(value) {
