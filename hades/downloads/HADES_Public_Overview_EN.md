@@ -105,3 +105,6 @@ Two 16:9 editable chapter-opening SVGs with unchanged original mark on a separat
 - [Download self-contained HTML · REVIEW](/hades/library/backgrounds/generated-imagery/HADES_Textile_Title_Offline_REVIEW.html)
 
 - [Material cut · three-shot editorial motion · REVIEW](/hades/library/backgrounds/generated-imagery/material-cut.html#en) — HTML; web previews only.
+
+
+- [Vermilion press reproduction proof · REVIEW](/hades/library/tools/press-reproduction-proof/#en) · [A4 vector PDF (EN)](/hades/library/tools/press-reproduction-proof/HADES_Press_Proof_EN_REVIEW.pdf). Physical printing and Mikhak OPEN.

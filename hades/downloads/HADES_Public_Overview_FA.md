@@ -105,3 +105,6 @@ Only #EF4B32 is approved. Logo originals unchanged; real phone/print/Mikhak/FINA
 - [دانلود HTML مستقل · REVIEW](/hades/library/backgrounds/generated-imagery/HADES_Textile_Title_Offline_REVIEW.html)
 
 - [برش متریال · موشن تدوینی سه‌نما · REVIEW](/hades/library/backgrounds/generated-imagery/material-cut.html#fa) — HTML; فقط پیش‌نمایش وب.
+
+
+- [آزمون بازتولید چاپ ورمیلیون · REVIEW](/hades/library/tools/press-reproduction-proof/#fa) · [A4 vector PDF (EN)](/hades/library/tools/press-reproduction-proof/HADES_Press_Proof_EN_REVIEW.pdf). چاپ واقعی و میخک OPEN.
