@@ -14,5 +14,9 @@
     "follow/",
     "brand/",
     "privacy/"
+  ],
+  "nonIndexRoutes": [
+    "manage/",
+    "404.html"
   ]
 }
