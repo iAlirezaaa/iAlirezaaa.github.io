@@ -2229,13 +2229,13 @@
         "/fa/blog/controlnet-depth/",
         "/fa/blog/diffusion-from-noise/",
         "/fa/blog/dreambooth-character-continuity/",
+        "/fa/blog/image-generation-seed/",
         "/fa/blog/notes/start/",
         "/fa/blog/notes/seed/",
         "/fa/blog/notes/latent-diffusion/",
         "/fa/blog/notes/noise/",
         "/fa/blog/notes/ddpm/",
-        "/fa/blog/notes/artificial-intelligence/",
-        "/fa/blog/image-generation-seed/"
+        "/fa/blog/notes/artificial-intelligence/"
       ],
       "headings": [
         {
@@ -2288,10 +2288,10 @@
         "/fa/blog/controlnet-depth/",
         "/fa/blog/diffusion-from-noise/",
         "/fa/blog/dreambooth-character-continuity/",
+        "/fa/blog/image-generation-seed/",
         "/fa/blog/notes/diffusion/",
         "/fa/blog/notes/noise/",
-        "/fa/blog/notes/artificial-intelligence/",
-        "/fa/blog/image-generation-seed/"
+        "/fa/blog/notes/artificial-intelligence/"
       ],
       "headings": [
         {
@@ -2342,9 +2342,9 @@
         "/fa/blog/controlnet-depth/",
         "/fa/blog/diffusion-from-noise/",
         "/fa/blog/dreambooth-character-continuity/",
+        "/fa/blog/image-generation-seed/",
         "/fa/blog/notes/diffusion/",
-        "/fa/blog/notes/ddpm/",
-        "/fa/blog/image-generation-seed/"
+        "/fa/blog/notes/ddpm/"
       ],
       "headings": [
         {
@@ -2395,12 +2395,12 @@
         "/fa/blog/controlnet-depth/",
         "/fa/blog/diffusion-from-noise/",
         "/fa/blog/dreambooth-character-continuity/",
+        "/fa/blog/image-generation-seed/",
         "/fa/blog/notes/diffusion/",
         "/fa/blog/notes/seed/",
         "/fa/blog/notes/latent-diffusion/",
         "/fa/blog/notes/ddpm/",
-        "/fa/blog/notes/artificial-intelligence/",
-        "/fa/blog/image-generation-seed/"
+        "/fa/blog/notes/artificial-intelligence/"
       ],
       "headings": [
         {
@@ -2452,10 +2452,10 @@
         "/fa/blog/controlnet-depth/",
         "/fa/blog/diffusion-from-noise/",
         "/fa/blog/dreambooth-character-continuity/",
+        "/fa/blog/image-generation-seed/",
         "/fa/blog/notes/diffusion/",
         "/fa/blog/notes/latent-diffusion/",
-        "/fa/blog/notes/noise/",
-        "/fa/blog/image-generation-seed/"
+        "/fa/blog/notes/noise/"
       ],
       "headings": [
         {
@@ -3616,7 +3616,7 @@
     "/fa/garden/artificial-intelligence/": "/fa/blog/notes/artificial-intelligence/"
   },
   "assets": {
-    "/fa/garden/~random/index.html": "fd072d78f8bb47d1dc2f9f7669080de887e4184092208bce7135f473a6b53199",
+    "/fa/garden/~random/index.html": "5f5dcb15229b77f79649b681c150b828c7a2d35404ae746b2cc1540a12fb2651",
     "/fa/garden/404/index.html": "a3e6acf89309ebbf65eab71e3dd99beebe2f35d10dae51edbf0566ab3fe3e356",
     "/fa/blog/categories/fundamentals/index.html": "bdfe9cd05fe4989dec686d1566b8119f384b3ed86e4960a71269d124438f9f6a",
     "/fa/blog/categories/index.html": "4bb1c3b48dd3b6d7ba01936fe9108742d49f2b663193ede478ec86f4f42da887",
@@ -3664,11 +3664,11 @@
     "/fa/blog/notes/cinema/camera-movements/index.html": "74dc4b45bfedc8db1c2648969da88461b54ac7fd64f8c9a18650fb0d05ca1c8d",
     "/fa/blog/notes/cinema/camera-position-before-lens/index.html": "9e828ebbd307388b834f4cf042db6b9257b52c54479e312535166cf94bdf3d13",
     "/fa/blog/notes/cinema/index.html": "cb9f22b55974a41c60903fc04c3d105f82fd3af0b506b74c69e55c882b3c0a0e",
-    "/fa/blog/notes/ddpm/index.html": "9e2bd9875111853d789ff6d1f802d671763f79df66b57a087b50230bead44fca",
-    "/fa/blog/notes/diffusion/index.html": "c4265be3639bf97cd9fb4b05a881750a86275a5fc6dc64790186d52275b869af",
-    "/fa/blog/notes/latent-diffusion/index.html": "14a43031303ece5a10d6545a16688d7dcf95f699e8145eb2e4301a65c459f29e",
-    "/fa/blog/notes/noise/index.html": "72e94150cfda2b993beea46e0747a2a000c1a61eb088aa30f5619f62f1c51fe2",
-    "/fa/blog/notes/seed/index.html": "fe3efb8848715375b1a09a715be224ab470081d946e997a8b2fb4284b19a2bc9",
+    "/fa/blog/notes/ddpm/index.html": "9ee2920c1135c1299ed0fa29f7b964d683e1bbe210c0d0384fd17e989d5430d7",
+    "/fa/blog/notes/diffusion/index.html": "2889a974ca26a201dfbbf2dac6f9f845b44551ec7221119f1af3298303043772",
+    "/fa/blog/notes/latent-diffusion/index.html": "054132edd9267e5281117e0053d7420ec49a52afcdcc5a3b815a2ce324116bc6",
+    "/fa/blog/notes/noise/index.html": "ceb3b2d9cca12ee83ffad50a14924c6c3fca4efd717f3626ad972650d182d458",
+    "/fa/blog/notes/seed/index.html": "8272af6f98ec5c418f2a3ba9da4ba3f8cd720750bf8258875e8724b3a9f80a09",
     "/fa/blog/notes/start/index.html": "188beb7774767e4daa06a4ad521bddcee49fe2cea7ec3e457bb598f305e7e92c",
     "/fa/blog/rife-frame-interpolation/index.html": "d7cb507b2f67be75a815e7a348311018bafced3ce4bc8a96c4a0c56c71902ae3",
     "/fa/blog/tags/ai-basics/index.html": "18f8e149331d35c0c862617db9f7c4534345489b44b980d4800ea19e9c81e3af",
@@ -3689,12 +3689,12 @@
     "/fa/blog/tags/python/index.html": "de195f7ee0cc8f883e9aa30f6089255030fa286275b266f92dae99d5d99ae0d6",
     "/fa/blog/tags/rife/index.html": "d82dda5a79b97561d9f8981903faf03a4163431dde59f0eebb75be1f839d0b51",
     "/fa/blog/tags/workflow/index.html": "a2302030e168a104667c207f81c1b69d81b6345453b686e5e89b7b273c7a096f",
-    "/fa/garden/feed.xml": "4d3393478e859f9bc8a1b1410f7c1a433cb3cfdaa95f8651f1f9cba465d3f8d2",
+    "/fa/garden/feed.xml": "e7d073a080d6b47304c8722772d7b2d83a9552405276e35059f0ab94b857f0c9",
     "/fa/garden/filetree.html": "632245a14627b3798e5e48867b5e2c393177dee6258d9b94e0438be554332916",
     "/fa/garden/fonts/mikhak.woff2": "18e507e1ae85db40fac1ae651655ebdf5b7ec990835328bdede753ce6654007a",
     "/fa/garden/fonts/OFL.txt": "071f566f77f4d56b39c15c9f685bc8806b04a1a9543ad6c5f3806497996d046f",
     "/fa/garden/fonts/SOURCE.md": "8d713ad6f9a79d8aa839839ed00e4eec8739082a70d02fad9045ebadde8d9c27",
-    "/fa/garden/graph.json": "f45866223d5f31effd20b99651afbd201e24646008b5af46835c7aa541dc8a0b",
+    "/fa/garden/graph.json": "136b12395c4c09d507f117c5a79a1a5a4844182e550e6e2c96de07f739f5c9de",
     "/fa/garden/img/default-note-icon.svg": "82297d74920cc15bdf2ab0dc6c00d37db6ec32b4bcf5e43f27ee3b9bf728c4a8",
     "/fa/garden/img/fonts/epilogue-latin-ext-wght-normal.woff2": "8026084714d57bf555eb958d7ec15bd5dc71b75ba79490111711300af524b645",
     "/fa/garden/img/fonts/epilogue-latin-wght-normal.woff2": "943ab208b058dbb0a8b257c02d6d9cfe5932a72c4deea8c77d192111c7c14519",
@@ -3756,8 +3756,8 @@
     "/fa/garden/scripts/reader-tools.js": "ce941cf8b83b556bfdfe4d0b33a41078d92f8d6e8a93baea2c67b4e1d144db6e",
     "/fa/garden/scripts/reading-trail.js": "3758fa922dc0482756a06971b13eb04c98f25a50af5b7bb2a510b0f39e3e8630",
     "/fa/garden/scripts/workspace-panes.js": "9ee7449ed9f04d9758c6f89c854782cce538afb6b74147c6ddd4cbfc66751268",
-    "/fa/garden/searchIndex.json": "8549181031741ada64d5e44ab19c44fa33b9a387668c6a4ec97ecb24c6bcbf2e",
-    "/fa/garden/sitemap.xml": "3674ec8af0e9ad2d5c885314f672bcb1d147ad4b72a2d791fd297bb9a551476b",
+    "/fa/garden/searchIndex.json": "524ed9d1d4ef3843f978734203e2fcfbb8c60143c1127665a0a684650d64c36b",
+    "/fa/garden/sitemap.xml": "bb0d1f0e62879c0bbb309151074868d574de601ab26d36fce0b478d36d4dc5cf",
     "/fa/garden/styles/custom-style.css": "e230d094db3d021ddaa2541c9bc96d31c777052b9cf34b07a3beb7d524e95867",
     "/fa/garden/styles/custom-style.css.map": "96fd2d10919de215cbdd74f73d1267c6072d3b485bd93ce0cc2a12eac994a470",
     "/fa/garden/styles/digital-garden-base.css": "06e0836918a64e96300e3c46d9d8c9bf4656a73ccf2f7b79009cdc3ed9184d92",
