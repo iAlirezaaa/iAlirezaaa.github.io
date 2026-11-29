@@ -1,6 +1,7 @@
 {
   "repository": "https://github.com/iAlirezaaa/OneByOne",
-  "commit": "73a133f498931c5db98ee35c26ebd1cb9f689bc6",
+  "commit": "21f9af0135b9ae5f5cdd6ab3fffd1ddeb1f54f9f",
+  "version": "1.1.0",
   "base": "/OneByOne/",
-  "note": "Exact public source snapshot. Edit OneByOne first; synchronize this snapshot for publication."
+  "note": "Generated snapshot. Edit the OneByOne repository, not this copy."
 }
