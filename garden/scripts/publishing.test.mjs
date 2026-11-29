@@ -37,6 +37,9 @@ test('garden subpath adapter preserves main-site articles, code operations and e
   assert.equal(prefixedUrl('/noise/'),'/fa/garden/noise/')
   assert.equal(prefixedUrl('/fa/blog/a/'),'/fa/blog/a/')
   assert.equal(prefixedUrl('/fa/work/'),'/fa/work/')
+  assert.equal(prefixedUrl('/podcast/'),'/podcast/')
+  assert.equal(prefixedUrl('https://ialirezaaa.github.io/podcast/episodes/'),'https://ialirezaaa.github.io/podcast/episodes/')
+  assert.equal(prefixText('<a href="/podcast/">نیمچه مصنوعی</a>','.html'),'<a href="/podcast/">نیمچه مصنوعی</a>')
   const source='<a href="/">خانه</a><a href="/fa/blog/a/">مقاله</a><link href="/styles/x.css"><script>const path = url.split("/");fetch("/graph.json");</script><link rel="canonical" href="https://ialirezaaa.github.io/noise/">'
   const adapted=prefixText(source,'.html')
   assert.match(adapted,/href="\/fa\/garden\/"/)

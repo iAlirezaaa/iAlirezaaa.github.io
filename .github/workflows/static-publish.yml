@@ -100,12 +100,12 @@ jobs:
         run: |
           set -euo pipefail
           built_source_ref="$(git rev-parse HEAD)"
-          rm -rf index.html 404.html assets about work systems contact fa HadesRealm sitemap.xml robots.txt
+          rm -rf index.html 404.html assets about work systems contact fa HadesRealm podcast sitemap.xml robots.txt
           cp -a site/dist/. .
           touch .nojekyll
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- index.html 404.html assets about work systems contact fa hades HadesRealm site/public/HadesRealm site/public/hades/library/backgrounds sitemap.xml robots.txt .nojekyll googleb94d773f21def0ef.html
+          git add -A -- index.html 404.html assets about work systems contact fa hades HadesRealm podcast site/public/HadesRealm site/public/hades/library/backgrounds sitemap.xml robots.txt .nojekyll googleb94d773f21def0ef.html
           if git diff --cached --quiet; then
             echo "Generated output already matches the repository."
             exit 0

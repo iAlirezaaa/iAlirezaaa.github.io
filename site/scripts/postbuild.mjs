@@ -56,7 +56,8 @@ function documentFor(page, language) {
   const languageLink = language === 'fa'
     ? '<a href="' + english + '" hreflang="en" lang="en">English</a>'
     : '<a href="' + persian + '" hreflang="fa" lang="fa">نسخهٔ فارسی</a>'
-  const navigation = pages.map((item, index) => '<a href="' + urlFor(item, language) + '">' + names[index] + '</a>').join(' · ') + blogLink + ' · ' + languageLink
+  const podcastLink = ' · <a href="' + base + 'podcast/">' + (language === 'fa' ? 'نیمچه مصنوعی؛ یوتیوب و پادکست' : 'Nemche Masnooei · YouTube & Podcast') + '</a>'
+  const navigation = pages.map((item, index) => '<a href="' + urlFor(item, language) + '">' + names[index] + '</a>').join(' · ') + blogLink + podcastLink + ' · ' + languageLink
   const accounts = [
     ['LinkedIn', 'https://ae.linkedin.com/in/ialirezaaa'],
     ['Instagram', 'https://www.instagram.com/hades.3rd/'],
@@ -89,6 +90,21 @@ for (const page of pages) {
   for (const language of ['en', 'fa']) {
     const url = urlFor(page, language)
     entries.push('  <url>\n    <loc>' + url + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <xhtml:link rel="alternate" hreflang="en" href="' + urlFor(page, 'en') + '"/>\n    <xhtml:link rel="alternate" hreflang="fa" href="' + urlFor(page, 'fa') + '"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="' + urlFor(page, 'en') + '"/>\n  </url>')
+  }
+}
+// Podcast pages are a standalone app copied from public. Include actual,
+// indexable documents without replacing their own markup or canonical metadata.
+const podcastDirectory = path.join(dist, 'podcast')
+if (fs.existsSync(podcastDirectory)) {
+  const podcastPages = fs.readdirSync(podcastDirectory, { recursive: true })
+    .filter(file => file === 'index.html' || file.endsWith('/index.html'))
+    .sort()
+  for (const file of podcastPages) {
+    const html = fs.readFileSync(path.join(podcastDirectory, file), 'utf8')
+    const metaTags = html.match(/<meta\b[^>]*>/gi) || []
+    if (metaTags.some(tag => /\bname=["']robots["']/i.test(tag) && /\bnoindex\b/i.test(tag))) continue
+    const url = base + 'podcast/' + file.replace(/index\.html$/, '')
+    entries.push('  <url>\n    <loc>' + esc(url) + '</loc>\n  </url>')
   }
 }
 // Hades Realm is a standalone app copied from public; never render it with the portfolio shell.

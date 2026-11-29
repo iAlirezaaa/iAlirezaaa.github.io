@@ -40,6 +40,49 @@ const realmDocument = parseHTML(realmFile)
 assert.equal(realmDocument.querySelector('link[rel="canonical"]')?.getAttribute('href'), realmURL, 'Hades Realm must keep its own canonical URL')
 assert.ok(!realmDocument.querySelector('[data-static-portfolio]'), 'Hades Realm must remain a standalone app')
 expectedSitemapURLs.add(realmURL)
+// The podcast has independently built documents under its own deployment base.
+// Discover them from disk so the main sitemap cannot silently omit an episode,
+// and verify their identity instead of treating them as portfolio routes.
+const podcastDirectory = path.join(dist, 'podcast')
+assert.ok(fs.existsSync(path.join(podcastDirectory, 'index.html')), 'Built podcast entry is missing from the portfolio output')
+const podcastBuild = JSON.parse(read(path.join(podcastDirectory, 'build-info.json')))
+assert.equal(podcastBuild.base, '/podcast/', 'Podcast assets must target the main-site deployment base')
+assert.equal(podcastBuild.canonicalUrl, origin + 'podcast/', 'Podcast must keep its production canonical root')
+const podcastURLs = new Set()
+for (const file of walk(podcastDirectory).filter(file => path.basename(file) === 'index.html')) {
+  const document = parseHTML(file)
+  const actual = new URL(path.relative(dist,file).split(path.sep).join('/').replace(/index\.html$/, ''),origin).href
+  assert.equal(document.querySelector('html')?.getAttribute('lang'), 'fa', 'Podcast language missing: ' + actual)
+  assert.equal(document.querySelector('html')?.getAttribute('dir'), 'rtl', 'Podcast RTL direction missing: ' + actual)
+  assert.equal(document.querySelectorAll('link[rel="canonical"]').length, 1, 'Podcast must have exactly one canonical: ' + actual)
+  assert.equal(document.querySelector('link[rel="canonical"]')?.getAttribute('href'), actual, 'Podcast page must have a self canonical: ' + actual)
+  assert.equal(document.querySelector('meta[property="og:url"]')?.getAttribute('content'), actual, 'Wrong podcast Open Graph URL: ' + actual)
+  assert.ok(document.querySelector('title')?.text.trim(), 'Missing podcast title: ' + actual)
+  assert.ok(document.querySelector('meta[name="description"]')?.getAttribute('content')?.trim(), 'Missing podcast description: ' + actual)
+  assert.equal(document.querySelectorAll('h1').length, 1, 'Podcast page must keep one primary heading: ' + actual)
+  assert.ok(document.querySelector('main#main'), 'Podcast page must keep its standalone main content: ' + actual)
+  assert.ok(!document.querySelector('[data-static-portfolio]'), 'Podcast must remain a standalone app: ' + actual)
+  for (const element of document.querySelectorAll('[href],[src]')) {
+    const reference = element.getAttribute('src') || element.getAttribute('href')
+    if (!reference?.startsWith('/') || reference.startsWith('//')) continue
+    const pathname = decodeURIComponent(new URL(reference, origin).pathname)
+    assert.ok(pathname.startsWith('/podcast/'), 'Podcast local URL escapes its deployment base: ' + reference)
+    const target = path.resolve(dist, '.' + pathname)
+    assert.ok(target === podcastDirectory || target.startsWith(podcastDirectory + path.sep), 'Podcast local URL escapes its output directory: ' + reference)
+    assert.ok(fs.existsSync(target), 'Podcast local target is missing: ' + reference)
+    if (fs.statSync(target).isDirectory()) assert.ok(fs.existsSync(path.join(target, 'index.html')), 'Podcast route has no document: ' + reference)
+  }
+  const robots = document.querySelector('meta[name="robots"]')?.getAttribute('content') || ''
+  if (robots.toLowerCase().split(/[\s,]+/).includes('noindex')) continue
+  podcastURLs.add(actual)
+  expectedSitemapURLs.add(actual)
+}
+assert.ok(Array.isArray(podcastBuild.routes), 'Podcast build must declare its published routes')
+assert.deepEqual(podcastBuild.routes.map(route => new URL(route, origin + 'podcast/').href).sort(), [...podcastURLs].sort(), 'Podcast build metadata must match every eligible output document exactly once')
+const podcastSitemap = read(path.join(podcastDirectory, 'sitemap.xml'))
+const podcastSitemapURLs = [...podcastSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].replaceAll('&amp;', '&'))
+assert.deepEqual(podcastSitemapURLs.sort(), [...podcastURLs].sort(), 'Podcast sitemap must match every eligible output document exactly once')
+assert.match(read(path.join(podcastDirectory, '404.html')), /name="robots" content="noindex/)
 for (const file of ['fa/blog','fa/garden'].flatMap(route => walk(path.join(dist,route))).filter(file => file.endsWith('index.html'))) {
   const document = parseHTML(file)
   const robots = document.querySelector('meta[name="robots"]')?.getAttribute('content') || ''
@@ -50,7 +93,7 @@ for (const file of ['fa/blog','fa/garden'].flatMap(route => walk(path.join(dist,
   assert.equal(new URL(canonical).href, actual, 'Eligible page must have a self canonical: ' + actual)
   expectedSitemapURLs.add(actual)
 }
-assert.deepEqual([...sitemapURLs].sort(), [...expectedSitemapURLs].sort(), 'Sitemap must include Hades Realm and every eligible portfolio, article and note page exactly once')
+assert.deepEqual([...sitemapURLs].sort(), [...expectedSitemapURLs].sort(), 'Sitemap must include Hades Realm and every eligible portfolio, podcast, article and note page exactly once')
 assert.equal([...sitemap.matchAll(/hreflang="fa"/g)].length, endpoints.length * 2)
 assert.equal([...sitemap.matchAll(/hreflang="en"/g)].length, endpoints.length * 2)
 
@@ -78,6 +121,7 @@ for (const route of endpoints) {
     const alternate = portfolio.querySelector('a[hreflang="' + targetLang + '"]')
     assert.equal(alternate?.getAttribute('href'), pageUrl(route, targetLang), 'Wrong canonical language link: ' + url)
     if (lang === 'fa') assert.ok(portfolio.querySelector('a[href="' + origin + 'fa/blog/"]'), 'Missing initial blog link')
+    assert.ok(portfolio.querySelector('a[href="' + origin + 'podcast/"]'), 'Missing initial podcast link: ' + url)
     assert.ok(html.includes('<noscript>'), 'Missing no-JS help')
     assert.equal(html.includes('href="' + origin + 'fa/blog/"'), lang === 'fa', 'Blog link should appear only in Persian')
     const match = html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)
@@ -135,6 +179,7 @@ const googleVerificationFile = read(path.join(dist, 'googleb94d773f21def0ef.html
 assert.equal(googleVerificationFile, 'google-site-verification: googleb94d773f21def0ef.html', 'Google Search Console HTML verification file must remain exact')
 const blog = read(fileFor('blog', 'fa'))
 const blogDocument = parse(blog)
+assert.ok(blogDocument.querySelector('a[href="/podcast/"]'), 'Published blog shell must link to the podcast without a garden prefix')
 for (const slug of ['categories','tags']) {
   const route = '/fa/blog/' + slug + '/'
   const directory = parseHTML(path.join(dist,route,'index.html'))
@@ -313,4 +358,5 @@ for (const entry of blogEntries) {
   assert.equal(image.toString('ascii',8,12),'WEBP')
 }
 console.log('Persian blog in Digital Garden, eligible sitemap, original articles/media/schema and reading controls: PASS')
+console.log('Standalone podcast: ' + podcastURLs.size + ' eligible pages, canonical URLs, deployment paths, sitemap and site/blog links: PASS')
 console.log('SEO, language routing, project translations, five official links and ten portfolio pages: PASS')

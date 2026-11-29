@@ -1,0 +1,122 @@
+name: Publish Nemche podcast content
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: 'Podcast branch, tag or commit to publish'
+        required: true
+        default: main
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nemche-podcast-content
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read podcast source
+        uses: actions/checkout@v4
+        with:
+          repository: iAlirezaaa/Podcast
+          ref: ${{ inputs.source_ref }}
+          path: podcast-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate and build the podcast
+        working-directory: podcast-source
+        run: |
+          npm test
+          npm run build:main
+          npm run check
+      - name: Record the exact source revision
+        working-directory: podcast-source
+        run: |
+          node --input-type=module <<'NODE'
+          import { writeFileSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+          writeFileSync('dist/source-provenance.json', JSON.stringify({
+            repository: 'https://github.com/iAlirezaaa/Podcast',
+            commit,
+            sourceHasUncommittedChanges: false,
+            base: '/podcast/',
+            note: 'Generated snapshot; edit the Podcast repository, then run its sync:main script.'
+          }, null, 2));
+          NODE
+      - name: Keep the validated build
+        uses: actions/upload-artifact@v4
+        with:
+          name: nemche-content
+          path: podcast-source/dist
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Open the latest main website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Read the validated podcast build
+        uses: actions/download-artifact@v4
+        with:
+          name: nemche-content
+          path: _podcast_build
+      - name: Update only the podcast snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f _podcast_build/index.html
+          test -f _podcast_build/source-provenance.json
+          mkdir -p site/public/podcast
+          rsync -a --delete _podcast_build/ site/public/podcast/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- site/public/podcast
+          if git diff --cached --quiet; then
+            echo 'The podcast snapshot already matches the selected source.'
+            exit 0
+          fi
+          podcast_base_ref="$(git rev-parse HEAD)"
+          git commit -m 'Publish updated Nemche podcast content'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch origin main
+            if ! git diff --quiet "$podcast_base_ref" origin/main -- site/public/podcast; then
+              echo '::error::Podcast content changed concurrently. Preserving the newer remote content; rerun after reviewing it.'
+              exit 1
+            fi
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              exit 1
+            fi
+            podcast_base_ref="$(git rev-parse origin/main)"
+          done
+          echo '::error::Could not publish without overwriting a concurrent change.'
+          exit 1
+      - name: Start the existing website publishing workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run static-publish.yml --repo "$GITHUB_REPOSITORY" --ref main
+          gh workflow run portfolio.yml --repo "$GITHUB_REPOSITORY" --ref main
+          echo '### Podcast source synchronized' >> "$GITHUB_STEP_SUMMARY"
+          echo 'The existing portfolio publishing workflows are building the updated website.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Website: https://ialirezaaa.github.io/podcast/' >> "$GITHUB_STEP_SUMMARY"

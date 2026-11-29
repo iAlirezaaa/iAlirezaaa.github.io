@@ -1,0 +1,68 @@
+/* A native entry to the independent podcast site, within the portfolio frame. */
+.podcast-footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: #d5b8a5;
+  font: 400 .875rem/1.5 var(--fa-font, sans-serif);
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.podcast-footer-link:hover,
+.podcast-footer-link:focus-visible { color: #EF4B32; }
+.podcast-feature {
+  margin: 0 5.3% 32px;
+  padding: 32px 0 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.podcast-feature-copy { max-width: 620px; }
+.podcast-feature-kicker {
+  color: #EF4B32;
+  font: 400 .875rem/1.5 var(--fa-font, sans-serif);
+  letter-spacing: .04em;
+}
+.podcast-feature h2 {
+  width: fit-content;
+  margin: 12px 0;
+  color: var(--paper);
+  font: 650 clamp(2rem, 4cqw, 3.25rem)/1.5 var(--fa-font, Tahoma, sans-serif);
+  letter-spacing: -.025em;
+}
+.podcast-feature-copy > p:last-child {
+  color: var(--muted);
+  font: 400 1rem/1.9 var(--fa-font, sans-serif);
+}
+.podcast-feature-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 10px 18px;
+  border: 1px solid #8b493b;
+  color: var(--paper);
+  font: 400 .875rem/1.75 var(--fa-font, sans-serif);
+  text-align: center;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease;
+}
+.podcast-feature-link:hover,
+.podcast-feature-link:focus-visible { background: #ef4b3214; border-color: #EF4B32; }
+.command-menu nav .podcast-menu-link { border-top: 1px solid var(--line); margin-top: 8px; }
+.command-menu nav .podcast-menu-link > span { font-family: var(--fa-font, var(--display)); }
+.command-menu nav .podcast-menu-link em { font-size: .875rem; line-height: 1.8; }
+@media (max-width: 800px) {
+  .podcast-feature { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 650px) {
+  .podcast-feature { margin: 0 7% 28px; padding-top: 28px; gap: 20px; }
+  .podcast-feature-link { width: 100%; }
+  .podcast-footer-link { font-size: .875rem; }
+}
+@media print { .podcast-feature, .podcast-footer-link { display: none; } }
