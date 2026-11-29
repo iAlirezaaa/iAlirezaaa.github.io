@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10"><resources><format id="r1" frameDuration="1/24s" width="1280" height="720"/><asset id="r2" name="HADES_Seam_Classic_16x9_REVIEW" start="0s" duration="4s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file:///Users/Shared/HADES_Seam_Classic_16x9_REVIEW.mp4"/></asset></resources><project name="HADES_Seam_Classic_16x9_REVIEW"><sequence format="r1" duration="4s" tcStart="0s" tcFormat="NDF"><spine><asset-clip ref="r2" name="HADES_Seam_Classic_16x9_REVIEW" offset="0s" start="0s" duration="4s">
+<marker start="0/24s" duration="1/24s" value="Outgoing hold · 0–4"/>
+<marker start="5/24s" duration="1/24s" value="Wipe to middle · 5–42"/>
+<marker start="43/24s" duration="1/24s" value="Middle hold · 43–52"/>
+<marker start="53/24s" duration="1/24s" value="Wipe to incoming · 53–90"/>
+<marker start="91/24s" duration="1/24s" value="Incoming hold · 91–95"/>
+</asset-clip></spine></sequence></project></fcpxml>
