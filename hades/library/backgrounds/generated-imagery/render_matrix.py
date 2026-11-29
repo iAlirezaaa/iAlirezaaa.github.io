@@ -5,14 +5,15 @@ Requires Playwright, Chromium, FFmpeg and ffprobe. Default: 6 cross-language pro
 import argparse, json, pathlib, shutil, subprocess, tempfile, hashlib
 from playwright.sync_api import sync_playwright
 SIZES={'16:9':(640,360),'1:1':(360,360),'9:16':(360,640)}
-def render(editor,image,out,all_cases=False):
+def render(editor,image,out,all_cases=False,only=None):
     out.mkdir(parents=True,exist_ok=True)
     results=[]
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox'])
         for ri,(ratio,(w,h)) in enumerate(SIZES.items()):
             for mi,mode in enumerate(('modern','classic')):
-                for lang in (('en','fa') if all_cases else (('en','fa')[(ri+mi)%2],)):
+                for lang in (('en','fa') if all_cases or only else (('en','fa')[(ri+mi)%2],)):
+                    if only and (ratio,mode,lang)!=tuple(only): continue
                     page=browser.new_page(viewport={'width':max(w+40,430),'height':1100},device_scale_factor=2,reduced_motion='no-preference')
                     page.set_content(editor.read_text(encoding='utf-8')); page.evaluate("lang=>{location.hash=lang;window.dispatchEvent(new Event('hashchange'))}",lang)
                     page.locator('#file').set_input_files(str(image.resolve()))
@@ -46,5 +47,6 @@ def render(editor,image,out,all_cases=False):
 if __name__=='__main__':
     a=argparse.ArgumentParser(description=__doc__)
     for key in ('editor','image','out'): a.add_argument(key,type=pathlib.Path)
-    a.add_argument('--all',action='store_true'); args=a.parse_args()
-    render(args.editor,args.image,args.out,args.all)
+    a.add_argument('--all',action='store_true'); a.add_argument('--only',nargs=3,metavar=('RATIO','MODE','LANG')); args=a.parse_args()
+    if args.only and (args.only[0] not in SIZES or args.only[1] not in ('classic','modern') or args.only[2] not in ('en','fa')): a.error('invalid --only combination')
+    render(args.editor,args.image,args.out,args.all,args.only)
