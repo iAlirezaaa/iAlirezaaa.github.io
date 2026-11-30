@@ -122,3 +122,5 @@ Two 16:9 editable chapter-opening SVGs with unchanged original mark on a separat
 - [Current — painted editorial · REVIEW](/hades/library/backgrounds/generated-imagery/current.html#en) — 192 × 108 REVIEW preview only; generated abstract painting; full-resolution hosting OPEN.
 
 - [Refraction · Optical Studies 01 · REVIEW](/hades/library/backgrounds/generated-imagery/refraction.html#en) — 192 × 108 REVIEW preview only; generated optical study; full-resolution hosting OPEN.
+
+- [Symbiosis · Organic Macro 01 · REVIEW](/hades/library/backgrounds/generated-imagery/symbiosis.html#en) — 160 × 90 REVIEW preview only; generated organic macro editorial; full-resolution hosting OPEN.

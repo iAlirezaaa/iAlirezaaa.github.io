@@ -122,3 +122,5 @@ Only #EF4B32 is approved. Logo originals unchanged; real phone/print/Mikhak/FINA
 - [جریان — تصویرسازی نقاشانه · REVIEW](/hades/library/backgrounds/generated-imagery/current.html#fa) — فقط پیش‌نمایش REVIEW با ابعاد ۱۹۲ × ۱۰۸؛ نقاشی انتزاعی تولیدشده؛ میزبانی فایل اصلی OPEN.
 
 - [شکست نور · مطالعات اپتیکی ۰۱ · REVIEW](/hades/library/backgrounds/generated-imagery/refraction.html#fa) — فقط پیش‌نمایش REVIEW با ابعاد ۱۹۲ × ۱۰۸؛ مطالعهٔ اپتیکی تولیدشده؛ میزبانی فایل اصلی OPEN.
+
+- [هم‌زیستی · ماکروی طبیعت ۰۱ · REVIEW](/hades/library/backgrounds/generated-imagery/symbiosis.html#fa) — فقط پیش‌نمایش REVIEW با ابعاد ۱۶۰ × ۹۰؛ تصویرسازی ماکروی طبیعت؛ میزبانی فایل اصلی OPEN.
