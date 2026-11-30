@@ -86,6 +86,7 @@ jobs:
           relative.extend(["library/backgrounds/generated-imagery/confluence.html","library/backgrounds/generated-imagery/confluence-preview.review.webp"])
           relative.extend(["library/backgrounds/generated-imagery/voyage.html","library/backgrounds/generated-imagery/voyage-preview.review.webp"])
           relative.extend(["library/backgrounds/generated-imagery/contour.html","library/backgrounds/generated-imagery/contour-1-preview.review.webp","library/backgrounds/generated-imagery/contour-2-preview.review.webp"])
+          relative.extend(["library/backgrounds/generated-imagery/shoal.html","library/backgrounds/generated-imagery/shoal-1-preview.review.webp","library/backgrounds/generated-imagery/shoal-2-preview.review.webp"])
           print("DEPLOYED REVISION", __import__("subprocess").check_output(["git","rev-parse","HEAD"],text=True).strip(),flush=True)
           for item in relative:
             local=root/"hades"/item
