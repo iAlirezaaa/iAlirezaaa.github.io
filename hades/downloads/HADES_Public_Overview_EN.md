@@ -108,3 +108,5 @@ Two 16:9 editable chapter-opening SVGs with unchanged original mark on a separat
 
 
 - [Vermilion press reproduction proof · REVIEW](/hades/library/tools/press-reproduction-proof/#en) · [A4 vector PDF (EN)](/hades/library/tools/press-reproduction-proof/HADES_Press_Proof_EN_REVIEW.pdf). Physical printing and Mikhak OPEN.
+
+- [Passage — Mythic Objects 02 · REVIEW](/hades/library/backgrounds/generated-imagery/passage.html#en) · [WebP 160 × 240](/hades/library/backgrounds/generated-imagery/passage-preview.review.webp) (preview only).
