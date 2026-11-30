@@ -64,3 +64,5 @@ SVG طرح حاوی متن و ساختار وکتوری قابل‌ویرایش 
 - هم‌آفرینی — همکاری خلاق، پیش‌نمایش REVIEW (فایل اصلی OPEN): [اثر و راهنما](/hades/library/backgrounds/generated-imagery/confluence.html#fa)
 
 - سفر — مناظر سینمایی، پیش‌نمایش REVIEW (فایل اصلی OPEN): [اثر و راهنما](/hades/library/backgrounds/generated-imagery/voyage.html#fa)
+
+- تخیل رنگی — دو تصویرسازی چاپ‌دستی گیاهی، پیش‌نمایش REVIEW (فایل اصلی OPEN): [اثر و راهنما](/hades/library/backgrounds/generated-imagery/chromatic.html#fa)

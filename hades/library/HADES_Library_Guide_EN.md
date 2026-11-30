@@ -61,3 +61,5 @@ Two new source-editable standalone SVGs for 16:9 Dark and 1:1 Charcoal; existing
 - Confluence — creative collaboration, REVIEW preview (native file OPEN): [Artwork and guide](/hades/library/backgrounds/generated-imagery/confluence.html#en)
 
 - Voyage — cinematic coastal landscape, REVIEW preview (native file OPEN): [Artwork and guide](/hades/library/backgrounds/generated-imagery/voyage.html#en)
+
+- Chromatic Imagination — two botanical print studies, REVIEW previews (native files OPEN): [Artwork and guide](/hades/library/backgrounds/generated-imagery/chromatic.html#en)
