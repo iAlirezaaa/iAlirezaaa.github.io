@@ -57,3 +57,5 @@ Two new source-editable standalone SVGs for 16:9 Dark and 1:1 Charcoal; existing
 - [Two-face textile hang tag](/hades/library/backgrounds/generated-imagery/textile-tag.html#en) · PUBLIC REVIEW. Editable 55 × 90 mm faces; keep the WebP next to the HTML. Physical print OPEN.
 
 - [Symbiosis · Organic Macro 01 · REVIEW](/hades/library/backgrounds/generated-imagery/symbiosis.html#en) — 160 × 90 REVIEW preview only; generated organic macro editorial; full-resolution hosting OPEN.
+
+- Confluence — creative collaboration, REVIEW preview (native file OPEN): [Artwork and guide](/hades/library/backgrounds/generated-imagery/confluence.html#en)

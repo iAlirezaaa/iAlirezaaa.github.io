@@ -60,3 +60,5 @@ SVG طرح حاوی متن و ساختار وکتوری قابل‌ویرایش 
 - [اتیکت آویز پارچهٔ دورو](/hades/library/backgrounds/generated-imagery/textile-tag.html#fa) · PUBLIC REVIEW. قالب قابل‌ویرایش برای دو روی ۵۵ × ۹۰ میلی‌متری؛ پیش‌نمایش WebP کنار HTML لازم است. چاپ فیزیکی OPEN.
 
 - [هم‌زیستی · ماکروی طبیعت ۰۱ · REVIEW](/hades/library/backgrounds/generated-imagery/symbiosis.html#fa) — فقط پیش‌نمایش REVIEW با ابعاد ۱۶۰ × ۹۰؛ تصویرسازی ماکروی طبیعت؛ میزبانی فایل اصلی OPEN.
+
+- هم‌آفرینی — همکاری خلاق، پیش‌نمایش REVIEW (فایل اصلی OPEN): [اثر و راهنما](/hades/library/backgrounds/generated-imagery/confluence.html#fa)
