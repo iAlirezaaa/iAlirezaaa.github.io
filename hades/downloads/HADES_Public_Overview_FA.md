@@ -110,3 +110,5 @@ Only #EF4B32 is approved. Logo originals unchanged; real phone/print/Mikhak/FINA
 - [آزمون بازتولید چاپ ورمیلیون · REVIEW](/hades/library/tools/press-reproduction-proof/#fa) · [A4 vector PDF (EN)](/hades/library/tools/press-reproduction-proof/HADES_Press_Proof_EN_REVIEW.pdf). چاپ واقعی و میخک OPEN.
 
 - [گذر — اشیای اسطوره‌ای ۰۲ · REVIEW](/hades/library/backgrounds/generated-imagery/passage.html#fa) · [WebP 160 × 240](/hades/library/backgrounds/generated-imagery/passage-preview.review.webp) (فقط پیش‌نمایش).
+
+- ظرف — مطالعهٔ کمپین محصول · PUBLIC REVIEW: [راهنما](/hades/library/backgrounds/generated-imagery/vessel.html#fa) · [WebP 320 × 180](/hades/library/backgrounds/generated-imagery/vessel-preview.review.webp). میزبانی اصلی و HTTP هنوز OPEN.
