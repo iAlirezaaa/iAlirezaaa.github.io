@@ -7,21 +7,35 @@ on:
       - ".github/workflows/hades-background-hosted-qa.yml"
       - "hades/library/backgrounds/**"
       - "site/public/hades/library/backgrounds/**"
+      - "site/scripts/render-hades-library.py"
+      - "site/scripts/test-hades-background-zip-repro.py"
   workflow_dispatch:
+  deployment_status:
 
 concurrency:
-  group: hades-backgrounds-hosted-source-parity
+  group: hades-backgrounds-hosted-source-parity-${{ github.event_name }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  zip-reproducibility:
+    if: github.event_name != 'deployment_status'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Two builds with identical tracked bytes and different mtimes
+        run: python3 site/scripts/test-hades-background-zip-repro.py
   hosted-parity:
+    if: github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
       - name: Verify source mirror and external GitHub Pages downloads
         shell: bash
         run: |
@@ -41,7 +55,7 @@ jobs:
             "HADES_Strata_Shaft_9x16_REVIEW",
             "HADES_Strata_Plinth_1x1_REVIEW",
           ]
-          relative=["index.html","fa/library/backgrounds/index.html"]
+          relative=["library/backgrounds/index.html","fa/library/backgrounds/index.html"]
           def fetch(url, expected_sha):
             last=None
             for attempt in range(24):
@@ -65,14 +79,15 @@ jobs:
               relative.append(f"library/backgrounds/assets/{name}{ext}")
           relative.extend(["library/backgrounds/threshold-manifest.REVIEW.json","library/backgrounds/HADES_Threshold_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip"])
           relative.extend(["library/backgrounds/strata-manifest.REVIEW.json","library/backgrounds/HADES_Strata_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip"])
+          relative.extend(["library/backgrounds/quiet-spaces-manifest.REVIEW.json","library/backgrounds/HADES_Quiet_Spaces_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip","library/backgrounds/apertures-manifest.REVIEW.json","library/backgrounds/HADES_Apertures_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip"])
+          print("DEPLOYED REVISION", __import__("subprocess").check_output(["git","rev-parse","HEAD"],text=True).strip(),flush=True)
           for item in relative:
-            site_rel="fa/library/backgrounds/index.html" if item.startswith("fa/") else item
             local=root/"hades"/item
             source=root/"site/public/hades"/item
             assert local.is_file() and source.is_file(),item
             data=local.read_bytes()
             assert data==source.read_bytes(),"Mirror mismatch "+item
-            public_url="https://ialirezaaa.github.io/hades/fa/library/backgrounds/" if item.startswith("fa/") else base if item=="index.html" else "https://ialirezaaa.github.io/hades/"+item
+            public_url="https://ialirezaaa.github.io/hades/fa/library/backgrounds/" if item.startswith("fa/") else base if item=="library/backgrounds/index.html" else "https://ialirezaaa.github.io/hades/"+item
             remote,mime=fetch(public_url, hashlib.sha256(data).digest())
             assert hashlib.sha256(remote).digest()==hashlib.sha256(data).digest(),"Hosted hash mismatch "+item
             if item.endswith(".svg"):
@@ -88,6 +103,6 @@ jobs:
               assert remote.startswith(b"PK") and mime in ("application/zip","application/octet-stream"),(item,mime)
             if item.endswith(".html"):
               assert b"REVIEW" in remote and ("text/html" in mime),(item,mime)
-            print("HOSTED PASS",item,len(remote),mime,flush=True)
+            print("HOSTED PASS",item,len(remote),mime,"SHA-256",hashlib.sha256(remote).hexdigest(),flush=True)
           print("HADES Backgrounds hosted source-byte parity PASS (including Strata sources, binaries, ZIP); site render on device, print and owner FINAL remain open.")
           PY

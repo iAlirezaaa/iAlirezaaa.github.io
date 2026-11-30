@@ -23,6 +23,54 @@ def check(condition,msg):
  if not condition:raise RuntimeError('HADES LIBRARY HOLD: '+msg)
 def raster(src,target,width,height):
  cairosvg.svg2png(bytestring=src,write_to=str(target),output_width=width,output_height=height)
+def write_background_zip_member(z, path, arcname):
+ info=zipfile.ZipInfo.from_file(path, arcname, strict_timestamps=False)
+ info.date_time=(1980,1,1,0,0,0)
+ z.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=7)
+
+def render_background_packs(bg_source,bg_dist):
+ # Downloadable ZIP: only the three new, public SVG-derived Threshold compositions.
+ # Never include the earlier conversation-only photographic studies.
+ pack=bg_source.parent/'HADES_Threshold_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip'
+ with zipfile.ZipFile(pack,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:
+  for item in ('HADES_Threshold_Portico_16x9_REVIEW','HADES_Threshold_Passage_9x16_REVIEW','HADES_Threshold_Court_1x1_REVIEW'):
+   for ext in ('svg','png','jpg','webp'):
+    write_background_zip_member(z,bg_source/(item+'.'+ext),arcname='assets/'+item+'.'+ext)
+  write_background_zip_member(z,bg_source.parent/'threshold-manifest.REVIEW.json',arcname='threshold-manifest.REVIEW.json')
+ with zipfile.ZipFile(pack) as z:
+  check(z.testzip() is None and len(z.namelist())==13,'Threshold pack ZIP integrity')
+ (bg_dist.parent/pack.name).write_bytes(pack.read_bytes())
+ # Second independent PUBLIC REVIEW background family. This is not a logo or a repeatable pattern.
+ quiet_pack=bg_source.parent/'HADES_Quiet_Spaces_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip'
+ with zipfile.ZipFile(quiet_pack,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:
+  for item in ('HADES_Quiet_Loggia_16x9_REVIEW','HADES_Bone_Pier_9x16_REVIEW','HADES_Charcoal_Courtyard_1x1_REVIEW'):
+   for ext in ('svg','png','jpg','webp'):
+    write_background_zip_member(z,bg_source/(item+'.'+ext),arcname='assets/'+item+'.'+ext)
+  write_background_zip_member(z,bg_source.parent/'quiet-spaces-manifest.REVIEW.json',arcname='quiet-spaces-manifest.REVIEW.json')
+ with zipfile.ZipFile(quiet_pack) as z:
+  check(z.testzip() is None and len(z.namelist())==13,'Quiet Spaces ZIP integrity')
+ (bg_dist.parent/quiet_pack.name).write_bytes(quiet_pack.read_bytes())
+ # Third standalone geometric architecture family, no logo and no private pattern transfer.
+ apertures=bg_source.parent/'HADES_Apertures_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip'
+ with zipfile.ZipFile(apertures,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:
+  for item in ('HADES_Aperture_Loggia_16x9_REVIEW','HADES_Aperture_Vestibule_9x16_REVIEW','HADES_Aperture_Court_1x1_REVIEW'):
+   for ext in ('svg','png','jpg','webp'):
+    write_background_zip_member(z,bg_source/(item+'.'+ext),arcname='assets/'+item+'.'+ext)
+  write_background_zip_member(z,bg_source.parent/'apertures-manifest.REVIEW.json',arcname='apertures-manifest.REVIEW.json')
+ with zipfile.ZipFile(apertures) as z:
+  check(z.testzip() is None and len(z.namelist())==13,'Apertures ZIP integrity')
+ (bg_dist.parent/apertures.name).write_bytes(apertures.read_bytes())
+ # Architectural Strata background family: independent geometry; no logos, no private pattern files.
+ strata_pack=bg_source.parent/'HADES_Strata_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip'
+ with zipfile.ZipFile(strata_pack,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:
+  for item in ('HADES_Strata_Gallery_16x9_REVIEW','HADES_Strata_Shaft_9x16_REVIEW','HADES_Strata_Plinth_1x1_REVIEW'):
+   for ext in ('svg','png','jpg','webp'):
+    write_background_zip_member(z,bg_source/(item+'.'+ext),arcname='assets/'+item+'.'+ext)
+  write_background_zip_member(z,bg_source.parent/'strata-manifest.REVIEW.json',arcname='strata-manifest.REVIEW.json')
+ with zipfile.ZipFile(strata_pack) as z:
+  check(z.testzip() is None and len(z.namelist())==13,'Strata ZIP integrity')
+ (bg_dist.parent/strata_pack.name).write_bytes(strata_pack.read_bytes())
+
 def render():
  check(hashlib.sha256(ORIGINAL.read_bytes()).hexdigest()==EXPECTED_ORIGINAL,'source owner original SHA')
  mark=MARK.read_bytes(); check(hashlib.sha256(mark).hexdigest()==EXPECTED_MARK,'derived alpha SHA')
@@ -160,47 +208,7 @@ def render():
     with Image.open(target) as checked:
      check(checked.format==format and checked.size==(w,h),'background JPEG/WebP decode preflight '+name)
     check(target.stat().st_size>3000,'unexpected tiny compressed background '+name)
- # Downloadable ZIP: only the three new, public SVG-derived Threshold compositions.
- # Never include the earlier conversation-only photographic studies.
- pack=bg_source.parent/'HADES_Threshold_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip'
- with zipfile.ZipFile(pack,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:
-  for item in ('HADES_Threshold_Portico_16x9_REVIEW','HADES_Threshold_Passage_9x16_REVIEW','HADES_Threshold_Court_1x1_REVIEW'):
-   for ext in ('svg','png','jpg','webp'):
-    z.write(bg_source/(item+'.'+ext),arcname='assets/'+item+'.'+ext)
-  z.write(bg_source.parent/'threshold-manifest.REVIEW.json',arcname='threshold-manifest.REVIEW.json')
- with zipfile.ZipFile(pack) as z:
-  check(z.testzip() is None and len(z.namelist())==13,'Threshold pack ZIP integrity')
- (bg_dist.parent/pack.name).write_bytes(pack.read_bytes())
- # Second independent PUBLIC REVIEW background family. This is not a logo or a repeatable pattern.
- quiet_pack=bg_source.parent/'HADES_Quiet_Spaces_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip'
- with zipfile.ZipFile(quiet_pack,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:
-  for item in ('HADES_Quiet_Loggia_16x9_REVIEW','HADES_Bone_Pier_9x16_REVIEW','HADES_Charcoal_Courtyard_1x1_REVIEW'):
-   for ext in ('svg','png','jpg','webp'):
-    z.write(bg_source/(item+'.'+ext),arcname='assets/'+item+'.'+ext)
-  z.write(bg_source.parent/'quiet-spaces-manifest.REVIEW.json',arcname='quiet-spaces-manifest.REVIEW.json')
- with zipfile.ZipFile(quiet_pack) as z:
-  check(z.testzip() is None and len(z.namelist())==13,'Quiet Spaces ZIP integrity')
- (bg_dist.parent/quiet_pack.name).write_bytes(quiet_pack.read_bytes())
- # Third standalone geometric architecture family, no logo and no private pattern transfer.
- apertures=bg_source.parent/'HADES_Apertures_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip'
- with zipfile.ZipFile(apertures,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:
-  for item in ('HADES_Aperture_Loggia_16x9_REVIEW','HADES_Aperture_Vestibule_9x16_REVIEW','HADES_Aperture_Court_1x1_REVIEW'):
-   for ext in ('svg','png','jpg','webp'):
-    z.write(bg_source/(item+'.'+ext),arcname='assets/'+item+'.'+ext)
-  z.write(bg_source.parent/'apertures-manifest.REVIEW.json',arcname='apertures-manifest.REVIEW.json')
- with zipfile.ZipFile(apertures) as z:
-  check(z.testzip() is None and len(z.namelist())==13,'Apertures ZIP integrity')
- (bg_dist.parent/apertures.name).write_bytes(apertures.read_bytes())
- # Architectural Strata background family: independent geometry; no logos, no private pattern files.
- strata_pack=bg_source.parent/'HADES_Strata_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip'
- with zipfile.ZipFile(strata_pack,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=7) as z:
-  for item in ('HADES_Strata_Gallery_16x9_REVIEW','HADES_Strata_Shaft_9x16_REVIEW','HADES_Strata_Plinth_1x1_REVIEW'):
-   for ext in ('svg','png','jpg','webp'):
-    z.write(bg_source/(item+'.'+ext),arcname='assets/'+item+'.'+ext)
-  z.write(bg_source.parent/'strata-manifest.REVIEW.json',arcname='strata-manifest.REVIEW.json')
- with zipfile.ZipFile(strata_pack) as z:
-  check(z.testzip() is None and len(z.namelist())==13,'Strata ZIP integrity')
- (bg_dist.parent/strata_pack.name).write_bytes(strata_pack.read_bytes())
+ render_background_packs(bg_source,bg_dist)
  # Separate logo-application plate (NOT an eleventh standalone background): render a real PNG from the fully embedded original raster sources.
  # The embedded JPEG/PNG bytes must EXACTLY match unchanged owner originals; no crop is applied to files, only a proposed viewport.
  contrast_name='HADES_Original_Logo_Dark_Plate_Contrast_16x9_REVIEW'
