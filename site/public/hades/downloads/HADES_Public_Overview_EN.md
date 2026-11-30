@@ -112,3 +112,5 @@ Two 16:9 editable chapter-opening SVGs with unchanged original mark on a separat
 - [Passage — Mythic Objects 02 · REVIEW](/hades/library/backgrounds/generated-imagery/passage.html#en) · [WebP 160 × 240](/hades/library/backgrounds/generated-imagery/passage-preview.review.webp) (preview only).
 
 - Vessel — product campaign study · PUBLIC REVIEW: [Guide](/hades/library/backgrounds/generated-imagery/vessel.html#en) · [WebP 320 × 180](/hades/library/backgrounds/generated-imagery/vessel-preview.review.webp). Native and HTTP hosting OPEN.
+
+- Interval — human-scale concept product campaign · PUBLIC REVIEW: [Guide](/hades/library/backgrounds/generated-imagery/interval.html#en) · [WebP 180 × 320](/hades/library/backgrounds/generated-imagery/interval-preview.review.webp). Preview only; native hosting and HTTP OPEN.

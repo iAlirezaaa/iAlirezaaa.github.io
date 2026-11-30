@@ -112,3 +112,5 @@ Only #EF4B32 is approved. Logo originals unchanged; real phone/print/Mikhak/FINA
 - [گذر — اشیای اسطوره‌ای ۰۲ · REVIEW](/hades/library/backgrounds/generated-imagery/passage.html#fa) · [WebP 160 × 240](/hades/library/backgrounds/generated-imagery/passage-preview.review.webp) (فقط پیش‌نمایش).
 
 - ظرف — مطالعهٔ کمپین محصول · PUBLIC REVIEW: [راهنما](/hades/library/backgrounds/generated-imagery/vessel.html#fa) · [WebP 320 × 180](/hades/library/backgrounds/generated-imagery/vessel-preview.review.webp). میزبانی اصلی و HTTP هنوز OPEN.
+
+- درنگ — کانسپت کمپین محصول در تعامل با انسان · PUBLIC REVIEW: [راهنما](/hades/library/backgrounds/generated-imagery/interval.html#fa) · [WebP 180 × 320](/hades/library/backgrounds/generated-imagery/interval-preview.review.webp). فقط پیش‌نمایش؛ میزبانی اصلی و HTTP هنوز OPEN.
