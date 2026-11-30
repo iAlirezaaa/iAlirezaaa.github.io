@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/iAlirezaaa/OneByOne",
-  "commit": "7f2c12d7873d57c066234c2b76f8e64439b222fe",
+  "commit": "ce3560c54aea7235b7570b28f1496794bf674c02",
   "version": "1.8.0",
   "base": "/OneByOne/",
-  "note": "Generated snapshot. Edit the OneByOne repository, not this copy."
+  "note": "Generated public snapshot. Backend and private configuration are not published."
 }
