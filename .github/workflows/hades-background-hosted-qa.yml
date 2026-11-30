@@ -81,6 +81,7 @@ jobs:
           relative.extend(["library/backgrounds/strata-manifest.REVIEW.json","library/backgrounds/HADES_Strata_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip"])
           relative.extend(["library/backgrounds/quiet-spaces-manifest.REVIEW.json","library/backgrounds/HADES_Quiet_Spaces_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip","library/backgrounds/apertures-manifest.REVIEW.json","library/backgrounds/HADES_Apertures_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip"])
           relative.extend(["library/backgrounds/generated-imagery/refraction.html","library/backgrounds/generated-imagery/refraction-preview.review.webp"])
+          relative.extend(["library/backgrounds/generated-imagery/lethe.html","library/backgrounds/generated-imagery/lethe-preview.review.webp"])
           print("DEPLOYED REVISION", __import__("subprocess").check_output(["git","rev-parse","HEAD"],text=True).strip(),flush=True)
           for item in relative:
             local=root/"hades"/item
