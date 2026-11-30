@@ -118,3 +118,5 @@ Two 16:9 editable chapter-opening SVGs with unchanged original mark on a separat
 - [Reveal — Packaging Studies 01](/hades/library/backgrounds/generated-imagery/reveal.html#en) · PUBLIC REVIEW · two previews; original hosting OPEN.
 
 - [Authorship · narrative portrait · PUBLIC REVIEW](/hades/library/backgrounds/generated-imagery/authorship.html#en) — [WebP preview 160 × 240](/hades/library/backgrounds/generated-imagery/authorship-preview.review.webp); fictional model; original hosting and live HTTP OPEN.
+
+- [Current — painted editorial · REVIEW](/hades/library/backgrounds/generated-imagery/current.html#en) — 192 × 108 REVIEW preview only; generated abstract painting; full-resolution hosting OPEN.

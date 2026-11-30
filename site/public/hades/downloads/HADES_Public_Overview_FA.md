@@ -118,3 +118,5 @@ Only #EF4B32 is approved. Logo originals unchanged; real phone/print/Mikhak/FINA
 - [آشکارگی — مطالعات بسته‌بندی ۰۱](/hades/library/backgrounds/generated-imagery/reveal.html#fa) · PUBLIC REVIEW · دو پیش‌نمایش؛ فایل‌های اصلی OPEN.
 
 - [آفرینش · پرترهٔ روایی · PUBLIC REVIEW](/hades/library/backgrounds/generated-imagery/authorship.html#fa) — [WebP preview 160 × 240](/hades/library/backgrounds/generated-imagery/authorship-preview.review.webp); مدل خیالی؛ فایل اصلی و HTTP باز هستند.
+
+- [جریان — تصویرسازی نقاشانه · REVIEW](/hades/library/backgrounds/generated-imagery/current.html#fa) — فقط پیش‌نمایش REVIEW با ابعاد ۱۹۲ × ۱۰۸؛ نقاشی انتزاعی تولیدشده؛ میزبانی فایل اصلی OPEN.
