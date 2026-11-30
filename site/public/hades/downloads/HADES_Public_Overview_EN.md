@@ -116,3 +116,5 @@ Two 16:9 editable chapter-opening SVGs with unchanged original mark on a separat
 - Interval — human-scale concept product campaign · PUBLIC REVIEW: [Guide](/hades/library/backgrounds/generated-imagery/interval.html#en) · [WebP 180 × 320](/hades/library/backgrounds/generated-imagery/interval-preview.review.webp). Preview only; native hosting and HTTP OPEN.
 
 - [Reveal — Packaging Studies 01](/hades/library/backgrounds/generated-imagery/reveal.html#en) · PUBLIC REVIEW · two previews; original hosting OPEN.
+
+- [Authorship · narrative portrait · PUBLIC REVIEW](/hades/library/backgrounds/generated-imagery/authorship.html#en) — [WebP preview 160 × 240](/hades/library/backgrounds/generated-imagery/authorship-preview.review.webp); fictional model; original hosting and live HTTP OPEN.

@@ -116,3 +116,5 @@ Only #EF4B32 is approved. Logo originals unchanged; real phone/print/Mikhak/FINA
 - درنگ — کانسپت کمپین محصول در تعامل با انسان · PUBLIC REVIEW: [راهنما](/hades/library/backgrounds/generated-imagery/interval.html#fa) · [WebP 180 × 320](/hades/library/backgrounds/generated-imagery/interval-preview.review.webp). فقط پیش‌نمایش؛ میزبانی اصلی و HTTP هنوز OPEN.
 
 - [آشکارگی — مطالعات بسته‌بندی ۰۱](/hades/library/backgrounds/generated-imagery/reveal.html#fa) · PUBLIC REVIEW · دو پیش‌نمایش؛ فایل‌های اصلی OPEN.
+
+- [آفرینش · پرترهٔ روایی · PUBLIC REVIEW](/hades/library/backgrounds/generated-imagery/authorship.html#fa) — [WebP preview 160 × 240](/hades/library/backgrounds/generated-imagery/authorship-preview.review.webp); مدل خیالی؛ فایل اصلی و HTTP باز هستند.
