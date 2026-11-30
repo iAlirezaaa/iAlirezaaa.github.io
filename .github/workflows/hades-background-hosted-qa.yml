@@ -13,7 +13,7 @@ on:
   deployment_status:
 
 concurrency:
-  group: hades-backgrounds-hosted-source-parity-${{ github.event_name }}
+  group: hades-backgrounds-hosted-source-parity-${{ github.event_name }}-${{ github.event.deployment.sha || github.sha }}-${{ github.event.deployment_status.state || 'local' }}
   cancel-in-progress: true
 
 permissions:
@@ -40,7 +40,7 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import hashlib, pathlib, time, urllib.request, xml.etree.ElementTree as ET
+          import hashlib, io, pathlib, time, urllib.request, zipfile, xml.etree.ElementTree as ET
           root=pathlib.Path('.')
           base="https://ialirezaaa.github.io/hades/library/backgrounds/"
           names=[
@@ -80,6 +80,7 @@ jobs:
           relative.extend(["library/backgrounds/threshold-manifest.REVIEW.json","library/backgrounds/HADES_Threshold_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip"])
           relative.extend(["library/backgrounds/strata-manifest.REVIEW.json","library/backgrounds/HADES_Strata_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip"])
           relative.extend(["library/backgrounds/quiet-spaces-manifest.REVIEW.json","library/backgrounds/HADES_Quiet_Spaces_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip","library/backgrounds/apertures-manifest.REVIEW.json","library/backgrounds/HADES_Apertures_3_Ratios_SVG_PNG_JPEG_WEBP_REVIEW.zip"])
+          relative.extend(["library/backgrounds/generated-imagery/refraction.html","library/backgrounds/generated-imagery/refraction-preview.review.webp"])
           print("DEPLOYED REVISION", __import__("subprocess").check_output(["git","rev-parse","HEAD"],text=True).strip(),flush=True)
           for item in relative:
             local=root/"hades"/item
@@ -100,7 +101,9 @@ jobs:
             if item.endswith(".webp"):
               assert remote[:4]==b"RIFF" and remote[8:12]==b"WEBP" and mime.startswith("image/"),(item,mime)
             if item.endswith(".zip"):
-              assert remote.startswith(b"PK") and mime in ("application/zip","application/octet-stream"),(item,mime)
+              assert remote.startswith(b"PK") and mime.split(";")[0].strip().lower() in ("application/zip","application/x-zip-compressed","application/octet-stream"),(item,mime)
+              with zipfile.ZipFile(io.BytesIO(remote)) as archive:
+                assert len(archive.infolist())==13 and archive.testzip() is None,(item,"ZIP CRC/member count")
             if item.endswith(".html"):
               assert b"REVIEW" in remote and ("text/html" in mime),(item,mime)
             print("HOSTED PASS",item,len(remote),mime,"SHA-256",hashlib.sha256(remote).hexdigest(),flush=True)
