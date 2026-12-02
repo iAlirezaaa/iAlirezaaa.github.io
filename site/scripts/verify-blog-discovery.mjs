@@ -35,8 +35,8 @@ const cardURLs = (document, kind) => document.querySelectorAll('[data-content-it
 const readJSON = relative => JSON.parse(fs.readFileSync(path.join(dist, relative), 'utf8'))
 
 // Stable route IDs can acquire better labels without breaking old bookmarks.
-assert.deepEqual(Object.keys(categories), ['papers', 'repo-analysis', 'fundamentals', 'storytelling', 'screenwriting'])
-assert.deepEqual(Object.values(categories).map(item => item.name), ['خوانش پژوهش', 'ابزارها و کد', 'مبانی و مفاهیم', 'داستان‌نویسی', 'فیلمنامه'])
+assert.deepEqual(Object.keys(categories), ['papers', 'repo-analysis', 'fundamentals', 'ai-course', 'storytelling', 'screenwriting'])
+assert.deepEqual(Object.values(categories).map(item => item.name), ['خوانش پژوهش', 'ابزارها و کد', 'مبانی و مفاهیم', 'آموزش هوش مصنوعی', 'داستان‌نویسی', 'فیلمنامه'])
 assert.equal(blogCopy.categories.title, 'بخش‌های وبلاگ')
 assert.equal(blogCopy.topics.title, 'موضوع‌ها')
 assert.equal(normalizeBlogQuery('يادگيري كِتاب ۱۲۳ ٤٥٦'), normalizeBlogQuery('یادگیری کتاب 123 456'))
@@ -117,6 +117,22 @@ for (const [id, category] of Object.entries(categories)) {
   assert.equal(categoryCard?.querySelector('.directory-count')?.text.trim(), numbers.format(articleURLs.length) + ' مقاله · ' + numbers.format(noteURLs.length) + ' یادداشت', 'Category total is not based on published records: ' + id)
 }
 
+const courseURL = root + 'categories/ai-course/'
+const course = load(courseURL)
+const lessons = sourceArticles.filter(entry => entry.categoryId === 'ai-course').sort((a,b) => a.lesson-b.lesson)
+assert.equal(lessons.length, 30)
+assert.deepEqual(lessons.map(entry => entry.lesson), Array.from({length:30},(_,i)=>i+1))
+assert.deepEqual(cardURLs(course, 'article'), lessons.map(articleRoute), 'Courses must read in lesson order')
+assert.ok(index.querySelector('main a[href="' + courseURL + '"]'), 'The blog home needs a visible course link')
+for (let i=0; i<5; i++) assert.ok(course.querySelector('#course-module-' + (i+1)))
+for (const [i,entry] of lessons.entries()) {
+  const page = load(articleRoute(entry))
+  const nav = page.querySelector('nav[aria-label="مسیر آموزش هوش مصنوعی"]')
+  assert.ok(nav?.querySelector('a[href="' + courseURL + '"]'), 'Missing course return link')
+  if (i) assert.ok(nav.querySelector('a[href="' + articleRoute(lessons[i-1]) + '"]'), 'Missing previous lesson')
+  if (i+1 < lessons.length) assert.ok(nav.querySelector('a[href="' + articleRoute(lessons[i+1]) + '"]'), 'Missing next lesson')
+}
+
 const legacyTopicIDs = ['ai-basics', 'diffusion', 'ai-image-making', 'paper-explainer', 'comfyui', 'workflow', 'python', 'dreambooth', 'character-continuity', 'rife', 'frame-interpolation', 'cfg', 'controlnet', 'depth-map', 'ddpm']
 const newTopicIDs = ['image-control', 'animation', 'character-choice', 'scene-writing', 'story-structure', 'visual-storytelling']
 assert.deepEqual(sorted(Object.keys(topics)), sorted([...legacyTopicIDs, ...newTopicIDs]), 'Existing topic IDs must remain available after vocabulary changes')
@@ -172,3 +188,4 @@ console.log('PASS start page: three encyclopedia subjects, ' + sourceArticles.le
 console.log('PASS taxonomy: ' + Object.keys(categories).length + ' sections, ' + Object.keys(topics).length + ' stable/new topic routes, exact memberships/counts and Persian query aliases')
 console.log('PASS simplified navigation: one entry per primary action, sidebar graph, no filter/workspace/history clutter, complete no-JS links')
 console.log('Browser interaction, responsive layout and reduced motion are separate checks; this gate does not claim them.')
+

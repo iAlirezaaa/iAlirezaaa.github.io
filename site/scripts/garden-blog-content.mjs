@@ -16,6 +16,19 @@ const dates = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { dateStyle:'long', 
 const categoryPath = id => root + 'categories/' + id + '/'
 const tagPath = id => root + 'tags/' + id + '/'
 const articlePath = entry => root + entry.slug + '/'
+const coursePath = categoryPath('ai-course')
+const courseModules = ['داده، یادگیری و سنجش مدل','مدل‌های زبانی و نوشتن دستور','ساخت ابزار و سنجش جواب‌ها','ساخت تصویر و ویدیو','صدا، تولید و پروژهٔ نهایی']
+const sortCourse = list => [...list].sort((a,b) => a.lesson - b.lesson)
+const courseCards = list => courseModules.map((title,i) => {
+  const start = i*6+1, end = start+5
+  return '<section aria-labelledby="course-module-' + (i+1) + '"><h2 class="blog-index-section-title" id="course-module-' + (i+1) + '">درس‌های ' + numbers.format(start) + ' تا ' + numbers.format(end) + ': ' + esc(title) + '</h2>' + cards(list.filter(entry => entry.lesson >= start && entry.lesson <= end)) + '</section>'
+}).join('')
+function courseLinks(entry, lessons) {
+  if (!entry.lesson) return ''
+  const adjacent = [lessons.find(item => item.lesson === entry.lesson-1), lessons.find(item => item.lesson === entry.lesson+1)]
+  const labels = ['درس قبلی', 'درس بعدی']
+  return '<nav class="writing-start-links" aria-label="مسیر آموزش هوش مصنوعی"><p><a class="internal-link" href="' + coursePath + '">همهٔ درس‌ها</a> · درس ' + numbers.format(entry.lesson) + ' از ' + numbers.format(lessons.length) + '</p>' + adjacent.map((item,i) => item ? '<p><a class="internal-link" href="' + articlePath(item) + '">' + labels[i] + ': ' + esc(item.title) + '</a></p>' : '').join('') + '</nav>'
+}
 const tagLinks = tags => '<nav class="garden-tags" aria-label="موضوع‌های این نوشته">' + (tags || []).filter(id => !topics[id]?.legacy).map(id => '<a class="tag internal-link" href="' + tagPath(id) + '">' + esc(topicNames[id] || id) + '</a>').join('') + '</nav>'
 
 function figure(asset, hero = false, index = 0) {
@@ -75,7 +88,7 @@ function note(fileName, title, permalink, description, content, extra = {}) {
   }
 }
 
-function articleContent(entry) {
+function articleContent(entry, lessons) {
   let figureIndex = 0
   const sections = entry.sections.map((section,i) => (section.title ? '<h2 id="section-' + (i + 1) + '" tabindex="-1">' + esc(section.title) + '</h2>' : '') + (section.blocks ? renderBlocks(section.blocks, section.title) : (section.paragraphs || []).map(p => '<p>' + esc(p) + '</p>').join('\n')) + (entry.figures || []).filter(f => f.afterSection === i + 1).map(f => figure(f, false, ++figureIndex)).join('\n')).join('\n\n')
   const sources = entry.sources?.length ? '<section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">منابع و مطالعهٔ بیشتر</h2><ul>' + entry.sources.map(s => '<li><a href="' + esc(s.url) + '"><bdi>' + esc(s.title) + '</bdi></a></li>').join('') + '</ul></section>' : ''
@@ -92,18 +105,20 @@ function articleContent(entry) {
     '@context':'https://schema.org','@type':'BreadcrumbList',
     itemListElement:[['خانه',origin+'/fa/'],['وبلاگ هادس',origin+root],[entry.title,origin+articlePath(entry)]].map(([name,item],index) => ({'@type':'ListItem',position:index+1,name,item})),
   }
-  return [figure(entry.hero,true), tagLinks(entryTopics(entry)), '<div class="article-prose">\n' + sections + '\n</div>', sources, related, '<script type="application/ld+json">' + json(schema) + '</script>', '<script type="application/ld+json">' + json(breadcrumbSchema) + '</script>'].join('\n\n')
+  return [figure(entry.hero,true), tagLinks(entryTopics(entry)), '<div class="article-prose">\n' + sections + '\n</div>', sources, courseLinks(entry, lessons), related, '<script type="application/ld+json">' + json(schema) + '</script>', '<script type="application/ld+json">' + json(breadcrumbSchema) + '</script>'].join('\n\n')
 }
 
 export function getBlogGardenNotes() {
   const approved = visibleEntries(entries)
+  const lessons = sortCourse(approved.filter(entry => entry.categoryId === 'ai-course'))
   const notes = publishedNotes()
   const activeTags = Object.keys(topics).filter(id => approved.some(e => entryTopics(e, {includeLegacy:true}).includes(id)) || notes.some(n => n.topics.includes(id)))
   const publicTopics = activeTags.filter(id => !topics[id].legacy)
   const directories = {group:blogCopy.categories.title,'dg-hide':true,contentClasses:'blog-directory',dgShowLocalGraph:true,dgShowBacklinks:false}
   const categoryPathIntro = cat => cat.pathSteps?.length ? '<section aria-labelledby="learning-steps"><h2 class="blog-index-section-title" id="learning-steps">از کجا شروع کنیم؟</h2><ol>' + cat.pathSteps.map(step => '<li>' + esc(step) + '</li>').join('') + '</ol></section>' : ''
   const introduction = '<div class="blog-start-intro" id="notes"><section aria-labelledby="wiki-subjects"><h2 class="blog-index-section-title" id="wiki-subjects">دانش‌نامه</h2><p class="start-links">از <a class="internal-link" href="/fa/blog/notes/cinema/">سینما</a> برای فهم زبان فیلم، از <a class="internal-link" href="/fa/blog/notes/animation/">انیمیشن</a> برای یادگیری حرکت و تولید، یا از <a class="internal-link" href="/fa/blog/notes/artificial-intelligence/">هوش مصنوعی</a> برای فهم مدل‌ها و ابزارهای ساخت شروع کن.</p><p class="writing-start-links">اگر می‌خوای یه ایده رو به روایت تبدیل کنی، از <a class="internal-link" href="/fa/blog/categories/storytelling/">داستان‌نویسی</a> یا <a class="internal-link" href="/fa/blog/categories/screenwriting/">فیلمنامه</a> شروع کن.</p></section></div>'
-  const indexContent = introduction + '<section class="blog-latest" aria-labelledby="articles"><h2 class="blog-index-section-title" id="articles">تازه‌ترین نوشته‌ها</h2>' + cards(approved) + '</section>'
+  const courseIntro = lessons.length ? '<p class="writing-start-links"><a class="internal-link" href="' + coursePath + '">دورهٔ آموزش هوش مصنوعی: ۳۰ درس تصویری</a> · از مدل و داده تا ساخت یک پلان کوتاه</p>' : ''
+  const indexContent = introduction + courseIntro + '<section class="blog-latest" aria-labelledby="articles"><h2 class="blog-index-section-title" id="articles">تازه‌ترین نوشته‌ها</h2>' + cards(approved) + '</section>'
   const records = [note('نوشته‌ها/همهٔ نوشته‌ها.md','از اینجا شروع کن',root,'دانش‌نامهٔ فارسی هادس برای یادگیری داستان‌نویسی، فیلمنامه، سینما، انیمیشن و هوش مصنوعی.',indexContent,{...directories,blogIndex:true,group:'شروع'})]
 
   const categoryCards = '<ul class="garden-category-list">' + Object.entries(categories).map(([id,cat]) => {
@@ -122,7 +137,7 @@ export function getBlogGardenNotes() {
     const list = approved.filter(e => e.categoryId === id)
     const matchingNotes = notes.filter(n => n.categoryId === id)
     const robots = list.length || matchingNotes.length ? 'index, follow' : 'noindex, follow'
-    records.push(note('راهنماها/دسته‌ها/'+id+'.md',cat.name,categoryPath(id),cat.description,categoryPathIntro(cat) + '<h2 class="blog-index-section-title" id="articles">مقاله‌ها</h2>' + cards(list) + knowledgeSection(matchingNotes),{...directories,robots,metatags:{description:cat.description,robots}}))
+    records.push(note('راهنماها/دسته‌ها/'+id+'.md',cat.name,categoryPath(id),cat.description,categoryPathIntro(cat) + (id === 'ai-course' && lessons.length ? courseCards(lessons) : '<h2 class="blog-index-section-title" id="articles">مقاله‌ها</h2>' + cards(list)) + knowledgeSection(matchingNotes),{...directories,robots,metatags:{description:cat.description,robots}}))
   }
   for (const id of activeTags) {
     const title = topicNames[id]
@@ -132,7 +147,7 @@ export function getBlogGardenNotes() {
   }
   for (const entry of approved) {
     const stats = readingStats(entry)
-    records.push(note('نوشته‌ها/'+entry.slug+'.md',entry.title,articlePath(entry),entry.description,articleContent(entry),{
+    records.push(note('نوشته‌ها/'+entry.slug+'.md',entry.title,articlePath(entry),entry.description,articleContent(entry, lessons),{
       tags:['note',...entryTopics(entry).map(tag => topicNames[tag] || tag)],date:entry.date,created:entry.date,updated:entry.modified || entry.date,
       kind:'article',readingMinutes:stats.minutes,wordCount:stats.words,
       contentClasses:'blog-article',categoryLabel:categories[entry.categoryId]?.name || '',categoryURL:entry.categoryId ? categoryPath(entry.categoryId) : '',group:'مقاله‌ها',
@@ -141,3 +156,4 @@ export function getBlogGardenNotes() {
   }
   return records
 }
+

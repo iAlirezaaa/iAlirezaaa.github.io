@@ -1,4 +1,6 @@
 // Only approved public articles. Keep unpublished drafts outside this public repository.
+import { aiCourseEntries } from './ai-course-entries.js'
+
 export const entries = [
   {
     "slug": "editdistill-one-frame-video-edit",
@@ -2513,5 +2515,6 @@ export const entries = [
       }
     ],
     "categoryId": "papers"
-  }
+  },
+  ...aiCourseEntries,
 ]

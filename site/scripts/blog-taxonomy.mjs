@@ -16,6 +16,12 @@ export const categories = {
     description: 'مفهوم‌های پایه، تنظیم‌ها و پرسش‌هایی که فهم روش‌ها را آسان‌تر می‌کنند.',
     prompt: 'از یک مفهوم شروع کن',
   },
+  'ai-course': {
+    name: 'آموزش هوش مصنوعی',
+    description: 'سی درس فارسی، از فهم مدل‌ها و داده تا ساخت یک پلان کوتاه با هوش مصنوعی. هر درس یک مثال و تمرین دارد.',
+    prompt: 'از درس اول شروع کن',
+    pathSteps: ['۱ تا ۶: داده، یادگیری و سنجش مدل', '۷ تا ۱۲: مدل‌های زبانی و نوشتن دستور', '۱۳ تا ۱۸: ساخت ابزار و سنجش جواب‌ها', '۱۹ تا ۲۴: ساخت تصویر و ویدیو', '۲۵ تا ۳۰: صدا، تولید و پروژهٔ نهایی'],
+  },
   storytelling: {
     name: 'داستان‌نویسی',
     description: 'از موقعیت، شخصیت و طرح تا زاویهٔ دید، زمان روایت و بازنویسی؛ با مثال‌های ساده و تمرین.',
@@ -231,3 +237,4 @@ export function entryTopics(entry, { includeLegacy = false } = {}) {
   if (unknown.length) throw new Error('Unknown topic IDs in ' + (entry.slug || 'article') + ': ' + unknown.join(', '))
   return ids.filter(id => includeLegacy || !topics[id].legacy)
 }
+
