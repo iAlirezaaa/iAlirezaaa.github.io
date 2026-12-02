@@ -3961,7 +3961,7 @@
     "/fa/garden/artificial-intelligence/": "/fa/blog/notes/artificial-intelligence/"
   },
   "assets": {
-    "/fa/garden/~random/index.html": "f8bb59619e289f6f21f36b791af9685978953a5839e3333f99f72602b43e218d",
+    "/fa/garden/~random/index.html": "682f5c153c573a1240021040c68a044293f94bd4d58ad91bc274f65df6c7170d",
     "/fa/garden/404/index.html": "6563ec22426ae11b5ee2cceb588d8f655ca1f3ad41aa6b71daab1249bea981e7",
     "/fa/blog/categories/fundamentals/index.html": "a32142a9a55a5ac91b8031ef3a888629c6a4eec86713b0e2b0ef3bd396739626",
     "/fa/blog/categories/index.html": "4700cc78c36b4736f667bd2212915d97a5a93048015b3028791eaa073e0ba088",
@@ -4046,7 +4046,7 @@
     "/fa/blog/tags/story-structure/index.html": "f96e4fb6e8fb55df50a379a1ac75bc72af41c5de7a7b16126ad5250fd8ee3414",
     "/fa/blog/tags/visual-storytelling/index.html": "4f2910d2a7df5df2779e7ef6dcb297894867ff6e6afa0ac6fb678e39dddd9aa0",
     "/fa/blog/tags/workflow/index.html": "b1833b91b85bf1527ca1e939bf91d6743443cc9bcf3e4b28623f147eaddf2294",
-    "/fa/garden/feed.xml": "84794d12c7b1ddf31249dbc9c4f47e5184f695ef09144c3424e8171469607917",
+    "/fa/garden/feed.xml": "d1c87d7f841a637723fbf599227e902c2c5b478869eafd5b9bd41677ce9c7f19",
     "/fa/garden/filetree.html": "5200ddda710e31bdd751be114eac213fa54121f2df221146072026a605c5c910",
     "/fa/garden/fonts/mikhak.woff2": "18e507e1ae85db40fac1ae651655ebdf5b7ec990835328bdede753ce6654007a",
     "/fa/garden/fonts/OFL.txt": "071f566f77f4d56b39c15c9f685bc8806b04a1a9543ad6c5f3806497996d046f",
@@ -4113,8 +4113,8 @@
     "/fa/garden/scripts/reader-tools.js": "ce941cf8b83b556bfdfe4d0b33a41078d92f8d6e8a93baea2c67b4e1d144db6e",
     "/fa/garden/scripts/reading-trail.js": "3758fa922dc0482756a06971b13eb04c98f25a50af5b7bb2a510b0f39e3e8630",
     "/fa/garden/scripts/workspace-panes.js": "9ee7449ed9f04d9758c6f89c854782cce538afb6b74147c6ddd4cbfc66751268",
-    "/fa/garden/searchIndex.json": "60bc757088a40584a3f269db35aa39853e30e85a4c2a7ccf6f90f4c6acc29d91",
-    "/fa/garden/sitemap.xml": "5c9e484ac76150f19340e776f1e99e788491c54485f17808f85a81bad2740797",
+    "/fa/garden/searchIndex.json": "5247936e05124b207d47d2d450dbc7370a469ad3a82f5ec670649b51ee41f5cd",
+    "/fa/garden/sitemap.xml": "eae9d62991b435cfe3547e582c8a3b422c57f5e4d64d5399ba572720210df522",
     "/fa/garden/styles/custom-style.css": "e230d094db3d021ddaa2541c9bc96d31c777052b9cf34b07a3beb7d524e95867",
     "/fa/garden/styles/custom-style.css.map": "96fd2d10919de215cbdd74f73d1267c6072d3b485bd93ce0cc2a12eac994a470",
     "/fa/garden/styles/digital-garden-base.css": "06e0836918a64e96300e3c46d9d8c9bf4656a73ccf2f7b79009cdc3ed9184d92",
