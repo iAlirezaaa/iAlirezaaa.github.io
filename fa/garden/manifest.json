@@ -2231,6 +2231,8 @@
         "/fa/blog/dreambooth-character-continuity/",
         "/fa/blog/image-generation-seed/",
         "/fa/blog/editdistill-one-frame-video-edit/",
+        "/fa/blog/ai-course-inpainting-mask/",
+        "/fa/blog/ai-course-latent-space/",
         "/fa/blog/notes/start/",
         "/fa/blog/notes/seed/",
         "/fa/blog/notes/latent-diffusion/",
@@ -2291,6 +2293,8 @@
         "/fa/blog/dreambooth-character-continuity/",
         "/fa/blog/image-generation-seed/",
         "/fa/blog/editdistill-one-frame-video-edit/",
+        "/fa/blog/ai-course-inpainting-mask/",
+        "/fa/blog/ai-course-latent-space/",
         "/fa/blog/notes/diffusion/",
         "/fa/blog/notes/noise/",
         "/fa/blog/notes/artificial-intelligence/"
@@ -2346,6 +2350,8 @@
         "/fa/blog/dreambooth-character-continuity/",
         "/fa/blog/image-generation-seed/",
         "/fa/blog/editdistill-one-frame-video-edit/",
+        "/fa/blog/ai-course-inpainting-mask/",
+        "/fa/blog/ai-course-latent-space/",
         "/fa/blog/notes/diffusion/",
         "/fa/blog/notes/ddpm/"
       ],
@@ -2400,6 +2406,8 @@
         "/fa/blog/dreambooth-character-continuity/",
         "/fa/blog/image-generation-seed/",
         "/fa/blog/editdistill-one-frame-video-edit/",
+        "/fa/blog/ai-course-inpainting-mask/",
+        "/fa/blog/ai-course-latent-space/",
         "/fa/blog/notes/diffusion/",
         "/fa/blog/notes/seed/",
         "/fa/blog/notes/latent-diffusion/",
@@ -2458,6 +2466,8 @@
         "/fa/blog/dreambooth-character-continuity/",
         "/fa/blog/image-generation-seed/",
         "/fa/blog/editdistill-one-frame-video-edit/",
+        "/fa/blog/ai-course-inpainting-mask/",
+        "/fa/blog/ai-course-latent-space/",
         "/fa/blog/notes/diffusion/",
         "/fa/blog/notes/latent-diffusion/",
         "/fa/blog/notes/noise/"
@@ -2802,6 +2812,31 @@
       "hidden": true,
       "robots": "index, follow",
       "canonical": "https://ialirezaaa.github.io/fa/blog/categories/fundamentals/"
+    },
+    {
+      "id": "ai-course",
+      "title": "آموزش هوش مصنوعی",
+      "url": "/fa/blog/categories/ai-course/",
+      "source": "راهنماها/دسته‌ها/ai-course.md",
+      "legacyUrl": null,
+      "text": "سی درس فارسی، از فهم مدل‌ها و داده تا ساخت یک پلان کوتاه با هوش مصنوعی. هر درس یک مثال و تمرین دارد.",
+      "group": "بخش‌های وبلاگ",
+      "tags": [],
+      "aliases": [
+        "آموزش هوش مصنوعی",
+        "ai-course",
+        "راهنماها/دسته‌ها/ai-course"
+      ],
+      "links": [],
+      "backlinks": [],
+      "headings": [],
+      "articleUrl": null,
+      "created": null,
+      "updated": null,
+      "kind": "note",
+      "hidden": true,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/categories/ai-course/"
     },
     {
       "id": "storytelling",
@@ -3379,6 +3414,1044 @@
       "canonical": "https://ialirezaaa.github.io/fa/blog/"
     },
     {
+      "id": "ai-course-rules-vs-learning",
+      "title": "درس ۱: برای جدا کردن نان‌ها، واقعاً هوش مصنوعی لازم داریم؟",
+      "url": "/fa/blog/ai-course-rules-vs-learning/",
+      "source": "نوشته‌ها/ai-course-rules-vs-learning.md",
+      "legacyUrl": null,
+      "text": "با یک مثال از نانوایی می‌بینیم چه وقت یک قانون ساده از مدل یادگیرنده بهتر است.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی"
+      ],
+      "aliases": [
+        "درس ۱: برای جدا کردن نان‌ها، واقعاً هوش مصنوعی لازم داریم؟",
+        "ai-course-rules-vs-learning",
+        "نوشته‌ها/ai-course-rules-vs-learning"
+      ],
+      "links": [
+        "/fa/blog/ai-course-train-validation-test/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-train-validation-test/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-rules-vs-learning/"
+    },
+    {
+      "id": "ai-course-train-validation-test",
+      "title": "درس ۲: چرا نباید جواب امتحانِ مدل رو روی میز بذاری؟",
+      "url": "/fa/blog/ai-course-train-validation-test/",
+      "source": "نوشته‌ها/ai-course-train-validation-test.md",
+      "legacyUrl": null,
+      "text": "فرق دادهٔ آموزش، اعتبارسنجی و آزمون را با فریم‌های یک پروژهٔ انیمیشن یاد بگیر.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی"
+      ],
+      "aliases": [
+        "درس ۲: چرا نباید جواب امتحانِ مدل رو روی میز بذاری؟",
+        "ai-course-train-validation-test",
+        "نوشته‌ها/ai-course-train-validation-test"
+      ],
+      "links": [
+        "/fa/blog/ai-course-rules-vs-learning/",
+        "/fa/blog/ai-course-generalization/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-generalization/",
+        "/fa/blog/ai-course-rules-vs-learning/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-train-validation-test/"
+    },
+    {
+      "id": "ai-course-generalization",
+      "title": "درس ۳: مدل گربه رو شناخته، یا فقط گربه‌های پروژهٔ ما رو؟",
+      "url": "/fa/blog/ai-course-generalization/",
+      "source": "نوشته‌ها/ai-course-generalization.md",
+      "legacyUrl": null,
+      "text": "با چند فریم متفاوت ببین مدل به کدام نشانه تکیه می‌کند و چه وقت روی پروژهٔ تازه کم می‌آورد.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی"
+      ],
+      "aliases": [
+        "درس ۳: مدل گربه رو شناخته، یا فقط گربه‌های پروژهٔ ما رو؟",
+        "ai-course-generalization",
+        "نوشته‌ها/ai-course-generalization"
+      ],
+      "links": [
+        "/fa/blog/ai-course-train-validation-test/",
+        "/fa/blog/ai-course-overfitting/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-overfitting/",
+        "/fa/blog/ai-course-train-validation-test/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-generalization/"
+    },
+    {
+      "id": "ai-course-overfitting",
+      "title": "درس ۴: لباسی که فقط تنِ یک مانکن اندازه است",
+      "url": "/fa/blog/ai-course-overfitting/",
+      "source": "نوشته‌ها/ai-course-overfitting.md",
+      "legacyUrl": null,
+      "text": "با مثال طراحی لباس می‌بینیم چطور مدل تمرین‌ها را عالی جواب می‌دهد اما روی کار تازه کم می‌آورد.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی"
+      ],
+      "aliases": [
+        "درس ۴: لباسی که فقط تنِ یک مانکن اندازه است",
+        "ai-course-overfitting",
+        "نوشته‌ها/ai-course-overfitting"
+      ],
+      "links": [
+        "/fa/blog/ai-course-generalization/",
+        "/fa/blog/ai-course-precision-recall/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-generalization/",
+        "/fa/blog/ai-course-precision-recall/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-overfitting/"
+    },
+    {
+      "id": "ai-course-precision-recall",
+      "title": "درس ۵: مدل چند تا شات خراب رو از زیر دستمون رد کرد؟",
+      "url": "/fa/blog/ai-course-precision-recall/",
+      "source": "نوشته‌ها/ai-course-precision-recall.md",
+      "legacyUrl": null,
+      "text": "با یک جدول چهارخانه فرق دقت کلی، درست بودن هشدار و پیدا کردن موارد واقعی را حساب کن.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی"
+      ],
+      "aliases": [
+        "درس ۵: مدل چند تا شات خراب رو از زیر دستمون رد کرد؟",
+        "ai-course-precision-recall",
+        "نوشته‌ها/ai-course-precision-recall"
+      ],
+      "links": [
+        "/fa/blog/ai-course-overfitting/",
+        "/fa/blog/ai-course-shortcut-and-leakage/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-overfitting/",
+        "/fa/blog/ai-course-shortcut-and-leakage/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-precision-recall/"
+    },
+    {
+      "id": "ai-course-shortcut-and-leakage",
+      "title": "درس ۶: مدل نورپردازی رو می‌بینه یا جواب رو از سایه می‌خونه؟",
+      "url": "/fa/blog/ai-course-shortcut-and-leakage/",
+      "source": "نوشته‌ها/ai-course-shortcut-and-leakage.md",
+      "legacyUrl": null,
+      "text": "سرنخ تصادفی را از نشت داده جدا کن و برای هرکدام یک آزمایش کوچک داشته باش.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی"
+      ],
+      "aliases": [
+        "درس ۶: مدل نورپردازی رو می‌بینه یا جواب رو از سایه می‌خونه؟",
+        "ai-course-shortcut-and-leakage",
+        "نوشته‌ها/ai-course-shortcut-and-leakage"
+      ],
+      "links": [
+        "/fa/blog/ai-course-precision-recall/",
+        "/fa/blog/ai-course-persian-tokenization/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-persian-tokenization/",
+        "/fa/blog/ai-course-precision-recall/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-shortcut-and-leakage/"
+    },
+    {
+      "id": "ai-course-persian-tokenization",
+      "title": "درس ۷: چرا «می‌روم» لزوماً برای مدل یک تکه نیست؟",
+      "url": "/fa/blog/ai-course-persian-tokenization/",
+      "source": "نوشته‌ها/ai-course-persian-tokenization.md",
+      "legacyUrl": null,
+      "text": "ببین مدل چطور متن فارسی را به توکن تبدیل می‌کند و چرا شمارش کلمه برای بودجهٔ متن کافی نیست.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی"
+      ],
+      "aliases": [
+        "درس ۷: چرا «می‌روم» لزوماً برای مدل یک تکه نیست؟",
+        "ai-course-persian-tokenization",
+        "نوشته‌ها/ai-course-persian-tokenization"
+      ],
+      "links": [
+        "/fa/blog/ai-course-shortcut-and-leakage/",
+        "/fa/blog/ai-course-attention-transformer/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-attention-transformer/",
+        "/fa/blog/ai-course-shortcut-and-leakage/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-persian-tokenization/"
+    },
+    {
+      "id": "ai-course-attention-transformer",
+      "title": "درس ۸: مدل اصلاً از کجا می‌فهمه «او» به کی برمی‌گرده؟",
+      "url": "/fa/blog/ai-course-attention-transformer/",
+      "source": "نوشته‌ها/ai-course-attention-transformer.md",
+      "legacyUrl": null,
+      "text": "با یک دیالوگ کوتاه از فیلم‌نامه می‌فهمیم توجه چطور اطلاعات بین توکن‌ها را وزن می‌دهد.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی"
+      ],
+      "aliases": [
+        "درس ۸: مدل اصلاً از کجا می‌فهمه «او» به کی برمی‌گرده؟",
+        "ai-course-attention-transformer",
+        "نوشته‌ها/ai-course-attention-transformer"
+      ],
+      "links": [
+        "/fa/blog/ai-course-persian-tokenization/",
+        "/fa/blog/ai-course-context-vs-memory/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-context-vs-memory/",
+        "/fa/blog/ai-course-persian-tokenization/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-attention-transformer/"
+    },
+    {
+      "id": "ai-course-context-vs-memory",
+      "title": "درس ۹: چرا چت، رنگ کتِ شخصیت رو یادش رفت؟",
+      "url": "/fa/blog/ai-course-context-vs-memory/",
+      "source": "نوشته‌ها/ai-course-context-vs-memory.md",
+      "legacyUrl": null,
+      "text": "فرق فضای قابل‌استفاده در هر درخواست با اطلاعاتی را بفهم که برنامه ممکن است بین گفتگوها نگه دارد.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی"
+      ],
+      "aliases": [
+        "درس ۹: چرا چت، رنگ کتِ شخصیت رو یادش رفت؟",
+        "ai-course-context-vs-memory",
+        "نوشته‌ها/ai-course-context-vs-memory"
+      ],
+      "links": [
+        "/fa/blog/ai-course-attention-transformer/",
+        "/fa/blog/ai-course-sampling-temperature/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-attention-transformer/",
+        "/fa/blog/ai-course-sampling-temperature/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-context-vs-memory/"
+    },
+    {
+      "id": "ai-course-sampling-temperature",
+      "title": "درس ۱۰: چرا از یک دستور، دو پایان مختلف درمیاد؟",
+      "url": "/fa/blog/ai-course-sampling-temperature/",
+      "source": "نوشته‌ها/ai-course-sampling-temperature.md",
+      "legacyUrl": null,
+      "text": "فرق نمونه‌گیری، تنظیم میزان تنوع و تکرارپذیری را توی یک داستان کوتاه ببین.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی"
+      ],
+      "aliases": [
+        "درس ۱۰: چرا از یک دستور، دو پایان مختلف درمیاد؟",
+        "ai-course-sampling-temperature",
+        "نوشته‌ها/ai-course-sampling-temperature"
+      ],
+      "links": [
+        "/fa/blog/ai-course-context-vs-memory/",
+        "/fa/blog/ai-course-hallucination-check/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-context-vs-memory/",
+        "/fa/blog/ai-course-hallucination-check/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-sampling-temperature/"
+    },
+    {
+      "id": "ai-course-hallucination-check",
+      "title": "درس ۱۱: مدل اسمِ پل رو گفت؛ ولی اصلاً همچین پلی هست؟",
+      "url": "/fa/blog/ai-course-hallucination-check/",
+      "source": "نوشته‌ها/ai-course-hallucination-check.md",
+      "legacyUrl": null,
+      "text": "چطور یک جواب مطمئن اما بی‌پشتوانه را باز کنیم و ادعاهایش را با مدرک بسنجیم؟",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی"
+      ],
+      "aliases": [
+        "درس ۱۱: مدل اسمِ پل رو گفت؛ ولی اصلاً همچین پلی هست؟",
+        "ai-course-hallucination-check",
+        "نوشته‌ها/ai-course-hallucination-check"
+      ],
+      "links": [
+        "/fa/blog/ai-course-sampling-temperature/",
+        "/fa/blog/ai-course-prompt-and-examples/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-prompt-and-examples/",
+        "/fa/blog/ai-course-sampling-temperature/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-hallucination-check/"
+    },
+    {
+      "id": "ai-course-prompt-and-examples",
+      "title": "درس ۱۲: یه نمونه خوب، از پنج بار گفتن «اصلاحش کن» بهتره",
+      "url": "/fa/blog/ai-course-prompt-and-examples/",
+      "source": "نوشته‌ها/ai-course-prompt-and-examples.md",
+      "legacyUrl": null,
+      "text": "برای مدل یک بریف قابل‌سنجش بنویس و با چند نمونه نشان بده خروجی دقیقاً چه شکلی باشد.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی"
+      ],
+      "aliases": [
+        "درس ۱۲: یه نمونه خوب، از پنج بار گفتن «اصلاحش کن» بهتره",
+        "ai-course-prompt-and-examples",
+        "نوشته‌ها/ai-course-prompt-and-examples"
+      ],
+      "links": [
+        "/fa/blog/ai-course-hallucination-check/",
+        "/fa/blog/ai-course-embeddings-similarity/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-embeddings-similarity/",
+        "/fa/blog/ai-course-hallucination-check/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-prompt-and-examples/"
+    },
+    {
+      "id": "ai-course-embeddings-similarity",
+      "title": "درس ۱۳: وقتی آرشیو باید «هم‌معنی» رو پیدا کنه، نه هم‌کلمه رو",
+      "url": "/fa/blog/ai-course-embeddings-similarity/",
+      "source": "نوشته‌ها/ai-course-embeddings-similarity.md",
+      "legacyUrl": null,
+      "text": "بردار معنایی چیست و چرا جست‌وجوی دقیق و معنایی به‌جای برداشتن جای هم، مکمل هم‌اند؟",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "گردش‌کار ساخت"
+      ],
+      "aliases": [
+        "درس ۱۳: وقتی آرشیو باید «هم‌معنی» رو پیدا کنه، نه هم‌کلمه رو",
+        "ai-course-embeddings-similarity",
+        "نوشته‌ها/ai-course-embeddings-similarity"
+      ],
+      "links": [
+        "/fa/blog/ai-course-prompt-and-examples/",
+        "/fa/blog/ai-course-chunking-overlap/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-chunking-overlap/",
+        "/fa/blog/ai-course-prompt-and-examples/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-embeddings-similarity/"
+    },
+    {
+      "id": "ai-course-chunking-overlap",
+      "title": "درس ۱۴: متن رو خرد کن، ولی وسطِ تصمیم قیچی نزن",
+      "url": "/fa/blog/ai-course-chunking-overlap/",
+      "source": "نوشته‌ها/ai-course-chunking-overlap.md",
+      "legacyUrl": null,
+      "text": "ببین کجا باید یک فیلمنامه یا پروندهٔ تولید را برای جست‌وجو بخش‌بندی کنی و هم‌پوشانی چه وقت می‌ارزد.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "گردش‌کار ساخت"
+      ],
+      "aliases": [
+        "درس ۱۴: متن رو خرد کن، ولی وسطِ تصمیم قیچی نزن",
+        "ai-course-chunking-overlap",
+        "نوشته‌ها/ai-course-chunking-overlap"
+      ],
+      "links": [
+        "/fa/blog/ai-course-embeddings-similarity/",
+        "/fa/blog/ai-course-rag-with-evidence/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-embeddings-similarity/",
+        "/fa/blog/ai-course-rag-with-evidence/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-chunking-overlap/"
+    },
+    {
+      "id": "ai-course-rag-with-evidence",
+      "title": "درس ۱۵: جواب نده تا برگه‌اش رو پیدا کنی",
+      "url": "/fa/blog/ai-course-rag-with-evidence/",
+      "source": "نوشته‌ها/ai-course-rag-with-evidence.md",
+      "legacyUrl": null,
+      "text": "بازیابی پیش از تولید جواب چطور کار می‌کند و کجا باید به مدل اجازه داد بگوید «مدرک ندارم»؟",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "گردش‌کار ساخت"
+      ],
+      "aliases": [
+        "درس ۱۵: جواب نده تا برگه‌اش رو پیدا کنی",
+        "ai-course-rag-with-evidence",
+        "نوشته‌ها/ai-course-rag-with-evidence"
+      ],
+      "links": [
+        "/fa/blog/ai-course-chunking-overlap/",
+        "/fa/blog/ai-course-rag-or-fine-tuning/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-chunking-overlap/",
+        "/fa/blog/ai-course-rag-or-fine-tuning/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-rag-with-evidence/"
+    },
+    {
+      "id": "ai-course-rag-or-fine-tuning",
+      "title": "درس ۱۶: به مدل سند بدیم یا دوباره بهش آموزش بدیم؟",
+      "url": "/fa/blog/ai-course-rag-or-fine-tuning/",
+      "source": "نوشته‌ها/ai-course-rag-or-fine-tuning.md",
+      "legacyUrl": null,
+      "text": "بین دانش متغیر و رفتار خروجی فرق بگذار تا برای RAG یا تنظیمِ دقیق هزینهٔ بی‌خود نکنی.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "گردش‌کار ساخت"
+      ],
+      "aliases": [
+        "درس ۱۶: به مدل سند بدیم یا دوباره بهش آموزش بدیم؟",
+        "ai-course-rag-or-fine-tuning",
+        "نوشته‌ها/ai-course-rag-or-fine-tuning"
+      ],
+      "links": [
+        "/fa/blog/ai-course-rag-with-evidence/",
+        "/fa/blog/ai-course-tool-calling/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-rag-with-evidence/",
+        "/fa/blog/ai-course-tool-calling/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-rag-or-fine-tuning/"
+    },
+    {
+      "id": "ai-course-tool-calling",
+      "title": "درس ۱۷: مدل گفت «نوبت ثبت شد»؛ واقعاً چیزی ثبت شده؟",
+      "url": "/fa/blog/ai-course-tool-calling/",
+      "source": "نوشته‌ها/ai-course-tool-calling.md",
+      "legacyUrl": null,
+      "text": "درخواست استفاده از ابزار، اجرای واقعی و تأیید کاربر را از هم جدا کن.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "گردش‌کار ساخت"
+      ],
+      "aliases": [
+        "درس ۱۷: مدل گفت «نوبت ثبت شد»؛ واقعاً چیزی ثبت شده؟",
+        "ai-course-tool-calling",
+        "نوشته‌ها/ai-course-tool-calling"
+      ],
+      "links": [
+        "/fa/blog/ai-course-rag-or-fine-tuning/",
+        "/fa/blog/ai-course-designing-evaluations/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-designing-evaluations/",
+        "/fa/blog/ai-course-rag-or-fine-tuning/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-tool-calling/"
+    },
+    {
+      "id": "ai-course-designing-evaluations",
+      "title": "درس ۱۸: دو خروجی قشنگ، هنوز ثابت نمی‌کنن ابزار بهتر شده",
+      "url": "/fa/blog/ai-course-designing-evaluations/",
+      "source": "نوشته‌ها/ai-course-designing-evaluations.md",
+      "legacyUrl": null,
+      "text": "برای سنجش یک ابزار هوش مصنوعی، مجموعهٔ ارزیابی، معیار و نمونه‌های شکست بساز.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "گردش‌کار ساخت"
+      ],
+      "aliases": [
+        "درس ۱۸: دو خروجی قشنگ، هنوز ثابت نمی‌کنن ابزار بهتر شده",
+        "ai-course-designing-evaluations",
+        "نوشته‌ها/ai-course-designing-evaluations"
+      ],
+      "links": [
+        "/fa/blog/ai-course-tool-calling/",
+        "/fa/blog/ai-course-latent-space/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-latent-space/",
+        "/fa/blog/ai-course-tool-calling/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-designing-evaluations/"
+    },
+    {
+      "id": "ai-course-latent-space",
+      "title": "درس ۱۹: مدل تصویر رو همیشه روی خودِ پیکسل‌ها نمی‌سازه",
+      "url": "/fa/blog/ai-course-latent-space/",
+      "source": "نوشته‌ها/ai-course-latent-space.md",
+      "legacyUrl": null,
+      "text": "فضای نهفته و کُدگشا را از مرحلهٔ نویزگیری جدا کن و اثر فشرده‌سازی را روی جزئیات ببین.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "ساخت تصویر",
+        "مدل‌های دیفیوژن"
+      ],
+      "aliases": [
+        "درس ۱۹: مدل تصویر رو همیشه روی خودِ پیکسل‌ها نمی‌سازه",
+        "ai-course-latent-space",
+        "نوشته‌ها/ai-course-latent-space"
+      ],
+      "links": [
+        "/fa/blog/notes/diffusion/",
+        "/fa/blog/notes/noise/",
+        "/fa/blog/notes/ddpm/",
+        "/fa/blog/notes/latent-diffusion/",
+        "/fa/blog/notes/seed/",
+        "/fa/blog/ai-course-designing-evaluations/",
+        "/fa/blog/ai-course-visual-conditioning/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-designing-evaluations/",
+        "/fa/blog/ai-course-visual-conditioning/"
+      ],
+      "headings": [
+        {
+          "title": "برای ادامهٔ این موضوع",
+          "id": "برای-ادامه-این-موضوع"
+        }
+      ],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-latent-space/"
+    },
+    {
+      "id": "ai-course-visual-conditioning",
+      "title": "درس ۲۰: عکس مرجع دادی؛ مدل از کجاش باید الگو بگیره؟",
+      "url": "/fa/blog/ai-course-visual-conditioning/",
+      "source": "نوشته‌ها/ai-course-visual-conditioning.md",
+      "legacyUrl": null,
+      "text": "فرقِ دستور متنی، مرجع ظاهر و کنترل ترکیب‌بندی را با یک آزمایش سه‌مرحله‌ای ببین.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "ساخت تصویر",
+        "کنترل تصویر"
+      ],
+      "aliases": [
+        "درس ۲۰: عکس مرجع دادی؛ مدل از کجاش باید الگو بگیره؟",
+        "ai-course-visual-conditioning",
+        "نوشته‌ها/ai-course-visual-conditioning"
+      ],
+      "links": [
+        "/fa/blog/ai-course-latent-space/",
+        "/fa/blog/ai-course-inpainting-mask/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-inpainting-mask/",
+        "/fa/blog/ai-course-latent-space/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-visual-conditioning/"
+    },
+    {
+      "id": "ai-course-inpainting-mask",
+      "title": "درس ۲۱: یه لکه روی کت رو عوض کنی، چرا ممکنه یقه هم عوض بشه؟",
+      "url": "/fa/blog/ai-course-inpainting-mask/",
+      "source": "نوشته‌ها/ai-course-inpainting-mask.md",
+      "legacyUrl": null,
+      "text": "ماسکِ درست برای ادیت موضعی، مرز تغییر و چیزهایی رو که باید دست‌نخورده بمونن مشخص می‌کنه.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "ساخت تصویر",
+        "مدل‌های دیفیوژن",
+        "کنترل تصویر"
+      ],
+      "aliases": [
+        "درس ۲۱: یه لکه روی کت رو عوض کنی، چرا ممکنه یقه هم عوض بشه؟",
+        "ai-course-inpainting-mask",
+        "نوشته‌ها/ai-course-inpainting-mask"
+      ],
+      "links": [
+        "/fa/blog/notes/diffusion/",
+        "/fa/blog/notes/noise/",
+        "/fa/blog/notes/ddpm/",
+        "/fa/blog/notes/latent-diffusion/",
+        "/fa/blog/notes/seed/",
+        "/fa/blog/ai-course-visual-conditioning/",
+        "/fa/blog/ai-course-character-reference-kit/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-character-reference-kit/",
+        "/fa/blog/ai-course-visual-conditioning/"
+      ],
+      "headings": [
+        {
+          "title": "برای ادامهٔ این موضوع",
+          "id": "برای-ادامه-این-موضوع"
+        }
+      ],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-inpainting-mask/"
+    },
+    {
+      "id": "ai-course-character-reference-kit",
+      "title": "درس ۲۲: چرا شخصیتت از نیم‌رخ شبیه خودش نیست؟",
+      "url": "/fa/blog/ai-course-character-reference-kit/",
+      "source": "نوشته‌ها/ai-course-character-reference-kit.md",
+      "legacyUrl": null,
+      "text": "قبل از آموزش مدل، برای شخصیت یک بستهٔ مرجع بساز تا مدل و همکار انسانی بدانند چه چیزهایی باید ثابت بماند.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "ساخت تصویر",
+        "ثبات شخصیت"
+      ],
+      "aliases": [
+        "درس ۲۲: چرا شخصیتت از نیم‌رخ شبیه خودش نیست؟",
+        "ai-course-character-reference-kit",
+        "نوشته‌ها/ai-course-character-reference-kit"
+      ],
+      "links": [
+        "/fa/blog/ai-course-inpainting-mask/",
+        "/fa/blog/ai-course-layered-parallax/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-inpainting-mask/",
+        "/fa/blog/ai-course-layered-parallax/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-character-reference-kit/"
+    },
+    {
+      "id": "ai-course-layered-parallax",
+      "title": "درس ۲۳: چطور یه عکسِ کوچه با حرکت دوربین عمق پیدا می‌کنه؟",
+      "url": "/fa/blog/ai-course-layered-parallax/",
+      "source": "نوشته‌ها/ai-course-layered-parallax.md",
+      "legacyUrl": null,
+      "text": "برای حرکت از روی عکس، استفادهٔ درست از نقشهٔ عمق و لایه‌های دستی، از مرزهای لرزان و حفره‌های پشت سوژه جلوگیری می‌کند.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "ساخت تصویر",
+        "کنترل تصویر",
+        "انیمیشن",
+        "نقشهٔ عمق"
+      ],
+      "aliases": [
+        "درس ۲۳: چطور یه عکسِ کوچه با حرکت دوربین عمق پیدا می‌کنه؟",
+        "ai-course-layered-parallax",
+        "نوشته‌ها/ai-course-layered-parallax"
+      ],
+      "links": [
+        "/fa/blog/ai-course-character-reference-kit/",
+        "/fa/blog/ai-course-temporal-stability/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-character-reference-kit/",
+        "/fa/blog/ai-course-temporal-stability/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-layered-parallax/"
+    },
+    {
+      "id": "ai-course-temporal-stability",
+      "title": "درس ۲۴: یه فریم خوب داری؛ از کجا بفهمی ویدیو هم خوبه؟",
+      "url": "/fa/blog/ai-course-temporal-stability/",
+      "source": "نوشته‌ها/ai-course-temporal-stability.md",
+      "legacyUrl": null,
+      "text": "پایداری ویدیو رو با مقایسهٔ فریم‌های هم‌تراز و مرور چند نقطهٔ سخت می‌سنجیم، نه فقط با انتخاب بهترین فریم.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "ساخت تصویر",
+        "انیمیشن",
+        "روایت تصویری"
+      ],
+      "aliases": [
+        "درس ۲۴: یه فریم خوب داری؛ از کجا بفهمی ویدیو هم خوبه؟",
+        "ai-course-temporal-stability",
+        "نوشته‌ها/ai-course-temporal-stability"
+      ],
+      "links": [
+        "/fa/blog/ai-course-layered-parallax/",
+        "/fa/blog/ai-course-persian-tts-pronunciation/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-layered-parallax/",
+        "/fa/blog/ai-course-persian-tts-pronunciation/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-temporal-stability/"
+    },
+    {
+      "id": "ai-course-persian-tts-pronunciation",
+      "title": "درس ۲۵: صدای مدل خوبه؛ پس چرا اسم شخصیت رو بد می‌خونه؟",
+      "url": "/fa/blog/ai-course-persian-tts-pronunciation/",
+      "source": "نوشته‌ها/ai-course-persian-tts-pronunciation.md",
+      "legacyUrl": null,
+      "text": "متن چاپی و متن ورودیِ خوانش یکی نیستند. با یک نمونهٔ کوتاه، تلفظ و ریتم فارسی را جدا کنترل کن.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "گردش‌کار ساخت"
+      ],
+      "aliases": [
+        "درس ۲۵: صدای مدل خوبه؛ پس چرا اسم شخصیت رو بد می‌خونه؟",
+        "ai-course-persian-tts-pronunciation",
+        "نوشته‌ها/ai-course-persian-tts-pronunciation"
+      ],
+      "links": [
+        "/fa/blog/ai-course-temporal-stability/",
+        "/fa/blog/ai-course-voice-effects-ambience/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-temporal-stability/",
+        "/fa/blog/ai-course-voice-effects-ambience/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-persian-tts-pronunciation/"
+    },
+    {
+      "id": "ai-course-voice-effects-ambience",
+      "title": "درس ۲۶: چرا روی ویدیوت هر صدایی هست جز چیزی که راوی می‌گه؟",
+      "url": "/fa/blog/ai-course-voice-effects-ambience/",
+      "source": "نوشته‌ها/ai-course-voice-effects-ambience.md",
+      "legacyUrl": null,
+      "text": "صدا رو به سه لایهٔ گفتار، افکت و محیط تقسیم کن، تا هرکدوم سرجای خودش شنیده بشه.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "گردش‌کار ساخت",
+        "انیمیشن"
+      ],
+      "aliases": [
+        "درس ۲۶: چرا روی ویدیوت هر صدایی هست جز چیزی که راوی می‌گه؟",
+        "ai-course-voice-effects-ambience",
+        "نوشته‌ها/ai-course-voice-effects-ambience"
+      ],
+      "links": [
+        "/fa/blog/ai-course-persian-tts-pronunciation/",
+        "/fa/blog/ai-course-production-privacy-rights/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-persian-tts-pronunciation/",
+        "/fa/blog/ai-course-production-privacy-rights/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-voice-effects-ambience/"
+    },
+    {
+      "id": "ai-course-production-privacy-rights",
+      "title": "درس ۲۷: قبل از اینکه فایل پروژه رو به مدل بدی، چی رو باید چک کنی؟",
+      "url": "/fa/blog/ai-course-production-privacy-rights/",
+      "source": "نوشته‌ها/ai-course-production-privacy-rights.md",
+      "legacyUrl": null,
+      "text": "کار با فایل واقعی فقط مسئلهٔ کیفیت مدل نیست: محرمانگی، حق استفاده و تنظیمات همان مسیر را بررسی کن.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "گردش‌کار ساخت"
+      ],
+      "aliases": [
+        "درس ۲۷: قبل از اینکه فایل پروژه رو به مدل بدی، چی رو باید چک کنی؟",
+        "ai-course-production-privacy-rights",
+        "نوشته‌ها/ai-course-production-privacy-rights"
+      ],
+      "links": [
+        "/fa/blog/ai-course-voice-effects-ambience/",
+        "/fa/blog/ai-course-accepted-shot-cost/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-accepted-shot-cost/",
+        "/fa/blog/ai-course-voice-effects-ambience/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-production-privacy-rights/"
+    },
+    {
+      "id": "ai-course-accepted-shot-cost",
+      "title": "درس ۲۸: قیمت یه بار ساختن، قیمت یه شاتِ قابل استفاده نیست",
+      "url": "/fa/blog/ai-course-accepted-shot-cost/",
+      "source": "نوشته‌ها/ai-course-accepted-shot-cost.md",
+      "legacyUrl": null,
+      "text": "برای بودجهٔ پروژه، هزینهٔ تلاش‌های ردشده و زمان اصلاح رو هم حساب کن؛ بعد نرخ یک شات پذیرفته‌شده رو دربیار.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "گردش‌کار ساخت"
+      ],
+      "aliases": [
+        "درس ۲۸: قیمت یه بار ساختن، قیمت یه شاتِ قابل استفاده نیست",
+        "ai-course-accepted-shot-cost",
+        "نوشته‌ها/ai-course-accepted-shot-cost"
+      ],
+      "links": [
+        "/fa/blog/ai-course-production-privacy-rights/",
+        "/fa/blog/ai-course-shot-approval-ledger/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-production-privacy-rights/",
+        "/fa/blog/ai-course-shot-approval-ledger/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-accepted-shot-cost/"
+    },
+    {
+      "id": "ai-course-shot-approval-ledger",
+      "title": "درس ۲۹: از بین اسم‌هایی مثل «نهایی۲»، کدوم ویدیو واقعاً نهاییه؟",
+      "url": "/fa/blog/ai-course-shot-approval-ledger/",
+      "source": "نوشته‌ها/ai-course-shot-approval-ledger.md",
+      "legacyUrl": null,
+      "text": "با یک دفترچهٔ ساده برای هر شات، هم دلیل تأیید معلوم می‌شود و هم می‌شود مسیر ساختش را دوباره پیدا کرد.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "گردش‌کار ساخت",
+        "انیمیشن"
+      ],
+      "aliases": [
+        "درس ۲۹: از بین اسم‌هایی مثل «نهایی۲»، کدوم ویدیو واقعاً نهاییه؟",
+        "ai-course-shot-approval-ledger",
+        "نوشته‌ها/ai-course-shot-approval-ledger"
+      ],
+      "links": [
+        "/fa/blog/ai-course-accepted-shot-cost/",
+        "/fa/blog/ai-course-six-second-capstone/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-accepted-shot-cost/",
+        "/fa/blog/ai-course-six-second-capstone/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-shot-approval-ledger/"
+    },
+    {
+      "id": "ai-course-six-second-capstone",
+      "title": "درس ۳۰: با شش ثانیه می‌شه یه داستانِ کوچک گفت؟",
+      "url": "/fa/blog/ai-course-six-second-capstone/",
+      "source": "نوشته‌ها/ai-course-six-second-capstone.md",
+      "legacyUrl": null,
+      "text": "تمرین آخر: یک شات کوتاه بساز که در آن سهم کارگردانی و سهم ابزار معلوم باشد.",
+      "group": "مقاله‌ها",
+      "tags": [
+        "مبانی هوش مصنوعی",
+        "گردش‌کار ساخت",
+        "انیمیشن",
+        "روایت تصویری"
+      ],
+      "aliases": [
+        "درس ۳۰: با شش ثانیه می‌شه یه داستانِ کوچک گفت؟",
+        "ai-course-six-second-capstone",
+        "نوشته‌ها/ai-course-six-second-capstone"
+      ],
+      "links": [
+        "/fa/blog/ai-course-shot-approval-ledger/"
+      ],
+      "backlinks": [
+        "/fa/blog/ai-course-shot-approval-ledger/"
+      ],
+      "headings": [],
+      "articleUrl": null,
+      "created": "2026-12-03",
+      "updated": "2026-12-03",
+      "kind": "article",
+      "hidden": false,
+      "robots": "index, follow",
+      "canonical": "https://ialirezaaa.github.io/fa/blog/ai-course-six-second-capstone/"
+    },
+    {
       "id": "editdistill-one-frame-video-edit",
       "title": "اگه رنگ شنل رو توی یه فریم عوض کنی، حرکتش چی می‌شه؟",
       "url": "/fa/blog/editdistill-one-frame-video-edit/",
@@ -3900,8 +4973,39 @@
     "/fa/blog/categories/papers/",
     "/fa/blog/categories/repo-analysis/",
     "/fa/blog/categories/fundamentals/",
+    "/fa/blog/categories/ai-course/",
     "/fa/blog/categories/storytelling/",
     "/fa/blog/categories/screenwriting/",
+    "/fa/blog/ai-course-rules-vs-learning/",
+    "/fa/blog/ai-course-train-validation-test/",
+    "/fa/blog/ai-course-generalization/",
+    "/fa/blog/ai-course-overfitting/",
+    "/fa/blog/ai-course-precision-recall/",
+    "/fa/blog/ai-course-shortcut-and-leakage/",
+    "/fa/blog/ai-course-persian-tokenization/",
+    "/fa/blog/ai-course-attention-transformer/",
+    "/fa/blog/ai-course-context-vs-memory/",
+    "/fa/blog/ai-course-sampling-temperature/",
+    "/fa/blog/ai-course-hallucination-check/",
+    "/fa/blog/ai-course-prompt-and-examples/",
+    "/fa/blog/ai-course-embeddings-similarity/",
+    "/fa/blog/ai-course-chunking-overlap/",
+    "/fa/blog/ai-course-rag-with-evidence/",
+    "/fa/blog/ai-course-rag-or-fine-tuning/",
+    "/fa/blog/ai-course-tool-calling/",
+    "/fa/blog/ai-course-designing-evaluations/",
+    "/fa/blog/ai-course-latent-space/",
+    "/fa/blog/ai-course-visual-conditioning/",
+    "/fa/blog/ai-course-inpainting-mask/",
+    "/fa/blog/ai-course-character-reference-kit/",
+    "/fa/blog/ai-course-layered-parallax/",
+    "/fa/blog/ai-course-temporal-stability/",
+    "/fa/blog/ai-course-persian-tts-pronunciation/",
+    "/fa/blog/ai-course-voice-effects-ambience/",
+    "/fa/blog/ai-course-production-privacy-rights/",
+    "/fa/blog/ai-course-accepted-shot-cost/",
+    "/fa/blog/ai-course-shot-approval-ledger/",
+    "/fa/blog/ai-course-six-second-capstone/",
     "/fa/blog/editdistill-one-frame-video-edit/",
     "/fa/blog/screenwriting-scene-objective-subtext/",
     "/fa/blog/story-character-motivation/",
@@ -3916,7 +5020,7 @@
     "/fa/blog/comfyui-repo-review/",
     "/fa/blog/diffusion-from-noise/"
   ],
-  "sourceDigest": "61ba557a49929ae0854ba7ee4e086ec0e3dd89fd40b3ba38be0c23c9da3d9ed2",
+  "sourceDigest": "132170a40001973b1d8f84ba4dc32e5c1c9f86b5fb13f5080a9d445fd827a1ee",
   "redirects": {
     "/fa/garden/animation/adobe-animate/": "/fa/blog/notes/animation/adobe-animate/",
     "/fa/garden/animation/animated-type/": "/fa/blog/notes/animation/animated-type/",
@@ -3961,97 +5065,128 @@
     "/fa/garden/artificial-intelligence/": "/fa/blog/notes/artificial-intelligence/"
   },
   "assets": {
-    "/fa/garden/~random/index.html": "aef7f9398a8e5e75b088e81ed77bf5b0c25f64fbffcf8eed83605be6ed24caaa",
-    "/fa/garden/404/index.html": "6563ec22426ae11b5ee2cceb588d8f655ca1f3ad41aa6b71daab1249bea981e7",
-    "/fa/blog/categories/fundamentals/index.html": "a32142a9a55a5ac91b8031ef3a888629c6a4eec86713b0e2b0ef3bd396739626",
-    "/fa/blog/categories/index.html": "4700cc78c36b4736f667bd2212915d97a5a93048015b3028791eaa073e0ba088",
-    "/fa/blog/categories/papers/index.html": "293df4ac7f1cb79edae09bff20edcbccdded167eeb45eacb50f141aabcaf5c72",
-    "/fa/blog/categories/repo-analysis/index.html": "68e29e19df3b8a71194fbc6566ebfe6f9a6ee0e384110bdbc6118c4794635ba9",
-    "/fa/blog/categories/screenwriting/index.html": "13d2c196acdd15452120643b18c430ca75eabb658c607176190630d613dea6de",
-    "/fa/blog/categories/storytelling/index.html": "636f3c785bc8da4eb696dfb2cb77af465ecce767415cb99f2caf4c3de49c8f96",
-    "/fa/blog/cfg-diffusion-guidance/index.html": "42a351f3c87748692a7c7d1e3d081a04a822b67eb5aa1d77173d77d32fef6462",
-    "/fa/blog/comfyui-repo-review/index.html": "2c9e9600da540e57f111766e5618e916ed2e3ca080f14ddb336eff6d7e1516df",
-    "/fa/blog/controlnet-depth/index.html": "52796299ea40944d2b9abac2992985bf5c27a715703fd82037c9b3fae4909ed7",
-    "/fa/blog/diffusion-from-noise/index.html": "b270cd44179dbaccd122d553d80e58a209e9d34a24a69930741ab6ab5d48baea",
-    "/fa/blog/dreambooth-character-continuity/index.html": "5cf871b4d5f1f733008ffa28bf22c223b7006e6101bba5ccf438c353e01d5168",
-    "/fa/blog/editdistill-one-frame-video-edit/index.html": "32974aff1f517697c3b1200c3458f245abac98f5b3988ba8c09a44c39cd93c0e",
-    "/fa/blog/image-generation-seed/index.html": "8f4f412d66ff64ab6232c15720682b668f0a6063ac66c21713d3d6b5c4916f72",
-    "/fa/blog/index.html": "3c966be296b9a1af29de7172e339e37970d87bfe22c367a4ab1e6d9ef5ae01d1",
-    "/fa/blog/notes/animation/adobe-animate/index.html": "e3d42c2cb53f7277a10c87359673c42f07aa2d4509a08583a5695979fb35d1a6",
-    "/fa/blog/notes/animation/animated-type/index.html": "b2a470bd8b043a6170451f75261b062b1a02a9ca264f597ea558d92c4ae0968c",
-    "/fa/blog/notes/animation/animatics/index.html": "f4f5c8f26ddf0547d80723194762f374241f935f493775c50f22c3dc6f9fd04e",
-    "/fa/blog/notes/animation/aspect-ratios/index.html": "5f16e54cf5d0f6756b253ee60acec20d7894dc4c6985a3bef73027fac2bc8af0",
-    "/fa/blog/notes/animation/ball-1/index.html": "919821f9e6300a6571c08674b44588d735ed119a544c84fd02ff97fe8a116ff8",
-    "/fa/blog/notes/animation/ball-2/index.html": "83cac1106d0c88b7384fe4944d67a5055de38df3410f17165f06279f18238bbe",
-    "/fa/blog/notes/animation/camera-shots/index.html": "2e9b2cb75f8ffe19cd7017d30ca1cee90a4151720ed38c2e470223892ce8ced4",
-    "/fa/blog/notes/animation/character-design/index.html": "465037f57e7505dfa4bcae322d8d477d6338633a71d38116dfa99b7f01c26e6b",
-    "/fa/blog/notes/animation/demo-reel/index.html": "54a17a12d71249eb908a2c033537fd75bdabfa0c816f3405199024a21490ee61",
-    "/fa/blog/notes/animation/environment-design/index.html": "c479dd4b7795636aa294e57b1e95432c88df9f772214e3d1991f5b14f9cb5926",
-    "/fa/blog/notes/animation/flour-sack/index.html": "2ab0d4a5e2450878d7a412f129c83ad7e85a971c90c35859e6cef1010946eef6",
-    "/fa/blog/notes/animation/frame-by-frame/index.html": "fe225cb1cc981aad0c85ecfb836e97ebdb537d1c98d677ce0d851756090f5ddf",
-    "/fa/blog/notes/animation/framing-blocking/index.html": "6bd4660deb0f8f3ca08dcad0ed6bc4e470be90b64d07cd769f143ae29c063bbb",
-    "/fa/blog/notes/animation/history/index.html": "7b9177545dd82d663dddc1409282d64a7c715f02a103e823b6b975938b7b8430",
-    "/fa/blog/notes/animation/index.html": "baa4cd114e6d28484b917b71751ca3d7c5a58297fcfbb8778df3a0ddc080ae4c",
-    "/fa/blog/notes/animation/keyframes-breakdowns/index.html": "9eb48859aea638605cd54296ab0f184de8cd1a932c22d921746cd71b4ea23c06",
-    "/fa/blog/notes/animation/lifting-weight/index.html": "15d13e2922bf8fc51aa770d1f9dc44c3033f2cabc644541c44f8c9445fa06f74",
-    "/fa/blog/notes/animation/lower-thirds/index.html": "492523dbf3c620cb99eaa427eea8bc43f4b7f63637a2a031f9e415c22f0258cd",
-    "/fa/blog/notes/animation/motion-easing/index.html": "2970fad36eb12a305555d4607e7c009e22536164c47f5637e5df6ab66b226897",
-    "/fa/blog/notes/animation/ones-twos-threes/index.html": "5c752c310629cc25f8e3abeff8bdd4f8b61cb0df12229f1a7de950f024c7c132",
-    "/fa/blog/notes/animation/photoshop/index.html": "50543494584e02612377334d485823d4f81976edcae3ef018a15acc7e6d2f5d0",
-    "/fa/blog/notes/animation/principles/index.html": "f0ccbfc51b6c5704d2bfe4eb698dac934217f1114e89b9dd5add88ecdbf24c02",
-    "/fa/blog/notes/animation/sequential-art/index.html": "75779dca899952d38f0a478787017c367959565afce15a2f0080c8b4a68ab3a4",
-    "/fa/blog/notes/animation/story/index.html": "dc47482b6bd06b526d2abc6205721d6eded481ecd8375955d103d417ed2b3fd0",
-    "/fa/blog/notes/animation/storyboarding-book/index.html": "64b727c32e69712c93b996b68111306e463ec1bbd4cdba79c587ee00ebe15f7e",
-    "/fa/blog/notes/animation/storyboards/index.html": "4a584eb54c3b66326596718bfffc282c4648b0e0d634072af29d054ecdc91c56",
-    "/fa/blog/notes/animation/types/index.html": "4cfc78e04d156a6334ce7f867e111a428326602f9f4897b8a96817f816e95694",
-    "/fa/blog/notes/animation/walk-cycle/index.html": "6c8611fdb746318b039e675723ce568bd83c7eb7410638258bbffd869ffd4aba",
-    "/fa/blog/notes/artificial-intelligence/ai-video-camera-reference/index.html": "551184caa0e4a6b1a8296b0ac053b9465abe3bd3582761ab34efd65cb313d998",
-    "/fa/blog/notes/artificial-intelligence/depth-map-fog/index.html": "f8240dddf1619f889b523ed9a6969be133919b7801e7260f0dd522f10d551021",
-    "/fa/blog/notes/artificial-intelligence/index.html": "07ec8cf04cb88f193dcccfc9bce294ecac0074660a5fd89ff6d5107e65f9ea1d",
-    "/fa/blog/notes/cinema/180-degree-rule/index.html": "bbc449875dfb0d6382f03e982ed2c8b1809ce808a20656be3d65b45d6670af92",
-    "/fa/blog/notes/cinema/camera-movements/index.html": "8ee58906d48f15ed0e0b66cec8e7901a6cf7fe106104151c773d3649e2b19f03",
-    "/fa/blog/notes/cinema/camera-position-before-lens/index.html": "7e674b2495901b74f53d44fcccb32661694127f40f3a7d0544e0ad9dd96510ed",
-    "/fa/blog/notes/cinema/index.html": "e554839c6e2ca925a9906a18d9b47a9b6b65900369a33b4afb643d35f20fd09c",
-    "/fa/blog/notes/ddpm/index.html": "9945f30b7dad5b9f88fceb41d1194a09c1fd69bcf3ee5446ecd851ead57af4fa",
-    "/fa/blog/notes/diffusion/index.html": "b5fe2ae033e4587326fdcb8c32b1dff40121752c9b0df691d0ee019f405b8cb1",
-    "/fa/blog/notes/latent-diffusion/index.html": "05b8f35feff6bbbebc96b5d397a5a854184a0a571cd218b5b415dcd630dc3f80",
-    "/fa/blog/notes/noise/index.html": "8fb3348a6ba5266783314027f149a2cd5a0a0c00452d9798da0e8f435a26ee33",
-    "/fa/blog/notes/seed/index.html": "e138e9a2a031d9995f9e6addbf921bd36bffda9b6e00404a38b6e6c720695957",
-    "/fa/blog/notes/start/index.html": "21c3333fb81a184c8e035ec726867bfdefde852d50ec20a193f127d90478b046",
-    "/fa/blog/persian-lettering-on-ai-images/index.html": "10a112b6961e43eb912095328f075e59133a6aafe9d6abceb15a6f5c6b0de6a3",
-    "/fa/blog/rife-frame-interpolation/index.html": "693cf27b018df0e58b421797a20f1f9afbd7ff91a08808bb2a936a268a0afd31",
-    "/fa/blog/screenwriting-first-scene/index.html": "e7cb46c2e1caf2fe0fd4cbf03a539a2bfb3837d469e665107dbbbea3aed2ccca",
-    "/fa/blog/screenwriting-scene-objective-subtext/index.html": "15c4fefedd9bf1dacfeaa469d3135fcedc37f085e15c0379077531f987aa6f01",
-    "/fa/blog/story-character-motivation/index.html": "64aab4ec3608675c5c508a8bd2aa28bf873c1ff837f07892aa355bd172547c18",
-    "/fa/blog/story-choice-and-consequence/index.html": "ea7b0416fe96c77c7292228cd33b7bde76ab18b08bc965b028b91a8521684b02",
-    "/fa/blog/tags/ai-basics/index.html": "57ab5eea8080b2db5ebdd7ac1448886f069d4ac0bfd359709c99477b68ad0503",
-    "/fa/blog/tags/ai-image-making/index.html": "f558e2f23f1b7e80efecf3323b9008aca9719da5e447c8d5adb639974d6f0003",
-    "/fa/blog/tags/animation/index.html": "c8bd91ad0917675b32e884c3350c99617542774c0b60cba9c718cc66cc194a3d",
-    "/fa/blog/tags/cfg/index.html": "29d35f28e64f9bb33b6fa367aa32e058623e7f2cdeb1b216a1229dc39054337f",
-    "/fa/blog/tags/character-choice/index.html": "bab1fde6d10b738056f4fa2efd2e5028a9453a385dfdee5037c87a161334ff5c",
-    "/fa/blog/tags/character-continuity/index.html": "1191a912aa228012392d8a44146986b3cc8f75c4d45f13a7ceb3a16b6a3ea922",
-    "/fa/blog/tags/comfyui/index.html": "1686ff6e5ca4bde5fac93b5ca0964a5294951c8b60400c1b30691e5a0132b967",
-    "/fa/blog/tags/controlnet/index.html": "e47a5aae9a385e91589c7f608eb5985a7505b7195eb43b595a40c5c8ed851a2c",
-    "/fa/blog/tags/ddpm/index.html": "9196d38f3b5f504561e7c6a3e1cdb28bcbd6972201e599424de3ff462c6699ce",
-    "/fa/blog/tags/depth-map/index.html": "44cf8aaff57fd187be47c6bd5be1539162f8db870c66f5da6f1c7d6e29413fe0",
-    "/fa/blog/tags/diffusion/index.html": "e7a2eb3feebeea6b4c127809e1c64182477f75f2e70a71a1796d4722d213ea95",
-    "/fa/blog/tags/dreambooth/index.html": "107eb81375fe77bc52cfa79e156166556c2011116d3ebeff663e9d7570f0a42e",
-    "/fa/blog/tags/frame-interpolation/index.html": "1e8b8f757394e7c5ae429bc35e55103274bccb81980b82497b1acf6ad09fe722",
-    "/fa/blog/tags/image-control/index.html": "5b8c6662fd796aa316871ec4337813143b9c82c1560c4fb500e394a8dc8cc6e1",
-    "/fa/blog/tags/index.html": "9141c0d86ad903e12797e2b5d5ed677a6775a51d41860874c0ad88e4ab73f709",
-    "/fa/blog/tags/paper-explainer/index.html": "37ffe1c9c0130e7972b3b83a52b74df0c368dffb3ac6932dcacdb062f70091ed",
-    "/fa/blog/tags/python/index.html": "d752adaf4737e520f50aab773029ad64e8c762ecb456a10cc1ba0cbeffbd1d53",
-    "/fa/blog/tags/rife/index.html": "64d7eeb79363e4e11a8fb7e95ab662f6e50f67557b099391eb3b09f462c810b3",
-    "/fa/blog/tags/scene-writing/index.html": "a97f6fa0c958074c305edfc973ff46e11f09eddac5111cca84da69f72cf0aceb",
-    "/fa/blog/tags/story-structure/index.html": "f96e4fb6e8fb55df50a379a1ac75bc72af41c5de7a7b16126ad5250fd8ee3414",
-    "/fa/blog/tags/visual-storytelling/index.html": "4f2910d2a7df5df2779e7ef6dcb297894867ff6e6afa0ac6fb678e39dddd9aa0",
-    "/fa/blog/tags/workflow/index.html": "b1833b91b85bf1527ca1e939bf91d6743443cc9bcf3e4b28623f147eaddf2294",
-    "/fa/garden/feed.xml": "b3a951e3da4c6ffcd190cc962b4e5e8eac9ac0b04c587b76f69fbfd46875e560",
-    "/fa/garden/filetree.html": "5200ddda710e31bdd751be114eac213fa54121f2df221146072026a605c5c910",
+    "/fa/garden/~random/index.html": "4cea87e42b43725f5561ab64bef4908348bee01300d038f06743a84a97512ad4",
+    "/fa/garden/404/index.html": "d6d63ea2f63c050e96738c390a7876dd9f1a014afd8a1210b04f25fc9bd223a3",
+    "/fa/blog/ai-course-accepted-shot-cost/index.html": "91b96a2b4451c35e41473959e98bef676effa055413cb041e92298d83011a546",
+    "/fa/blog/ai-course-attention-transformer/index.html": "1a682784f3129a3f772a1f7488bf2dea7e22df52972dd6a49238b2d013818a88",
+    "/fa/blog/ai-course-character-reference-kit/index.html": "7f5900c0362ed4a1f41810d9f61730d74ba6a1d6a8555001b2ae91158c810691",
+    "/fa/blog/ai-course-chunking-overlap/index.html": "5d9e66a27a91cbf1a1254305845180a077a20895914a56ebb7275667ed0fd341",
+    "/fa/blog/ai-course-context-vs-memory/index.html": "f8fc77819d5f8a3644e29e59974500976432743ad18ad7dcd041dccafd324880",
+    "/fa/blog/ai-course-designing-evaluations/index.html": "d9a7bee2c73ceccd1ae844020d4a3ab0212ab1d814d8ea9f75186aff06aacefa",
+    "/fa/blog/ai-course-embeddings-similarity/index.html": "8ef6c9a4fb9139f3c2e84e5d72f3b8bfb39eeae118dead82b257ffaf9e153ebe",
+    "/fa/blog/ai-course-generalization/index.html": "ee1d888ddc5c7c907a2488c58bc2560ab9797ac9a098b99021e19e959fa5323e",
+    "/fa/blog/ai-course-hallucination-check/index.html": "a01c3ac6fea5cd133c36790022d26845c7a42ab0021f17558aa887294c425686",
+    "/fa/blog/ai-course-inpainting-mask/index.html": "6fb45d2763a3e0ee369ebb189a13da461f61a82e124440a16eb5f9f3614db51c",
+    "/fa/blog/ai-course-latent-space/index.html": "8fa670cc1585f0334b4b63bf155a00f5143d2225eb9e2bf8363ec0b544eeceec",
+    "/fa/blog/ai-course-layered-parallax/index.html": "599bcdfd5f071f9b8d91da992d8dee7a5cc91224a160fe9bf6eeeb0354e3e672",
+    "/fa/blog/ai-course-overfitting/index.html": "61b153d7e6f4e795d5469f678c038fbc6c64eeec3d92aa20d869091a14e8f122",
+    "/fa/blog/ai-course-persian-tokenization/index.html": "3f656bb4c45d0f615e229beb0501eac2dec831b506c9c12fdfe59a37a5aa24b4",
+    "/fa/blog/ai-course-persian-tts-pronunciation/index.html": "e94ea223e914190cdcf712f7cc0a22c94e0df7bc05ec96bf1fc93b32d00f07be",
+    "/fa/blog/ai-course-precision-recall/index.html": "998a1948547ad866b669711846e8e7fde3895aa76b4eea288bec2547424801ed",
+    "/fa/blog/ai-course-production-privacy-rights/index.html": "20389dd60f06928b5133f0c8360b88fd31d39abe582313770409c6b886814170",
+    "/fa/blog/ai-course-prompt-and-examples/index.html": "268609b50751a5e45dc1bb84cf1b663dab9acc84c22c35fd2ff8ba2272ef7077",
+    "/fa/blog/ai-course-rag-or-fine-tuning/index.html": "67c5352f9c3f768f349dde6f69fade3aab2c1752eae550c884d456d6d4d50197",
+    "/fa/blog/ai-course-rag-with-evidence/index.html": "55f2b3f87e1c34c6a7667257807da277cfa6c97b889e6fa0c132cf2c454c4131",
+    "/fa/blog/ai-course-rules-vs-learning/index.html": "00386756d69a87e2010f72c5488d287022c34b474415335915c917fadf4b67b7",
+    "/fa/blog/ai-course-sampling-temperature/index.html": "5e9aea1676fcdbaea076599b85ca0889cac01b00976a62801f862561b0d95662",
+    "/fa/blog/ai-course-shortcut-and-leakage/index.html": "d1f76f457af2764d417af3c0b482c718d15fdbfb1d407a9598707c84cfa62dd3",
+    "/fa/blog/ai-course-shot-approval-ledger/index.html": "5774fb984c2f50c76d58ab1ee7c299114c3bb2ba364b9f35ec28c00ce5e0ec35",
+    "/fa/blog/ai-course-six-second-capstone/index.html": "c61be9d0bbd0dfda626e85cc467d0cd5bd334920a835663bd759648761eda9af",
+    "/fa/blog/ai-course-temporal-stability/index.html": "4a6968a9d59db68b6cacae9e2ae2a46d053a80e8864331c98123c6f34fefb67d",
+    "/fa/blog/ai-course-tool-calling/index.html": "0360d0d9864650d27e2ccfc34d16b00b59b747bde9f227ddc4a268c5fc62c11b",
+    "/fa/blog/ai-course-train-validation-test/index.html": "c57417c3745e45fb71a18f3d5f3bc86074447ccd21e058a1f4eb1cacea8624ca",
+    "/fa/blog/ai-course-visual-conditioning/index.html": "1fdc0c71825c3ffadb065e84c4ea115df0a32d9e3ee005ddf73886d02eee68ff",
+    "/fa/blog/ai-course-voice-effects-ambience/index.html": "6b65e546792c179065e75c15937096c5f4fe6fbc08ba382bb599b0fa7c8cc7ae",
+    "/fa/blog/categories/ai-course/index.html": "c1f9854f5e69799112208e234573325d03eddafdad3fee643f5d77b5bec5effe",
+    "/fa/blog/categories/fundamentals/index.html": "e3a2c09a34b245e83bf4648f64d2a5d948cba38421db859d7516564860c07c15",
+    "/fa/blog/categories/index.html": "abb9d6a85bf51d521ba4eac63f79857d8615e0ad88d2da32a3b7e1fee55836a3",
+    "/fa/blog/categories/papers/index.html": "7ebc38d0f9694817dab870a24e814d7fc47e4f6272ed73d0a49cb2db8a34b082",
+    "/fa/blog/categories/repo-analysis/index.html": "85e43297a118d3ca06615443d708eca5e6d144d26db4c6f2243d38f5f65bb05f",
+    "/fa/blog/categories/screenwriting/index.html": "9541304d068ad152dab9a61bfd633d775fad77ba358189e1d21bdd41f6704052",
+    "/fa/blog/categories/storytelling/index.html": "3816c87596bc6b2d71023b0b70db91114a4b9b85f75f69f34ea013f5d09baf51",
+    "/fa/blog/cfg-diffusion-guidance/index.html": "4a45783a8e88eacfbdfafb62e5586292a526ba3111c2249a674079ac1d1d12d7",
+    "/fa/blog/comfyui-repo-review/index.html": "77f7db87a016c77db61a434887d9909374add6d2bbe62498f183d10f9f53d48d",
+    "/fa/blog/controlnet-depth/index.html": "70318cd503a7323c545990d6285187a20afb3539ed82a3dcc059738b85efb1d5",
+    "/fa/blog/diffusion-from-noise/index.html": "b8ee6b293cd33823265f77474a41da58ce2131c31a655f6df09e49e18ad62b8e",
+    "/fa/blog/dreambooth-character-continuity/index.html": "7c60fab669cadb8385f1d16599dd315e1a4c755450a205ea8c19bfbcfc347712",
+    "/fa/blog/editdistill-one-frame-video-edit/index.html": "ae8961d71657ac2a0af0eff768c06fbe706abc3afe1839aff0dd9a01888df4b5",
+    "/fa/blog/image-generation-seed/index.html": "01ad2a8e2026481ce482b6c2872209b6de28e9b41b70ce59d1c0df892a43ecba",
+    "/fa/blog/index.html": "1a1aa8569cba25f03595b40d9c4f73b320fb0644e44a1bb9fb7e6368635616bf",
+    "/fa/blog/notes/animation/adobe-animate/index.html": "cccda1162ca91cf6660b48f14deade3612eb88810c72d9a28437ac4367f6f864",
+    "/fa/blog/notes/animation/animated-type/index.html": "1e7c26fc55d5b7bda783ad1829020d2d794750cd005ebcae0376c67089084e47",
+    "/fa/blog/notes/animation/animatics/index.html": "1c22fab92a7ad24fa4914d51961345f2c97f25205e4868f5c9fe68d9ec1758fc",
+    "/fa/blog/notes/animation/aspect-ratios/index.html": "1fc44f287599d6b6ac3af3c4ae11f6d78e75371543b33fdca8238af6f0e3ba28",
+    "/fa/blog/notes/animation/ball-1/index.html": "6788bada1ef277ae44dc0e1f5f0e497cb5a2583fe8ea70289075b5d752c3bb3d",
+    "/fa/blog/notes/animation/ball-2/index.html": "c9f2168b3bdb6b7a423e5be46eb113c284406d33498fb06c18b9845e2941bcf1",
+    "/fa/blog/notes/animation/camera-shots/index.html": "c5307aa3887cae06649e46ce8815b9fc58c6f619caf240a5191e7a39815f7601",
+    "/fa/blog/notes/animation/character-design/index.html": "39a027645344e966cade4ab78f15fd102f0f58bd1d128a4eb3adc95857baaddb",
+    "/fa/blog/notes/animation/demo-reel/index.html": "a95dc5df5ac7648ac20c4ee38963bb06ede60ceb9bdfee27ed41d1c42754c9a5",
+    "/fa/blog/notes/animation/environment-design/index.html": "6060c6ff8d9d742fa1140150042143a890da9a7b9da593ca2e489547927348ac",
+    "/fa/blog/notes/animation/flour-sack/index.html": "d7a68bab1ef374e19bd0b42e1a0f1a83c40b2cd6c6038d6b37687f01144b1ae8",
+    "/fa/blog/notes/animation/frame-by-frame/index.html": "eb205fcf29e8457fbee3cdc806b8ed1ee55d3435d7a645f1af1a9df5912252dd",
+    "/fa/blog/notes/animation/framing-blocking/index.html": "bed1313b06fce43fec3030f2e3b266cfe23b9f8fc7b16b893f53a765fdd5d267",
+    "/fa/blog/notes/animation/history/index.html": "b557cd3dae28719a01cdbc33a3c0d579ef7284556d460582ea576c8a619ced54",
+    "/fa/blog/notes/animation/index.html": "6cffa0ecade033e07d024945e754044c76a1f8a0ceb519816837a878c7c25dc3",
+    "/fa/blog/notes/animation/keyframes-breakdowns/index.html": "0a151f62fb2d155ffa8c4b74a8cc8aa5572f83226e239eb47e96c4a456cf3bc9",
+    "/fa/blog/notes/animation/lifting-weight/index.html": "6f1a0a61c45b163f0456f8e7a0193e7074dd47ecdaa305cf12367e682915d52e",
+    "/fa/blog/notes/animation/lower-thirds/index.html": "204a8af95144cf25498112812afd0d43b83775adbbe5694fb0d21d1291915bd0",
+    "/fa/blog/notes/animation/motion-easing/index.html": "07d5e7204bd502e38580e0270d0728d722b809327e93190d46316e67899b53d3",
+    "/fa/blog/notes/animation/ones-twos-threes/index.html": "294d3e96877d4b8f4dbc862277e1929eae35bda2a8cb1979c2c50684e8228ece",
+    "/fa/blog/notes/animation/photoshop/index.html": "c1f8c54a6222e6ea4a8e426376b2caf93a8e8e5abbc6805854d5d127bf7c0b6b",
+    "/fa/blog/notes/animation/principles/index.html": "460e140e70bd16fc054e3f64ad329fdaa31889f0f4ec73502228a2d58c4bcd2e",
+    "/fa/blog/notes/animation/sequential-art/index.html": "d5384bf50b95b2bf1d959ae6dbef6c1490953caeaa347141411f2cf0b8e8fa33",
+    "/fa/blog/notes/animation/story/index.html": "71d7dad70d25ea49d20706312b758e893745126002e68d550d5997c3086e426f",
+    "/fa/blog/notes/animation/storyboarding-book/index.html": "71f26c8a73e2311d798f147d121492f85f2b0642d3a3f2caad5f539e0c321702",
+    "/fa/blog/notes/animation/storyboards/index.html": "17f7bb302f76e4adafdb9e23ad15bf85e033c012b2b7861fa9ea3be6d6a4bf29",
+    "/fa/blog/notes/animation/types/index.html": "a44489f1c23b3bd47a7953193114392c6c42c126511865578c4c8ada0efa4605",
+    "/fa/blog/notes/animation/walk-cycle/index.html": "488e71f69fb36020b2779791661c6bec16254af6f851274d74dd89921d5ec7f8",
+    "/fa/blog/notes/artificial-intelligence/ai-video-camera-reference/index.html": "3e495c5acb482b11a664eb0c496396a545f21e6ad76cd9423d184d3f351eb104",
+    "/fa/blog/notes/artificial-intelligence/depth-map-fog/index.html": "9c614f6967d73c430a3932742feefa07cb263caf23f411744e675fdcc8cbc9e5",
+    "/fa/blog/notes/artificial-intelligence/index.html": "fb424eeba68e6b86e19c71ebf1259249c7904989aebc81b1248eaf8d281bac13",
+    "/fa/blog/notes/cinema/180-degree-rule/index.html": "9f1e52162d39024a7668425fdc505d73dd777685b0794819116c542e7e65a675",
+    "/fa/blog/notes/cinema/camera-movements/index.html": "214c040c2f1c3e4e556d5280dddb61884205697b96a276bdde703cdd94f63cf9",
+    "/fa/blog/notes/cinema/camera-position-before-lens/index.html": "919e4bb194e3179ccc5d1d039dcad494236eb5290f7f52c2feff45baf9c2e4ce",
+    "/fa/blog/notes/cinema/index.html": "e01249e75e752cff1765c16b29018ca028f2a744bd85d3db2944eed4bd78644d",
+    "/fa/blog/notes/ddpm/index.html": "defb128c4b7df4472d897f0c7bed38cfe444ca24bf7d643b9f8897942b35f0b0",
+    "/fa/blog/notes/diffusion/index.html": "a3edbc979544a9c8fee1f0f6dcff9ca9ceaa78858ffcb7e623d3daeed8bb43b4",
+    "/fa/blog/notes/latent-diffusion/index.html": "6dc53b3d212c7bd1ad4cf663db110bb91f1c448ea349341224e5210e6cae8fea",
+    "/fa/blog/notes/noise/index.html": "55b565c335ba85741960f7c052e64302d4cc009b5e20198bff5815eaba67f914",
+    "/fa/blog/notes/seed/index.html": "7402da7a6871c15af4cc55203321ec05a79e89fe6ec3e7324cf032f37276e26f",
+    "/fa/blog/notes/start/index.html": "daeeb2b219ba8a64c6999276b6ddb49d3dd42fe314db03213724ac69dbf83350",
+    "/fa/blog/persian-lettering-on-ai-images/index.html": "dae60c280424886fab25739ead5a7ed8d020309d6100f05270d2212946b5ffc9",
+    "/fa/blog/rife-frame-interpolation/index.html": "e22a7495b06df8d8a882a38384cc03081bfd7a40a6be471d333ff90dc6b1ac1c",
+    "/fa/blog/screenwriting-first-scene/index.html": "a732ba0c1b6fa65f2984a6c66b9a64a815a0fc84e47ff6623421a06f4deb2e33",
+    "/fa/blog/screenwriting-scene-objective-subtext/index.html": "8c9152ff8c9671fcf88d31ef594bd2293104bd1cc85948ca25c279db9f7687a8",
+    "/fa/blog/story-character-motivation/index.html": "dd5580947a1da7977c0c37bd6d98aa3cb4179ab61e0a71085448f66576e9ada8",
+    "/fa/blog/story-choice-and-consequence/index.html": "0dfdb3dedda79fcd7621a22826373b1183c11e878e2b54f5e91cf437d8204c2d",
+    "/fa/blog/tags/ai-basics/index.html": "15c8e75e896221693567927cb1fcbbf492227f588ecd4ccc4f3f98a1e4505ce8",
+    "/fa/blog/tags/ai-image-making/index.html": "d247fb02e714b88e72dc34eba6ebcb2be3d70c6c017b18a757fa21bead9a7ff3",
+    "/fa/blog/tags/animation/index.html": "a25cd7e7f71fe9c9913aa33521ce7b4e31fb4e9c745afefdd6d84fb26e9b8b7f",
+    "/fa/blog/tags/cfg/index.html": "290b4d462820febf9681be602eb27bfec3927e3bdf0fc9bb38646256effa364b",
+    "/fa/blog/tags/character-choice/index.html": "a45a106ac46089d58476cbf5eb4395cd193da67491d075392f348ecf23e008a2",
+    "/fa/blog/tags/character-continuity/index.html": "19a6a86b1ea47fb5091b13ccf28db6726b82a3a1b03004dec94e091d97ed43ab",
+    "/fa/blog/tags/comfyui/index.html": "2a2206a645a3694ae40dd69b7fa3c8a627eeb215baa775752b1437c3e979ff1d",
+    "/fa/blog/tags/controlnet/index.html": "783400709796fd2141cea98e172fce85b90cf4837b6d42d4f7824513f3674534",
+    "/fa/blog/tags/ddpm/index.html": "e16914db93ba931021cd70de74f3f5b0f26dfa2b0040911aefc2a374d8101257",
+    "/fa/blog/tags/depth-map/index.html": "383f95f017b8c077c6321e071af87e062e1850459159f0d573fbe618dc077578",
+    "/fa/blog/tags/diffusion/index.html": "50d2e6305ad48ec681e5fa89456df15b0074502409fbd111562dc656c06c141d",
+    "/fa/blog/tags/dreambooth/index.html": "89fb1e637ed598b8466a3f4ef17fddfb37fd47bea497556ec16d0c48318ccc64",
+    "/fa/blog/tags/frame-interpolation/index.html": "75a63f7aa06936b99e3d5eac5cfc8502438b79967370d8596e2430255aa91cee",
+    "/fa/blog/tags/image-control/index.html": "5776ae8caa3c50f7b229069ed9f4fd9f4490ac879f430837e47b8cdc51ff8439",
+    "/fa/blog/tags/index.html": "13219acd176be9e8ec09d4220225b478c33bfad4330cfd37292c9a1138a29204",
+    "/fa/blog/tags/paper-explainer/index.html": "848017094f9072a6aa64bb28701889a01560b0c9ea3728f815dbb3f973ab727a",
+    "/fa/blog/tags/python/index.html": "d83207f1ca19c0ed8e3661f305e811a098a16a7d2fea4098fc97187fab648850",
+    "/fa/blog/tags/rife/index.html": "8bb4b3600ccdbd593558d1a92e97bd3630afb3b8e1f1412e7fe02fd2673343a8",
+    "/fa/blog/tags/scene-writing/index.html": "28196b6945e5909b71aa738026e6cbb31e904827a3ea5d77a5876f4ffd235fa0",
+    "/fa/blog/tags/story-structure/index.html": "f508459fa6f330f994b403816714aca3006f68a0dd2af687e16d2ab735f3306a",
+    "/fa/blog/tags/visual-storytelling/index.html": "28150c56c58fcb77bbac9c8870eb20204210454cb168de50d6a0ba95122db816",
+    "/fa/blog/tags/workflow/index.html": "85e34b3cd5deabd922337415a2d9a31069a2d9d1a139c2d5934e0aaab8fc1843",
+    "/fa/garden/feed.xml": "75b9ae80995e612660b15550a4e8b31463df4fbd4af64cb87957cb8af896ddc6",
+    "/fa/garden/filetree.html": "336f55829dd7c0a9f75c140f0a2c9c8f415c7d4da58017c13f7ec97721b64f91",
     "/fa/garden/fonts/mikhak.woff2": "18e507e1ae85db40fac1ae651655ebdf5b7ec990835328bdede753ce6654007a",
     "/fa/garden/fonts/OFL.txt": "071f566f77f4d56b39c15c9f685bc8806b04a1a9543ad6c5f3806497996d046f",
     "/fa/garden/fonts/SOURCE.md": "8d713ad6f9a79d8aa839839ed00e4eec8739082a70d02fad9045ebadde8d9c27",
-    "/fa/garden/graph.json": "feca4d84f210692504c259a3fc8618556d59fe60891b29938b22af330ad08bf8",
+    "/fa/garden/graph.json": "a11696d3d677fe4abd43b229c6333690f7f814c95be79d62ae4ba7fa44c6bfdc",
     "/fa/garden/img/default-note-icon.svg": "82297d74920cc15bdf2ab0dc6c00d37db6ec32b4bcf5e43f27ee3b9bf728c4a8",
     "/fa/garden/img/fonts/epilogue-latin-ext-wght-normal.woff2": "8026084714d57bf555eb958d7ec15bd5dc71b75ba79490111711300af524b645",
     "/fa/garden/img/fonts/epilogue-latin-wght-normal.woff2": "943ab208b058dbb0a8b257c02d6d9cfe5932a72c4deea8c77d192111c7c14519",
@@ -4113,8 +5248,8 @@
     "/fa/garden/scripts/reader-tools.js": "ce941cf8b83b556bfdfe4d0b33a41078d92f8d6e8a93baea2c67b4e1d144db6e",
     "/fa/garden/scripts/reading-trail.js": "3758fa922dc0482756a06971b13eb04c98f25a50af5b7bb2a510b0f39e3e8630",
     "/fa/garden/scripts/workspace-panes.js": "9ee7449ed9f04d9758c6f89c854782cce538afb6b74147c6ddd4cbfc66751268",
-    "/fa/garden/searchIndex.json": "466a9627d958af5461691661abb36d0c3e5ef987aab594405fbb9cbda06a0dc5",
-    "/fa/garden/sitemap.xml": "5c9e484ac76150f19340e776f1e99e788491c54485f17808f85a81bad2740797",
+    "/fa/garden/searchIndex.json": "51038534b4b0c1ef3880c7db352a3310cda05d581ba8cb361c760b396e6cb8ca",
+    "/fa/garden/sitemap.xml": "59a0edd7d81a5feac6ba4a14e79489c02fa02bdfa0de65411a238dffc50537ec",
     "/fa/garden/styles/custom-style.css": "e230d094db3d021ddaa2541c9bc96d31c777052b9cf34b07a3beb7d524e95867",
     "/fa/garden/styles/custom-style.css.map": "96fd2d10919de215cbdd74f73d1267c6072d3b485bd93ce0cc2a12eac994a470",
     "/fa/garden/styles/digital-garden-base.css": "06e0836918a64e96300e3c46d9d8c9bf4656a73ccf2f7b79009cdc3ed9184d92",
