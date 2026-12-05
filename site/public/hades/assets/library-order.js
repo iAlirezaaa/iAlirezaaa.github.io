@@ -1,0 +1,21 @@
+/* HADES / library order — native controls, no dependencies. */
+(()=>{
+"use strict";
+const fa=document.documentElement.lang==="fa";
+const normalize=s=>String(s||"").normalize("NFKC").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[\u200c\u200d]/g," ").toLocaleLowerCase().trim();
+const grid=document.querySelector("[data-hades-gallery]");
+let revealCard=null;
+if(grid){
+const cards=Array.from(grid.querySelectorAll("[data-gallery-card]"));
+const search=document.getElementById("hades-study-search"),category=document.getElementById("hades-study-category"),count=document.getElementById("hades-study-count"),more=document.getElementById("hades-study-more"),empty=document.getElementById("hades-study-empty"),tools=document.querySelector(".hades-gallery-tools");
+if(search&&category&&count&&more&&empty&&tools){
+let limit=12;const step=12;
+const index=cards.map(card=>({card,text:normalize(card.textContent+" "+Array.from(card.querySelectorAll("img")).map(i=>i.alt||"").join(" ")),category:card.dataset.category}));
+const update=()=>{const q=normalize(search.value),cat=category.value;const matches=index.filter(x=>(cat==="all"||x.category===cat)&&(!q||x.text.includes(q)));const visible=new Set(matches.slice(0,limit).map(x=>x.card));cards.forEach(c=>c.hidden=!visible.has(c));count.textContent=fa?visible.size+" از "+matches.length:visible.size+" of "+matches.length;empty.hidden=matches.length!==0;more.hidden=matches.length<=limit;};
+tools.hidden=false;search.addEventListener("input",()=>{limit=step;update()});category.addEventListener("change",()=>{limit=step;update()});
+more.addEventListener("click",()=>{const old=cards.filter(c=>!c.hidden).length;limit+=step;update();const next=cards.filter(c=>!c.hidden)[old];if(next){next.setAttribute("tabindex","-1");next.focus({preventScroll:true});next.scrollIntoView({block:"start"});}});
+revealCard=target=>{const card=target.closest("[data-gallery-card]");if(!card||!grid.contains(card)||!card.hidden)return;search.value="";category.value="all";limit=Math.max(step,cards.indexOf(card)+1);update();};update();
+}}
+function revealHash(){if(!location.hash)return;let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return}const target=document.getElementById(id);if(!target)return;if(revealCard)revealCard(target);for(let el=target;el;el=el.parentElement){if(el.tagName==="DETAILS")el.open=true;}requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));}
+window.addEventListener("hashchange",revealHash);revealHash();
+})();
