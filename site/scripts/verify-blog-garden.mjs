@@ -108,6 +108,36 @@ for (const link of graph.links) {
 }
 for (const entry of entries) assert.ok(nodes.some(node => node.url === '/fa/blog/' + entry.slug + '/'), 'Article absent from graph: ' + entry.slug)
 
+const { extractLinks } = require(path.join(repoRoot, 'garden/src/helpers/linkUtils.js'))
+const storyTarget = '/fa/blog/story-who-knows-what/'
+const href = value => '<a href="' + value + '">پیوند</a>'
+assert.deepEqual(extractLinks(href(origin + storyTarget + '#example')), [storyTarget])
+for (const value of [
+  'https://ialirezaaa.github.io.example.org' + storyTarget,
+  origin + storyTarget + '?source=home',
+  origin + '/fa/about/',
+  origin + '/fa/blog-other/',
+  'https://www.gutenberg.org/catalog/',
+  'http://ialirezaaa.github.io' + storyTarget,
+]) assert.deepEqual(extractLinks(href(value)), [], 'Unexpected graph link: ' + value)
+assert.deepEqual(extractLinks('<a data-href="' + origin + storyTarget + '">بدون مقصد</a>'), [])
+
+const storyReadingLinks = [
+  ['story-setup-and-payoff', 'story-who-knows-what', 'زاویهٔ دید و سرنخ'],
+  ['story-who-knows-what', 'story-character-motivation', 'انگیزهٔ شخصیت'],
+]
+for (const [sourceSlug, targetSlug, label] of storyReadingLinks) {
+  const sourceRoute = '/fa/blog/' + sourceSlug + '/'
+  const targetRoute = '/fa/blog/' + targetSlug + '/'
+  const source = graph.nodes[sourceRoute]
+  const target = graph.nodes[targetRoute]
+  assert.ok(source && target, 'Story reading sequence is missing a node')
+  assert.ok(graph.links.some(edge => edge.source === source.id && edge.target === target.id), 'Missing story link in graph: ' + sourceSlug + ' → ' + targetSlug)
+  assert.ok(target.backLinks.includes(sourceRoute), 'Missing story backlink: ' + targetSlug)
+  const anchors = documents.get(sourceRoute).querySelectorAll('[data-note-body] a[href]')
+  assert.ok(anchors.some(anchor => anchor.text.trim() === label && anchor.getAttribute('href') === origin + targetRoute), 'Story prose link changed: ' + sourceSlug)
+}
+
 // The sidebar lists real public incoming references and stays absent when a
 // page has none; an isolated note must not acquire a placeholder section.
 for (const node of nodes.filter(node => !node.private)) {
