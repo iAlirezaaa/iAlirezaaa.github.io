@@ -2,7 +2,8 @@
 (()=>{
 "use strict";
 const fa=document.documentElement.lang==="fa";
-const normalize=s=>String(s||"").normalize("NFKC").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[\u200c\u200d]/g," ").toLocaleLowerCase().trim();
+const normalize=s=>String(s||"").normalize("NFKC").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[\u064b-\u065f\u0670\u0640]/g,"").replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)-(d.charCodeAt(0)>=0x6f0?0x6f0:0x660))).replace(/[\u200c\u200d]/g," ").replace(/\s+/g," ").toLocaleLowerCase().trim();
+const matchesQuery=(text,compact,q)=>!q||text.includes(q)||compact.includes(q.replace(/\s+/g,""));
 const grid=document.querySelector("[data-hades-gallery]");
 let revealCard=null;
 if(grid){
@@ -10,8 +11,8 @@ const cards=Array.from(grid.querySelectorAll("[data-gallery-card]"));
 const search=document.getElementById("hades-study-search"),category=document.getElementById("hades-study-category"),count=document.getElementById("hades-study-count"),more=document.getElementById("hades-study-more"),empty=document.getElementById("hades-study-empty"),tools=document.querySelector(".hades-gallery-tools");
 if(search&&category&&count&&more&&empty&&tools){
 let limit=12;const step=12;
-const index=cards.map(card=>({card,text:normalize(card.textContent+" "+Array.from(card.querySelectorAll("img")).map(i=>i.alt||"").join(" ")),category:card.dataset.category}));
-const update=()=>{const q=normalize(search.value),cat=category.value;const matches=index.filter(x=>(cat==="all"||x.category===cat)&&(!q||x.text.includes(q)));const visible=new Set(matches.slice(0,limit).map(x=>x.card));cards.forEach(c=>c.hidden=!visible.has(c));count.textContent=fa?visible.size+" از "+matches.length:visible.size+" of "+matches.length;empty.hidden=matches.length!==0;more.hidden=matches.length<=limit;};
+const index=cards.map(card=>{const text=normalize(card.textContent+" "+Array.from(card.querySelectorAll("img")).map(i=>i.alt||"").join(" "));return {card,text,compact:text.replace(/\s+/g,""),category:card.dataset.category};});
+const update=()=>{const q=normalize(search.value),cat=category.value;const matches=index.filter(x=>(cat==="all"||x.category===cat)&&matchesQuery(x.text,x.compact,q));const visible=new Set(matches.slice(0,limit).map(x=>x.card));cards.forEach(c=>c.hidden=!visible.has(c));count.textContent=fa?visible.size+" از "+matches.length:visible.size+" of "+matches.length;empty.hidden=matches.length!==0;more.hidden=matches.length<=limit;};
 tools.hidden=false;search.addEventListener("input",()=>{limit=step;update()});category.addEventListener("change",()=>{limit=step;update()});
 more.addEventListener("click",()=>{const old=cards.filter(c=>!c.hidden).length;limit+=step;update();const next=cards.filter(c=>!c.hidden)[old];if(next){next.setAttribute("tabindex","-1");next.focus({preventScroll:true});next.scrollIntoView({block:"start"});}});
 revealCard=target=>{const card=target.closest("[data-gallery-card]");if(!card||!grid.contains(card)||!card.hidden)return;search.value="";category.value="all";limit=Math.max(step,cards.indexOf(card)+1);update();};update();
