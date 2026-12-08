@@ -45,3 +45,6 @@
 @media(max-width:900px){.hades-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.hades-gallery-grid{grid-template-columns:1fr;gap:14px}.hades-gallery-tools{grid-template-columns:minmax(0,1fr);gap:10px}.hades-curated-home .topbar{position:static}.hades-curated-home .bar{padding-block:10px;gap:5px}.hades-curated-home .header-links{gap:0 12px}.hades-curated-home .header-links>a{min-height:38px}.hades-curated-home .hero{min-height:0;padding-block:35px 48px}.hades-curated-home .chapter{padding-block:42px}.hades-archive-content{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.hades-curated-gallery *,.hades-curated-library *,.hades-curated-home *{transition:none!important}}
+
+/* Consistent REVIEW art preview area; contain preserves the entire artwork. */
+.hades-gallery-grid>.hades-gallery-card figure img{width:100%!important;aspect-ratio:4/3;object-fit:contain;object-position:center}
