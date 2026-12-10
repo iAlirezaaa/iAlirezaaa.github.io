@@ -4,7 +4,7 @@
 const fa=document.documentElement.lang==="fa";
 const digits=new Intl.NumberFormat(fa?"fa-IR":"en",{useGrouping:false});
 const normalize=s=>String(s||"").normalize("NFKC").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[\u064b-\u065f\u0670\u0640]/g,"").replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)-(d.charCodeAt(0)>=0x6f0?0x6f0:0x660))).replace(/[\u200c\u200d]/g," ").replace(/\s+/g," ").toLocaleLowerCase().trim();
-const matchesQuery=(text,compact,q)=>!q||text.includes(q)||compact.includes(q.replace(/\s+/g,""));
+const matchesQuery=(text,compact,q)=>!q||text.includes(q)||compact.includes(q.replace(/\s+/g,""))||q.split(" ").every(term=>text.includes(term)||compact.includes(term));
 const grid=document.querySelector("[data-hades-gallery]");
 let revealCard=null;
 if(grid){
