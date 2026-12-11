@@ -48,3 +48,6 @@
 
 /* Consistent REVIEW art preview area; contain preserves the entire artwork. */
 .hades-gallery-grid>.hades-gallery-card figure img{width:100%!important;aspect-ratio:4/3;object-fit:contain;object-position:center}
+
+/* Single reset control for any active gallery filter. */
+.hades-gallery-tools .hades-filter-reset{grid-column:1/-1;justify-self:start;margin:0;font-size:13px;min-height:44px;padding:8px 14px}
