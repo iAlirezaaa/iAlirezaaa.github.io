@@ -128,6 +128,25 @@ function convertMdHrefs(html, sourceDir, resolveAnchor) {
   );
 }
 
+// Canonical Hades article anchors in generated prose are absolute HTTPS.
+// Treat them as graph links without changing the actual rendered href.
+function extractLocalBlogHrefs(content) {
+  const links = [];
+  for (const match of content.matchAll(/<a\b[^>]*?\shref="(https:\/\/[^"]+)"/gi)) {
+    try {
+      const url = new URL(match[1]);
+      if (
+        url.origin === "https://ialirezaaa.github.io" &&
+        !url.username && !url.password && !url.search &&
+        url.pathname.startsWith("/fa/blog/")
+      ) links.push(url.pathname);
+    } catch {
+      // Skip malformed absolute URLs.
+    }
+  }
+  return links;
+}
+
 function extractLinks(content, sourcePath) {
   // Extract iframe sources for canvas embeds
   const iframeLinks = [];
@@ -161,6 +180,7 @@ function extractLinks(content, sourcePath) {
           .trim()
           .split("#")[0]
     ),
+    ...extractLocalBlogHrefs(content),
     ...iframeLinks,
     // Ordinary Markdown links to another public note or blog article also
     // establish a real directed relationship, not just wikilinks.
