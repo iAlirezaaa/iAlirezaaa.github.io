@@ -3,23 +3,15 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { renderBlog } from './render-blog.mjs'
 import {buildGarden} from './garden-runtime.mjs'
+import {graphFor, pages, profile, profileLinks, urlFor} from '../src/seo.js'
+import {projects} from '../src/data.js'
+import {translate} from '../src/i18n.js'
 
 // Every route is given its own crawlable English/Persian document.
 // The original React/Vite UI continues to render each route.
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const base = 'https://ialirezaaa.github.io/'
 const built = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
-const originalSchemaMatch = built.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
-if (!originalSchemaMatch) throw new Error('Original Person structured data is missing')
-const schema = JSON.parse(originalSchemaMatch[1])
-const pages = [
-  { path: '', en: ['Hades III | Alireza Asgarpour — علیرضا عسگرپور', 'Official site of Alireza Asgarpour, known as Hades III: animation direction, storytelling, cinematic worldbuilding and creative AI workflows.'], fa: ['علیرضا عسگرپور | هادس سوم — Hades III', 'وب‌سایت رسمی علیرضا عسگرپور (Alireza Asgarpour)، هادس سوم؛ کارگردان انیمیشن و طراح جهان‌ها و سیستم‌های خلاق.'] },
-  { path: 'about', en: ['About Alireza Asgarpour | Hades III', 'Professional background and experience in animation direction, worldbuilding and creative technology.'], fa: ['دربارهٔ علیرضا عسگرپور | هادس سوم', 'تجربه‌های علیرضا عسگرپور در کارگردانی و تولید انیمیشن، جهان‌سازی و فناوری خلاق.'] },
-  { path: 'work', en: ['Animation work and projects | Alireza Asgarpour', 'Selected animation production credits, writing, direction and AI-assisted visual workflows by Alireza Asgarpour.'], fa: ['آثار و پروژه‌های علیرضا عسگرپور | هادس سوم', 'منتخبی از پروژه‌ها، سوابق تولید انیمیشن، نویسندگی و طراحی فرایندهای خلاقانهٔ علیرضا عسگرپور.'] },
-  { path: 'systems', en: ['Creative systems and neural atlas | Hades III', 'Explore an interactive atlas of animation projects, storytelling, production and creative systems.'], fa: ['اطلس تعاملی و سیستم‌های خلاق | علیرضا عسگرپور', 'اطلس تعاملی پروژه‌ها و پیوندهای میان روایت، کارگردانی انیمیشن و سیستم‌های خلاقانه.'] },
-  { path: 'contact', en: ['Contact Alireza Asgarpour | Hades III', 'Official links for Alireza Asgarpour on LinkedIn, Instagram, Telegram, GitHub and email.'], fa: ['ارتباط با علیرضا عسگرپور | هادس سوم', 'راه‌های رسمی ارتباط با علیرضا عسگرپور در ایمیل، لینکدین، اینستاگرام، تلگرام و گیت‌هاب.'] },
-]
-const urlFor = (page, language) => base + (language === 'fa' ? 'fa/' : '') + (page.path ? page.path + '/' : '')
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 function put(html, regex, replacement, label) {
   if (!regex.test(html)) throw new Error('Missing ' + label + ' in Vite HTML')
@@ -43,16 +35,11 @@ function documentFor(page, language) {
   html = put(html, /<meta property="og:url" content="[^"]+" \/>/, '<meta property="og:url" content="' + canonical + '" />', 'OG URL')
   html = put(html, /<meta property="og:title" content="[^"]+" \/>/, '<meta property="og:title" content="' + esc(title) + '" />', 'OG title')
   html = put(html, /<meta property="og:description" content="[^"]+" \/>/, '<meta property="og:description" content="' + esc(description) + '" />', 'OG description')
-  const graph = structuredClone(schema)
-  const pageNode = graph['@graph'].find(node => node['@type'] === 'ProfilePage')
-  if (!pageNode) throw new Error('Missing ProfilePage')
-  pageNode['@id'] = canonical + '#profile'
-  pageNode.url = canonical
-  pageNode.name = title
-  pageNode.inLanguage = language
-  html = put(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, '<script type="application/ld+json">' + JSON.stringify(graph) + '</script>', 'JSON-LD')
+  html = put(html, /<meta property="og:type" content="[^"]+" \/>/, '<meta property="og:type" content="' + (page.path === '' || page.path === 'about' ? 'profile' : 'website') + '" />', 'OG type')
+  html = put(html, /<meta property="og:locale" content="[^"]+" \/>/, '<meta property="og:locale" content="' + (language === 'fa' ? 'fa_IR' : 'en_US') + '" />', 'OG locale')
+  html = put(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, '<script type="application/ld+json">' + JSON.stringify(graphFor(page, language)) + '</script>', 'JSON-LD')
   const names = language === 'fa' ? ['صفحهٔ اصلی', 'درباره', 'آثار', 'اطلس', 'تماس'] : ['Home', 'About', 'Work', 'Atlas', 'Contact']
-  const blogLink = language === 'fa' ? ' · <a href="' + base + 'fa/blog/">وبلاگ</a>' : ''
+  const blogLink = language === 'fa' ? ' · <a href="' + base + 'fa/blog/">وبلاگ</a>' : ' · <a href="' + base + 'fa/blog/" lang="fa">Persian blog</a>'
   const languageLink = language === 'fa'
     ? '<a href="' + english + '" hreflang="en" lang="en">English</a>'
     : '<a href="' + persian + '" hreflang="fa" lang="fa">نسخهٔ فارسی</a>'
@@ -66,7 +53,11 @@ function documentFor(page, language) {
     ['Airis Feed', 'https://t.me/AirisFeed'],
   ].map(item => '<a href="' + item[1] + '">' + item[0] + '</a>').join(' · ')
   const message = language === 'fa' ? 'برای مشاهدهٔ نسخهٔ تعاملی جاوااسکریپت را فعال کنید.' : 'Enable JavaScript to view the original interactive portfolio.'
-  const fallback = '<main data-static-portfolio lang="' + language + '" dir="' + (language === 'fa' ? 'rtl' : 'ltr') + '" style="max-width:900px;margin:8vh auto;padding:32px;color:#d9d4c8;font:17px/2 Tahoma,Arial,sans-serif"><h1>' + esc(title) + '</h1><p>' + esc(description) + '</p><nav aria-label="Site navigation">' + navigation + '</nav><p>' + accounts + '</p><noscript><p>' + message + '</p></noscript></main>'
+  const identity = profile[language]
+  const profileContent = '<section><h2>' + esc(identity.name) + '</h2><p>' + esc(identity.role) + '</p><p>' + esc(identity.summary) + '</p><p>' + esc(identity.practice) + '</p><ul>' + profileLinks(language).map((href,index) => '<li><a href="' + href + '">' + esc(identity.links[index]) + '</a></li>').join('') + '</ul></section>'
+  const projectContent = '<section><h2>' + esc(identity.evidence) + '</h2>' + projects.map(project => '<article><h3><a href="' + canonical + '?project=' + esc(project.id) + '">' + esc(project.title) + '</a></h3><p>' + esc(translate(project.role,language === 'fa')) + '</p><p>' + esc(translate(project.text,language === 'fa')) + '</p></article>').join('') + '</section>'
+  const pageContent = page.path === '' || page.path === 'about' ? profileContent : page.path === 'work' ? projectContent : ''
+  const fallback = '<main data-static-portfolio lang="' + language + '" dir="' + (language === 'fa' ? 'rtl' : 'ltr') + '" style="max-width:900px;margin:8vh auto;padding:32px;color:#d9d4c8;font:17px/2 Tahoma,Arial,sans-serif"><h1>' + esc(title) + '</h1><p>' + esc(description) + '</p><nav aria-label="Site navigation">' + navigation + '</nav>' + pageContent + '<p>' + accounts + '</p><noscript><p>' + message + '</p></noscript></main>'
   // Visible initial HTML for every visitor; React replaces it in the same root.
   html = put(html, /<div id="root"><\/div>/, '<div id="root">' + fallback + '</div>', 'React root')
   return html
@@ -84,12 +75,11 @@ for (const page of pages) {
 const fallback404 = built.replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, nofollow" />')
 fs.writeFileSync(path.join(dist, '404.html'), fallback404)
 
-const today = new Date().toISOString().slice(0, 10)
 const entries = []
 for (const page of pages) {
   for (const language of ['en', 'fa']) {
     const url = urlFor(page, language)
-    entries.push('  <url>\n    <loc>' + url + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <xhtml:link rel="alternate" hreflang="en" href="' + urlFor(page, 'en') + '"/>\n    <xhtml:link rel="alternate" hreflang="fa" href="' + urlFor(page, 'fa') + '"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="' + urlFor(page, 'en') + '"/>\n  </url>')
+    entries.push('  <url>\n    <loc>' + url + '</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="' + urlFor(page, 'en') + '"/>\n    <xhtml:link rel="alternate" hreflang="fa" href="' + urlFor(page, 'fa') + '"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="' + urlFor(page, 'en') + '"/>\n  </url>')
   }
 }
 // Podcast pages are a standalone app copied from public. Include actual,
@@ -108,7 +98,7 @@ if (fs.existsSync(podcastDirectory)) {
   }
 }
 // Hades Realm is a standalone app copied from public; never render it with the portfolio shell.
-entries.push('  <url>\n    <loc>' + base + 'HadesRealm/</loc>\n    <lastmod>' + today + '</lastmod>\n  </url>')
+entries.push('  <url>\n    <loc>' + base + 'HadesRealm/</loc>\n  </url>')
 entries.push('  <url>\n    <loc>' + base + 'fa/blog/</loc>\n  </url>')
 for (const article of renderBlog(dist)) entries.push('  <url>\n    <loc>' + article.url + '</loc>\n    <lastmod>' + article.date + '</lastmod>\n  </url>')
 const garden = await buildGarden(dist)

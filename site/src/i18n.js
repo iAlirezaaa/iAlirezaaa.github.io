@@ -70,6 +70,11 @@ const fa = {
   "Discuss a related challenge": "دربارهٔ پروژه‌ای مشابه گفت‌وگو کنیم",
   "View source record": "مشاهدهٔ سوابق",
   "Series": "سریال",
+  "Short film": "فیلم کوتاه",
+  "2026": "۲۰۲۶",
+  "Co-director with Samaneh Rasoul": "کارگردانی مشترک با سمانه رسول",
+  "A French-language animated short co-directed by Alireza Asgarpour and Samaneh Rasoul. A young girl travels through Paris in search of something believed to exist only in legends. Public announcement and poster; no festival selection or award is claimed.": "انیمیشن کوتاه فرانسوی‌زبان با کارگردانی مشترک علیرضا عسگرپور و سمانه رسول. دختر جوانی در پاریس به دنبال چیزی می‌گردد که گمان می‌رود فقط در افسانه‌ها وجود دارد. معرفی عمومی و پوستر اثر منتشر شده‌اند؛ ادعایی دربارهٔ انتخاب یا جایزهٔ جشنواره‌ای مطرح نشده است.",
+  "A story of hope, love and discovery.": "داستانی دربارهٔ امید، عشق و کشف.",
   "Animation": "انیمیشن",
   "Teaser": "تیزر",
   "Feature": "فیلم بلند",
@@ -197,8 +202,10 @@ export function translate(text, isFa) {
 
 export function pathnameFor(path, isFa) {
   if (!path.startsWith('/')) return path
-  const english = path.replace(/^\/fa(?=\/|\?|$)/, '') || '/'
-  return isFa ? '/fa' + (english === '/' ? '/' : english) : english
+  const [, raw, suffix = ''] = path.match(/^([^?#]*)(.*)$/)
+  let english = raw.replace(/^\/fa(?=\/|$)/, '') || '/'
+  if (/^\/(about|work|systems|contact)\/?$/.test(english)) english = english.replace(/\/$/, '') + '/'
+  return (isFa ? '/fa' + english : english) + suffix
 }
 
 export function isPersianPath(urlPath) {

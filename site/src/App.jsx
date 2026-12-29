@@ -4,6 +4,7 @@ import Atlas from './Atlas'
 import Cursor from './Cursor'
 import { email, profileUrl, projects, routes } from './data'
 import { alternateLocaleUrl, isPersianPath, officialLinks, pathnameFor, translate } from './i18n'
+import { graphFor, pages, profile, profileLinks, urlFor } from './seo'
 import './App.css'
 import './experiences.css'
 import './localization.css'
@@ -53,7 +54,28 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = isFa ? 'fa' : 'en'
     document.documentElement.dir = 'ltr' // Preserve the original frame composition; text panels supply their own direction.
-    document.title = path === '/' ? (isFa ? 'علیرضا عسگرپور | Hades III' : 'Alireza Asgarpour | Hades III') : `${translate(current?.[1] || 'Lost record', isFa)} | ${isFa ? 'علیرضا عسگرپور' : 'Alireza Asgarpour'} | Hades III`
+    const page = pages.find(item => '/' + item.path === path)
+    if (page) {
+      const language = isFa ? 'fa' : 'en'
+      const [title, description] = page[language]
+      const canonical = urlFor(page, language)
+      document.title = title
+      for (const [selector, attribute, value] of [
+        ['meta[name="description"]','content',description],
+        ['link[rel="canonical"]','href',canonical],
+        ['link[hreflang="en"]','href',urlFor(page,'en')],
+        ['link[hreflang="fa"]','href',urlFor(page,'fa')],
+        ['link[hreflang="x-default"]','href',urlFor(page,'en')],
+        ['meta[property="og:title"]','content',title],
+        ['meta[property="og:description"]','content',description],
+        ['meta[property="og:url"]','content',canonical],
+        ['meta[property="og:type"]','content',page.path === '' || page.path === 'about' ? 'profile' : 'website'],
+        ['meta[property="og:locale"]','content',isFa ? 'fa_IR' : 'en_US'],
+      ]) document.querySelector(selector)?.setAttribute(attribute,value)
+      // SPA transitions must not leave the previous route's structured identity.
+      const schema = document.querySelector('script[type="application/ld+json"]')
+      if (schema) schema.textContent = JSON.stringify(graphFor(page,language))
+    } else document.title = `${translate('Lost record', isFa)} | Hades III`
     frame.current?.focus({ preventScroll:true })
   }, [location, current, isFa, path])
   useEffect(() => {
@@ -71,7 +93,7 @@ export default function App() {
     <Cursor motion={motion}/>
     <div className="embers" aria-hidden="true">{Array.from({length:12},(_,i) => <span key={i} style={{'--index':i}}/>)}</div>
     <div className="floating-frame">
-      <header className="frame-header"><a className="wordmark" href="/" onClick={e => navigate(e,'/')} aria-label="Hades III home">H · III</a><span className="owner">{isFa ? 'علیرضا عسگرپور' : 'ALIREZA ASGARPOUR'}</span><span className="page-label" dir="auto">{tr(current?.[1] || 'Lost record')}</span>{isFa && <a className="locale-toggle blog-entry" href="/fa/blog/">وبلاگ</a>}<a className="locale-toggle" href={otherLanguage} onClick={e => navigate(e, otherLanguage)} aria-label={isFa ? 'Switch to English' : 'نمایش فارسی'} lang={isFa ? 'en' : 'fa'}>{isFa ? 'EN' : 'فا'}</a><Clock/></header>
+      <header className="frame-header"><a className="wordmark" href={localPath('/')} onClick={e => navigate(e,localPath('/'))} aria-label="Hades III home">H · III</a><span className="owner">{isFa ? 'علیرضا عسگرپور' : 'ALIREZA ASGARPOUR'}</span><span className="page-label" dir="auto">{tr(current?.[1] || 'Lost record')}</span>{isFa && <a className="locale-toggle blog-entry" href="/fa/blog/">وبلاگ</a>}<a className="locale-toggle" href={otherLanguage} onClick={e => navigate(e, otherLanguage)} aria-label={isFa ? 'Switch to English' : 'نمایش فارسی'} lang={isFa ? 'en' : 'fa'}>{isFa ? 'EN' : 'فا'}</a><Clock/></header>
       <main ref={frame} tabIndex="-1" dir={isFa ? 'rtl' : 'ltr'} className={`viewport ${path === '/' ? 'is-home' : ''}`} key={location}>
         {path === '/' ? <Home navigate={navigate} tr={tr} localPath={localPath} isFa={isFa}/> : path === '/systems' ? <Atlas navigate={navigate} motion={motion} tr={tr} localPath={localPath} isFa={isFa}/> : path === '/about' ? <About navigate={navigate} tr={tr} localPath={localPath} isFa={isFa}/> : path === '/work' ? <Work location={location} navigate={navigate} tr={tr} localPath={localPath} isFa={isFa}/> : path === '/contact' ? <Contact tr={tr} isFa={isFa}/> : <section className="page"><Intro n="404" tr={tr} title={tr('A lost record.')}/><a href={localPath('/')} onClick={e => navigate(e,localPath('/'))}>{tr('Return to identity')} ↗</a></section>}
       </main>
@@ -84,6 +106,7 @@ export default function App() {
 
 function Home({ navigate, tr, localPath, isFa }) {
   return <><section className="identity-page"><div className="roman-watermark" aria-hidden="true">III</div><p className="eyebrow">{tr('THE CURRENT RULER · EST. HADES')}</p><h1 className="identity-name">{isFa ? 'علیرضا عسگرپور' : 'ALIREZA'}<br/><span>“HADES”</span></h1><p className="identity-statement">{isFa ? tr('Turning myth, memory, and technology into cinematic worlds.') : <>Turning myth, memory, and technology<br className="desktop-break"/> into cinematic worlds.</>}</p><a className="home-invitation" href={localPath('/contact')} onClick={e => navigate(e,localPath('/contact'))}>{tr('EXPLORE WHAT WE CAN BUILD')} <span>↗</span></a><div className="identity-metrics"><div><strong>6+</strong><span>{tr('YEARS')}</span></div><div><strong>10+</strong><span>{tr('PROJECTS')}</span></div><div><strong>AI</strong><span>{tr('DIRECTOR')}</span></div><div><strong>{tr('Tehran')}</strong><span>{tr('IRAN')}</span></div></div></section>
+    <ProfileOverview isFa={isFa}/>
     <section className="podcast-feature" aria-labelledby="podcast-feature-title">
       <div className="podcast-feature-copy">
         <p className="podcast-feature-kicker">{isFa ? 'یوتیوب + پادکست' : 'YOUTUBE + AUDIO PODCAST'}</p>
@@ -93,9 +116,30 @@ function Home({ navigate, tr, localPath, isFa }) {
       <a className="podcast-feature-link" href="/podcast/">{isFa ? 'آشنایی با نیمچه مصنوعی' : 'Explore Nemche Masnooei'}</a>
     </section></>
 }
+function ProfileOverview({isFa}) {
+  const language = isFa ? 'fa' : 'en'
+  const info = profile[language]
+  return <section className="profile-overview" aria-labelledby="profile-overview-title">
+    <h2 id="profile-overview-title">{info.name}</h2>
+    <p className="profile-role">{info.role}</p>
+    <p>{info.summary}</p><p>{info.practice}</p>
+    <nav aria-label={isFa ? 'مسیرهای آشنایی بیشتر' : 'Explore the portfolio'}>
+      {profileLinks(language).map((href,index) => <a key={href} href={href} lang={language}>{info.links[index]}</a>)}
+    </nav>
+  </section>
+}
+function ProjectDirectory({isFa,tr,localPath}) {
+  return <section className="profile-overview project-directory">
+    <h2>{profile[isFa?'fa':'en'].evidence}</h2>
+    {projects.map(item => <article key={item.id}>
+      <h3><a href={localPath('/work?project='+item.id)}>{item.title}</a></h3>
+      <p className="profile-role">{tr(item.role)}</p><p>{tr(item.text)}</p>
+    </article>)}
+  </section>
+}
 function Intro({ n, title, copy, tr = (value) => value }) { return <div className="intro"><p className="eyebrow">{n} / {tr('THE HADES ARCHIVE')}</p><h1>{title}</h1>{copy && <p>{copy}</p>}</div> }
 function About({ navigate, tr, localPath, isFa }) {
-  return <section className="page"><Intro n="01" tr={tr} title={isFa ? <>ذهن پشت<br/><i>تصویر.</i></> : <>The mind behind<br/>the <i>image.</i></>}/><div className="about-layout"><div className="about-story"><p className="lead">{tr('Alireza Asgarpour')}</p><p>{tr('AI-Driven Animation Director & Production Specialist')}</p><p>{tr('I bring story, production and creative technology into a shared process. My interests span animation, worldbuilding, project control and the design of AI workflows.')}</p><blockquote>{tr('Creative control begins with a clear intention.')}</blockquote><a className="text-link" href={localPath('/work')} onClick={e => navigate(e,localPath('/work'))}>{tr('Explore the archive')} ↗</a></div><dl className="facts"><div><dt>{tr('STUDIO EXPERIENCE')}</dt><dd>{tr('SKYFRAME Animation Studio')}</dd></div><div><dt>{tr('EDUCATION')}</dt><dd>{tr('Soore University')}<small>2018 – 2022</small></dd></div><div><dt>{tr('LANGUAGES')}</dt><dd>{tr('Persian · Azerbaijani Turkish')}<small>{tr('English: professional · French: elementary')}</small></dd></div><div><dt>{tr('THREE DISCIPLINES')}</dt><dd>{tr('Animation / Systems / Myth')}</dd></div></dl></div><a className="source-link" href={profileUrl} target="_blank" rel="noreferrer">{tr('Professional background: LinkedIn')} ↗</a><PracticeLens tr={tr} isFa={isFa}/></section>
+  return <section className="page"><Intro n="01" tr={tr} title={isFa ? <>ذهن پشت<br/><i>تصویر.</i></> : <>The mind behind<br/>the <i>image.</i></>}/><div className="about-layout"><div className="about-story"><p className="lead">{tr('Alireza Asgarpour')}</p><p>{tr('AI-Driven Animation Director & Production Specialist')}</p><p>{tr('I bring story, production and creative technology into a shared process. My interests span animation, worldbuilding, project control and the design of AI workflows.')}</p><blockquote>{tr('Creative control begins with a clear intention.')}</blockquote><a className="text-link" href={localPath('/work')} onClick={e => navigate(e,localPath('/work'))}>{tr('Explore the archive')} ↗</a></div><dl className="facts"><div><dt>{tr('STUDIO EXPERIENCE')}</dt><dd>{tr('SKYFRAME Animation Studio')}</dd></div><div><dt>{tr('EDUCATION')}</dt><dd>{tr('Soore University')}<small>2018 – 2022</small></dd></div><div><dt>{tr('LANGUAGES')}</dt><dd>{tr('Persian · Azerbaijani Turkish')}<small>{tr('English: professional · French: elementary')}</small></dd></div><div><dt>{tr('THREE DISCIPLINES')}</dt><dd>{tr('Animation / Systems / Myth')}</dd></div></dl></div><a className="source-link" href={profileUrl} target="_blank" rel="noreferrer">{tr('Professional background: LinkedIn')} ↗</a><PracticeLens tr={tr} isFa={isFa}/><ProfileOverview isFa={isFa}/></section>
 }
 function Work({ location, navigate, tr, localPath, isFa }) {
   const initial = new URLSearchParams(location.split('?')[1]).get('project')
@@ -104,7 +148,7 @@ function Work({ location, navigate, tr, localPath, isFa }) {
   const list = projects.filter(p => filter === 'All' || p.discipline === filter)
   const project = projects.find(p => p.id === selected)
   function changeFilter(value) { setFilter(value); const available = projects.filter(p => value === 'All' || p.discipline === value); if (!available.some(p => p.id === selected)) select(available[0].id) }
-  return <section className="page work-page"><Intro n="02" tr={tr} title={isFa ? <>ردّ <i>آثار.</i></> : <>Work leaves a <i>trace.</i></>}/><div className="filters" aria-label={tr('Filter projects')}>{['All','Production','AI & design','Direction'].map(value => <button key={value} onClick={() => changeFilter(value)} aria-pressed={filter === value}>{tr(value)}</button>)}<span>{list.length.toString().padStart(2,'0')} {tr('RECORDS')}</span></div><div className="work-layout"><div className="work-list">{list.map((p,i) => <button key={p.id} aria-pressed={selected === p.id} onClick={() => select(p.id)}><small>0{i+1}</small><span>{p.title}<em>{tr(p.kind)}</em></span><b>↗</b></button>)}</div><article className="work-record" key={selected}><div className={`project-art art-${project.id}`} aria-hidden="true"><span>{project.id === 'dolphin' ? 'II' : project.id === 'dragon' ? 'IX' : project.id === 'parkophobia' ? 'AI' : 'III'}</span><small>{tr('ARCHIVE STUDY')} / {tr(project.kind)}</small></div><span className="record-date">{tr(project.date)}</span><h2>{project.title}</h2><h3>{tr(project.role)}</h3><p>{tr(project.text)}</p><p className="record-note">{tr(project.note)}</p><a className="text-link project-next" href={localPath('/contact')} onClick={e => navigate(e, localPath('/contact'))}>{tr('Discuss a related challenge')} ↗</a><a className="source-link" href={profileUrl} target="_blank" rel="noreferrer">{tr('View source record')} ↗</a></article></div></section>
+  return <section className="page work-page"><Intro n="02" tr={tr} title={isFa ? <>ردّ <i>آثار.</i></> : <>Work leaves a <i>trace.</i></>}/><div className="filters" aria-label={tr('Filter projects')}>{['All','Production','AI & design','Direction'].map(value => <button key={value} onClick={() => changeFilter(value)} aria-pressed={filter === value}>{tr(value)}</button>)}<span>{list.length.toString().padStart(2,'0')} {tr('RECORDS')}</span></div><div className="work-layout"><div className="work-list">{list.map((p,i) => <button key={p.id} aria-pressed={selected === p.id} onClick={() => select(p.id)}><small>0{i+1}</small><span>{p.title}<em>{tr(p.kind)}</em></span><b>↗</b></button>)}</div><article className="work-record" key={selected}><div className={`project-art art-${project.id}`} aria-hidden="true"><span>{project.id === 'dolphin' ? 'II' : project.id === 'dragon' ? 'IX' : project.id === 'parkophobia' ? 'AI' : 'III'}</span><small>{tr('ARCHIVE STUDY')} / {tr(project.kind)}</small></div><span className="record-date">{tr(project.date)}</span><h2>{project.title}</h2><h3>{tr(project.role)}</h3><p>{tr(project.text)}</p><p className="record-note">{tr(project.note)}</p><a className="text-link project-next" href={localPath('/contact')} onClick={e => navigate(e, localPath('/contact'))}>{tr('Discuss a related challenge')} ↗</a><a className="source-link" href={profileUrl} target="_blank" rel="noreferrer">{tr('View source record')} ↗</a></article></div><ProjectDirectory isFa={isFa} tr={tr} localPath={localPath}/></section>
 }
 const realm = [
   ['Hades','The realm','A narrative ecosystem. Stories, visuals and systems belong to one world.'],

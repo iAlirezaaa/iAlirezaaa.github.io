@@ -4,6 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
 import { graphNodes, projects, routes } from '../src/data.js'
+import { graphFor, pages, profile as publicProfile } from '../src/seo.js'
 import { alternateLocaleUrl, isPersianPath, officialLinks, pathnameFor, translate } from '../src/i18n.js'
 
 import { entries as blogEntries } from '../public/fa/blog/entries.js'
@@ -120,15 +121,30 @@ for (const route of endpoints) {
     const targetLang = lang === 'en' ? 'fa' : 'en'
     const alternate = portfolio.querySelector('a[hreflang="' + targetLang + '"]')
     assert.equal(alternate?.getAttribute('href'), pageUrl(route, targetLang), 'Wrong canonical language link: ' + url)
-    if (lang === 'fa') assert.ok(portfolio.querySelector('a[href="' + origin + 'fa/blog/"]'), 'Missing initial blog link')
+    assert.ok(portfolio.querySelector('a[href="' + origin + 'fa/blog/"]'), 'Missing initial blog link')
     assert.ok(portfolio.querySelector('a[href="' + origin + 'podcast/"]'), 'Missing initial podcast link: ' + url)
     assert.ok(html.includes('<noscript>'), 'Missing no-JS help')
-    assert.equal(html.includes('href="' + origin + 'fa/blog/"'), lang === 'fa', 'Blog link should appear only in Persian')
+    if (lang === 'en') assert.equal(portfolio.querySelector('a[href="' + origin + 'fa/blog/"]')?.getAttribute('lang'),'fa','English profile must label Persian content')
     const match = html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)
     assert.ok(match, 'Missing structured data: ' + url)
     const schema = JSON.parse(match[1])
     const person = schema['@graph'].find(node => node['@type'] === 'Person')
-    const profile = schema['@graph'].find(node => node['@type'] === 'ProfilePage')
+    const profile = schema['@graph'].find(node => node.url === url && node['@type'] !== 'Person' && node['@type'] !== 'WebSite')
+    assert.deepEqual(schema,graphFor(pages.find(p => p.path === route),lang))
+    assert.equal(person['@id'],origin+'#person')
+    assert.ok(person.jobTitle.includes(publicProfile[lang].role))
+    if (route === '' || route === 'about') {
+      assert.ok(portfolio.text.includes(publicProfile[lang].summary),'Missing real crawlable identity')
+      assert.equal(profile['@type'],'ProfilePage')
+    }
+    if (route === 'work') {
+      assert.equal(profile['@type'],'CollectionPage')
+      for (const project of projects) {
+        assert.ok(portfolio.text.includes(project.title))
+        assert.ok(portfolio.text.includes(translate(project.role,lang==='fa')))
+        assert.ok(portfolio.querySelector('a[href="'+url+'?project='+project.id+'"]'))
+      }
+    }
     assert.equal(person.name, 'Alireza Asgarpour')
     assert.ok(person.alternateName.includes('علیرضا عسگرپور'))
     assert.equal(profile.url, url)
@@ -147,10 +163,12 @@ assert.ok(entry && style, 'Missing compiled Vite assets')
 for (const asset of [entry, style]) assert.ok(fs.existsSync(path.join(dist, asset.slice(1))), 'Asset not written: ' + asset)
 assert.match(read(path.join(dist, '404.html')), /noindex, nofollow/)
 
-assert.equal(pathnameFor('/contact', true), '/fa/contact')
-assert.equal(pathnameFor('/fa/contact', false), '/contact')
+assert.equal(pathnameFor('/contact', true), '/fa/contact/')
+assert.equal(pathnameFor('/fa/contact', false), '/contact/')
 assert.equal(pathnameFor('/', true), '/fa/')
-assert.equal(alternateLocaleUrl('/fa/work?project=dolphin', true), '/work?project=dolphin')
+assert.equal(alternateLocaleUrl('/fa/work?project=dolphin', true), '/work/?project=dolphin')
+assert.equal(alternateLocaleUrl('/fa?project=espoir',true),'/?project=espoir')
+assert.equal(pathnameFor('/about/#identity',true),'/fa/about/#identity')
 assert.equal(isPersianPath('/fa/about'), true)
 assert.equal(isPersianPath('/about'), false)
 assert.equal(translate('Identity', true), 'هویت')
@@ -294,6 +312,8 @@ for (const entry of blogEntries) {
   const prose = document.querySelector('#prose')
   assert.ok(prose, 'Server-rendered article text missing')
   assert.ok(document.querySelector('.article-byline')?.text.includes('علیرضا عسگرپور'))
+  assert.equal(document.querySelector('.article-byline')?.getAttribute('href'),'/fa/about/')
+  assert.equal(document.querySelector('.article-byline')?.getAttribute('rel'),'author')
   assert.ok(document.querySelector('#reading-progress[role="progressbar"]'))
   assert.ok(document.querySelector('[data-copy-link]'))
   if (entry.categoryId) assert.ok(document.querySelector('a[href="/fa/blog/categories/' + entry.categoryId + '/"]'))
@@ -311,6 +331,8 @@ for (const entry of blogEntries) {
   const posting = schemas.find(schema => schema['@type'] === 'BlogPosting')
   assert.equal(posting?.mainEntityOfPage,canonical)
   assert.equal(posting?.inLanguage,'fa')
+  assert.equal(posting?.author?.['@id'],origin+'#person')
+  assert.equal(posting?.author?.url,origin+'fa/about/')
   assert.equal(posting?.image.url,new URL(entry.hero.path,origin).href)
   assert.deepEqual(schemas.find(schema => schema['@type'] === 'BreadcrumbList')?.itemListElement.map(item => item.position),[1,2,3])
   for (const tag of entryTopics(entry, {includeLegacy:true})) {

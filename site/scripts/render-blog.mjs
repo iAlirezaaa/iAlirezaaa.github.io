@@ -48,7 +48,7 @@ function jsonLD(entry, url, heroUrl) {
     headline:entry.title, description:entry.description, inLanguage:'fa', datePublished:entry.date,
     ...(entry.modified ? {dateModified:entry.modified} : {}),
     image:{'@type':'ImageObject',url:heroUrl,width:entry.hero.width,height:entry.hero.height,caption:entry.hero.alt},
-    author:{'@type':'Person',name:'علیرضا عسگرپور',url:new URL('/fa/',blogRoot).href,'@id':new URL('/#person',blogRoot).href},
+    author:{'@type':'Person',name:'علیرضا عسگرپور',url:new URL('/fa/about/',blogRoot).href,'@id':new URL('/#person',blogRoot).href},
     keywords:(entry.tags || []).map(id => topicNames[id]), wordCount:readingStats(entry).words,
   }) + script({
     '@context':'https://schema.org','@type':'BreadcrumbList',
@@ -181,7 +181,7 @@ export function renderBlog(dist) {
       .replace('</head>', () => jsonLD(entry, url, heroUrl) + '<meta property="og:image" content="' + esc(heroUrl) + '">\n  <meta property="og:image:width" content="' + entry.hero.width + '">\n  <meta property="og:image:height" content="' + entry.hero.height + '">\n  <meta property="og:image:alt" content="' + esc(entry.hero.alt) + '">\n  <meta property="article:published_time" content="' + entry.date + '">\n</head>')
       .replace('<a href="/fa/blog/" aria-current="page">', '<a href="/fa/blog/">')
       .replace('<main class="shell" id="content"', '<main class="shell article-page" id="content"')
-      .replace(/<header class="intro" id="intro">[\s\S]*?<\/header>/, () => '<header class="intro" id="intro"><nav class="breadcrumb" aria-label="مسیر نوشته"><a href="/fa/blog/">همهٔ نوشته‌ها</a>' + (entry.categoryId ? '<span aria-hidden="true">/</span><a class="category" href="' + categoryPath(entry.categoryId) + '">' + esc(categories[entry.categoryId].name) + '</a>' : '') + '</nav><h1 id="page-title">' + esc(entry.title) + '</h1><p class="article-deck reader">' + esc(entry.description) + '</p><p class="article-meta" id="article-meta"><span class="article-byline">علیرضا عسگرپور</span> · ' + metadata({...entry,category:null}) + '</p></header>')
+      .replace(/<header class="intro" id="intro">[\s\S]*?<\/header>/, () => '<header class="intro" id="intro"><nav class="breadcrumb" aria-label="مسیر نوشته"><a href="/fa/blog/">همهٔ نوشته‌ها</a>' + (entry.categoryId ? '<span aria-hidden="true">/</span><a class="category" href="' + categoryPath(entry.categoryId) + '">' + esc(categories[entry.categoryId].name) + '</a>' : '') + '</nav><h1 id="page-title">' + esc(entry.title) + '</h1><p class="article-deck reader">' + esc(entry.description) + '</p><p class="article-meta" id="article-meta"><a class="article-byline" rel="author" href="/fa/about/">علیرضا عسگرپور</a> · ' + metadata({...entry,category:null}) + '</p></header>')
       .replace(/    <section class="posts reader"[\s\S]*?<\/section>/, '')
       .replace('<article class="reader" id="article" hidden>', '<article class="reader" id="article" aria-labelledby="page-title">')
       .replace('<div id="article-media"></div>', () => figure(entry.hero, 'hero') + topicLinks(entry.tags))

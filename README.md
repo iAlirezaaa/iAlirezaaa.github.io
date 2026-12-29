@@ -50,15 +50,15 @@ The private original is not modified by public updates. The previous simplified 
 
 The news channel is a related publication, not the same person, so it is **not** included in `Person.sameAs`.
 
-## Search Console — owner action still required
+## Search Console — ongoing discovery and measurement
 
-The public URLs, crawlable HTML, correct robots policy, `ProfilePage` structured data and sitemap have been generated. Google Search Console property ownership requires signing into the account which will own the property:
+The generated portfolio contains crawlable human-readable identity and project credits, bilingual canonical routes, appropriate structured data and a sitemap. The blog byline links back to the public author profile. Public profiles are distinct from publications. Search Console is the authoritative source for observed indexing and search/AI impressions; use the verified property and submit the current sitemap. To set up a new property:
 
 1. Open https://search.google.com/search-console/ and add the `URL-prefix` property `https://ialirezaaa.github.io/`.
 2. If Google requests a file or HTML meta verification string, add that exact token/file to the public site's `site/public/` assets. Do not put authentication tokens or private account credentials in the repository.
 3. Submit `https://ialirezaaa.github.io/sitemap.xml`; inspect `/` and `/fa/` and request indexing.
 
-No indexing, rankings or Search Console ownership are guaranteed by publishing this repository.
+No indexing or rankings are guaranteed by publishing this repository. Google’s [generative search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) recommends useful content, clear navigation and technical SEO over speculative GEO markup. The existing robots policy allows search crawlers, including [OAI-SearchBot](https://developers.openai.com/api/docs/bots); there is no need to alter AI training preferences. Use the exact published URLs and real credits, not keyword stuffing, fake reviews or automated backlinks.
 
 ## HADES Universe — public brand website
 

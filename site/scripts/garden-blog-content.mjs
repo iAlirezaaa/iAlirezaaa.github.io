@@ -98,7 +98,7 @@ function articleContent(entry, lessons) {
     '@context':'https://schema.org','@type':'BlogPosting','@id':origin + articlePath(entry) + '#article',mainEntityOfPage:origin + articlePath(entry),
     headline:entry.title,description:entry.description,inLanguage:'fa',datePublished:entry.date,dateModified:entry.modified || entry.date,
     image:{'@type':'ImageObject',url:origin + entry.hero.path,width:entry.hero.width,height:entry.hero.height,caption:entry.hero.alt},
-    author:{'@type':'Person',name:'علیرضا عسگرپور',url:origin + '/fa/','@id':origin + '/#person'},
+    author:{'@type':'Person',name:'علیرضا عسگرپور',url:origin + '/fa/about/','@id':origin + '/#person'},
     keywords:entryTopics(entry).map(t => topicNames[t] || t),wordCount:stats.words,
   }
   const breadcrumbSchema = {
@@ -118,7 +118,7 @@ export function getBlogGardenNotes() {
   const categoryPathIntro = cat => cat.pathSteps?.length ? '<section aria-labelledby="learning-steps"><h2 class="blog-index-section-title" id="learning-steps">از کجا شروع کنیم؟</h2><ol>' + cat.pathSteps.map(step => '<li>' + esc(step) + '</li>').join('') + '</ol></section>' : ''
   const introduction = '<div class="blog-start-intro" id="notes"><section aria-labelledby="wiki-subjects"><h2 class="blog-index-section-title" id="wiki-subjects">دانش‌نامه</h2><p class="start-links">از <a class="internal-link" href="/fa/blog/notes/cinema/">سینما</a> برای فهم زبان فیلم، از <a class="internal-link" href="/fa/blog/notes/animation/">انیمیشن</a> برای یادگیری حرکت و تولید، یا از <a class="internal-link" href="/fa/blog/notes/artificial-intelligence/">هوش مصنوعی</a> برای فهم مدل‌ها و ابزارهای ساخت شروع کن.</p><p class="writing-start-links">اگر می‌خوای یه ایده رو به روایت تبدیل کنی، از <a class="internal-link" href="/fa/blog/categories/storytelling/">داستان‌نویسی</a> یا <a class="internal-link" href="/fa/blog/categories/screenwriting/">فیلمنامه</a> شروع کن.</p></section></div>'
   const courseIntro = lessons.length ? '<p class="writing-start-links"><a class="internal-link" href="' + coursePath + '">دورهٔ آموزش هوش مصنوعی: ۳۰ درس تصویری</a> · از مدل و داده تا ساخت یک پلان کوتاه</p>' : ''
-  const indexContent = introduction + courseIntro + '<section class="blog-latest" aria-labelledby="articles"><h2 class="blog-index-section-title" id="articles">تازه‌ترین نوشته‌ها</h2>' + cards(approved) + '</section>'
+  const indexContent = '<p class="writing-start-links"><a href="/fa/about/">علیرضا عسگرپور (هادس سوم)</a> · یادداشت‌های کاربردی دربارهٔ کارگردانی انیمیشن، روایت، تولید و هوش مصنوعی.</p>' + introduction + courseIntro + '<section class="blog-latest" aria-labelledby="articles"><h2 class="blog-index-section-title" id="articles">تازه‌ترین نوشته‌ها</h2>' + cards(approved) + '</section>'
   const records = [note('نوشته‌ها/همهٔ نوشته‌ها.md','از اینجا شروع کن',root,'دانش‌نامهٔ فارسی هادس برای یادگیری داستان‌نویسی، فیلمنامه، سینما، انیمیشن و هوش مصنوعی.',indexContent,{...directories,blogIndex:true,group:'شروع'})]
 
   const categoryCards = '<ul class="garden-category-list">' + Object.entries(categories).map(([id,cat]) => {

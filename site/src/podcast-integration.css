@@ -66,3 +66,25 @@
   .podcast-footer-link { font-size: .875rem; }
 }
 @media print { .podcast-feature, .podcast-footer-link { display: none; } }
+
+/* Public, human-readable identity and project evidence. Keep the original frame. */
+.profile-overview {
+  margin: 0 5.3% 32px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  color: var(--paper);
+  line-height: 1.85;
+}
+.page .profile-overview { margin: 32px 0 0; }
+.profile-overview h2 { font-size: clamp(1.3rem, 3cqw, 2rem); line-height: 1.5; margin: 0 0 .65rem; }
+.profile-overview p { max-width: 80ch; color: var(--paper); font-size: .96rem; margin: .5rem 0; }
+.profile-overview .profile-role { color: #d5b8a5; font-weight: 600; }
+.profile-overview nav { display: flex; gap: .6rem 1.5rem; flex-wrap: wrap; margin-top: 1rem; }
+.profile-overview a { color: #d5b8a5; text-decoration: underline; text-underline-offset: .2em; }
+.profile-overview a:hover, .profile-overview a:focus-visible { color: #EF4B32; }
+.project-directory article { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.project-directory h3 { margin: 0; font-size: 1.15rem; }
+@media (max-width: 650px) {
+  .profile-overview { margin: 0 7% 24px; padding: 22px 0; }
+  .profile-overview nav { flex-direction: column; gap: .7rem; }
+}

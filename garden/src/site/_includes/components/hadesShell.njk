@@ -22,7 +22,7 @@
       {% if not isDirectory %}<p class="note-breadcrumb">{% if categoryURL %}<a href="{{ categoryURL }}">{{ categoryLabel or group }}</a>{% else %}{{ group or 'یادداشت‌ها' }}{% endif %}</p>{% endif %}
       <h1>{{ title or page.fileSlug }}</h1>
       {% if description %}<p class="note-description">{{ description }}</p>{% endif %}
-      {% if not isDirectory %}<div class="note-meta"><span class="article-byline">علیرضا عسگرپور</span>{% if updated or date %}<span aria-hidden="true">·</span><time class="persian-date" datetime="{{ (updated or date) | hadesISODate }}">{{ (updated or date) | hadesDate }}</time>{% endif %}<span class="reading-time" data-reading-time{% if readingMinutes %} data-reading-minutes="{{ readingMinutes }}"{% endif %}>{% if readingMinutes %}· {{ readingMinutes | hadesNumber }} دقیقه مطالعه{% endif %}</span></div>{% endif %}
+      {% if not isDirectory %}<div class="note-meta"><a class="article-byline" rel="author" href="/fa/about/">علیرضا عسگرپور</a>{% if updated or date %}<span aria-hidden="true">·</span><time class="persian-date" datetime="{{ (updated or date) | hadesISODate }}">{{ (updated or date) | hadesDate }}</time>{% endif %}<span class="reading-time" data-reading-time{% if readingMinutes %} data-reading-minutes="{{ readingMinutes }}"{% endif %}>{% if readingMinutes %}· {{ readingMinutes | hadesNumber }} دقیقه مطالعه{% endif %}</span></div>{% endif %}
       {% if tags and settings.dgShowTags !== false %}<div class="note-tags" aria-label="موضوع‌های این یادداشت">{% for tag in tags %}{% if tag != 'gardenEntry' and tag != 'note' %}<button type="button" data-search-query="{{ tag }}">{{ tag }}</button>{% endif %}{% endfor %}</div>{% endif %}
       {% set slotName = "common.header" %}{% include "components/pluginSlot.njk" %}
     </header>
@@ -47,7 +47,7 @@
       </section>
       <script type="module" src="/scripts/blog-comments.js"></script>
     {% endif %}
-    <footer class="note-footer"><a href="/podcast/">نیمچه مصنوعی؛ یوتیوب و پادکست</a>{% if not isDirectory %}<button type="button" data-copy-link>کپی پیوند نوشته</button><span class="copy-status" role="status" aria-live="polite"></span>{% else %}<p>علیرضا عسگرپور · هادس</p>{% endif %}</footer>
+    <footer class="note-footer"><a href="/podcast/">نیمچه مصنوعی؛ یوتیوب و پادکست</a>{% if not isDirectory %}<button type="button" data-copy-link>کپی پیوند نوشته</button><span class="copy-status" role="status" aria-live="polite"></span>{% else %}<p><a href="/fa/about/">علیرضا عسگرپور · هادس</a></p>{% endif %}</footer>
   </main>
   {% include "components/sidebar.njk" %}
 </div>
