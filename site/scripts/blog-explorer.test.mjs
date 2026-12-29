@@ -88,3 +88,15 @@ test('named methods and tools resolve to their own subject pages', () => {
 test('an unregistered source tag fails visibly instead of losing its route silently', () => {
   assert.throws(() => entryTopics({ slug: 'new-article', tags: ['diffusion', 'missing-topic'] }), /Unknown topic IDs in new-article: missing-topic/)
 })
+
+test('Vimana audio block accepts only local episode MP3s and exposes native controls', async () => {
+  const { renderBlocks } = await import('./render-blog.mjs')
+  const html = renderBlocks([['audio', '/fa/blog/media/vimana-2026-12-29-example.mp3', 'صدای همین قسمت']])
+  assert.match(html, /<audio controls preload="metadata"/)
+  assert.match(html, /src="\/fa\/blog\/media\/vimana-2026-12-29-example\.mp3"/)
+  assert.doesNotMatch(html, /autoplay|iframe/)
+  for (const path of ['https://example.test/a.mp3','javascript:alert(1)','/fa/blog/media/../vimana-example.mp3','/fa/blog/media/vimana-example.mp3?x=1']) {
+    assert.throws(() => renderBlocks([['audio', path, 'صدا']]), /unsafe audio block/)
+  }
+  assert.equal(renderBlocks([['p', ['متن عادی']]]), '<p>متن عادی</p>')
+})

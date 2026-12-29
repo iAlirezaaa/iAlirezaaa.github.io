@@ -70,6 +70,10 @@ function renderInlines(items) {
 export function renderBlocks(blocks, label, tight = false) {
   return blocks.map(([type, value, value2]) => {
     if (type === 'p' || type === 'h3') return tight && type === 'p' ? renderInlines(value) : '<' + type + '>' + renderInlines(value) + '</' + type + '>'
+    if (type === 'audio') {
+      if (typeof value !== 'string' || !/^\/fa\/blog\/media\/vimana-[a-z0-9]+(?:-[a-z0-9]+)*\.mp3$/.test(value) || typeof value2 !== 'string' || !value2.trim()) throw new Error('Unsupported or unsafe audio block')
+      return '\n\n<div class="article-audio"><p>' + esc(value2) + '</p><audio controls preload="metadata" style="width:100%;max-width:640px" src="' + esc(value) + '">مرورگر شما از پخش صوت پشتیبانی نمی‌کند.</audio><p><a href="' + esc(value) + '">شنیدن یا دانلود صدا</a></p></div>\n\n'
+    }
     if (type === 'pre') {
       const lang = /^[a-z][a-z0-9-]*$/.test(value) ? ' class="language-' + value + '"' : ''
       // A standalone HTML pre block keeps blank lines, indentation and URLs
@@ -101,6 +105,13 @@ function validatedEntries(folder) {
       if (![asset.width,asset.height].every(n => Number.isInteger(n) && n > 0) || typeof asset.alt !== 'string' || !asset.alt.trim() || typeof asset.caption !== 'string' || !asset.caption.trim() || !Number.isInteger(asset.afterSection) || asset.afterSection < 1 || asset.afterSection > entry.sections.length) throw new Error('Invalid article image metadata')
       if (!remote && !fs.existsSync(path.join(folder, 'media', path.basename(asset.path)))) throw new Error('Missing figure: ' + asset.path)
       if (asset.sourceUrl && new URL(asset.sourceUrl).protocol !== 'https:') throw new Error('Invalid figure source')
+    }
+    for (const section of entry.sections) {
+      for (const block of section.blocks ?? []) {
+        if (block[0] !== 'audio') continue
+        renderBlocks([block], section.title)
+        if (!fs.existsSync(path.join(folder, 'media', path.basename(block[1])))) throw new Error('Missing episode audio: ' + block[1])
+      }
     }
     for (const source of entry.sources ?? []) {
       if (typeof source.title !== 'string' || !source.title.trim() || !new URL(source.url).href.startsWith('https://')) throw new Error('Invalid blog citation: ' + entry.slug)

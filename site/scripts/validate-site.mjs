@@ -247,7 +247,7 @@ function inlineText(items) {
 function blocksText(blocks) {
   return blocks.map(([type,value,value2]) => {
     if (type === 'p' || type === 'h3') return inlineText(value)
-    if (type === 'pre') return value2
+    if (type === 'pre' || type === 'audio') return value2
     if (type === 'bullets') return value.map(blocksText).join(' ')
     if (type === 'table') return [...value,...value2].map(row => row.map(blocksText).join(' ')).join(' ')
     throw new Error('Unhandled rich block in validation: ' + type)
@@ -276,6 +276,12 @@ function verifyRichContent(blocks,prose,label) {
       assert.ok(body.includes(normalizedText(inlineText(value))),'Rich paragraph changed or disappeared: ' + label)
       if (type === 'h3') assert.ok(findText('h3',inlineText(value)), 'Rich subheading lost: ' + label)
       checkInlines(value)
+    } else if (type === 'audio') {
+      assert.ok(/^\/fa\/blog\/media\/vimana-[a-z0-9]+(?:-[a-z0-9]+)*\.mp3$/.test(value), 'Unsafe episode audio: ' + label)
+      const player = prose.querySelectorAll('audio[src]').find(el => el.getAttribute('src') === value)
+      assert.ok(player && player.hasAttribute('controls') && !player.hasAttribute('autoplay') && player.getAttribute('preload') === 'metadata', 'Audio player lost native controls: ' + label)
+      assert.ok(findText('p',value2) && prose.querySelectorAll('a[href]').some(link => link.getAttribute('href') === value), 'Audio label or fallback link missing: ' + label)
+      assert.ok(fs.statSync(path.join(dist,value)).size > 0, 'Audio asset is empty: ' + label)
     } else if (type === 'pre') {
       assert.ok(prose.querySelectorAll('pre.article-code[dir="ltr"][tabindex="0"] code').some(code => code.text === value2 && code.classList.contains('language-' + value)), 'Executable code example changed or lost LTR/focus semantics: ' + label)
     } else if (type === 'bullets') {
